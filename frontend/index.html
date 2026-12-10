@@ -127,6 +127,33 @@
             // Here you will send response.credential to your Render backend
             // to verify against the authorized_emails database table.
         }
+        <script>
+    const API_URL = 'https://your-render-backend-url.onrender.com/api';
+
+    async function handleCredentialResponse(response) {
+        try {
+            const res = await fetch(`${API_URL}/auth/google`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ credential: response.credential }),
+                credentials: 'include' // Crucial for cookies
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                // Login successful - redirect to dashboard
+                alert(`Welcome back, ${data.user.name} (${data.user.role})`);
+                // window.location.href = '/dashboard.html';
+            } else {
+                alert(`Access Denied: ${data.error || data.message}`);
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Network error. Is the backend running?');
+        }
+    }
+</script>
     </script>
 </body>
 </html>
