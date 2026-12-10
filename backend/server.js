@@ -7,10 +7,10 @@ const authRoutes = require('./routes/auth');
 
 const app = express();
 
-// CORS configuration to allow your Vercel frontend
+// Allow requests from the frontend URL defined in Render
 app.use(cors({
     origin: [
-        'https://nexora-central-business-frontend.vercel.app', // Your exact Vercel URL
+        process.env.FRONTEND_URL || 'https://nexora-central-business-frontend.vercel.app',
         'http://localhost:3000',
         'http://localhost:5173'
     ],
