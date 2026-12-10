@@ -14,7 +14,7 @@
             --purple: #8B5CF6;
             --white: #FFFFFF;
             --slate: #64748B;
-            --bg: #0B1120; /* Darker navy for the login background */
+            --bg: #0B1120;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
@@ -43,7 +43,6 @@
             overflow: hidden;
         }
 
-        /* Subtle purple glow at the top */
         .login-card::before {
             content: '';
             position: absolute;
@@ -52,39 +51,12 @@
             background: linear-gradient(90deg, var(--blue), var(--purple));
         }
 
-        .brand-title {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 0.25rem;
-        }
-
-        .brand-subtitle {
-            font-size: 0.85rem;
-            color: var(--purple);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-weight: 600;
-            margin-bottom: 2.5rem;
-        }
-
+        .brand-title { font-size: 2rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.25rem; }
+        .brand-subtitle { font-size: 0.85rem; color: var(--purple); text-transform: uppercase; letter-spacing: 4px; font-weight: 600; margin-bottom: 2.5rem; }
         h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
         p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.5; }
-
-        .google-btn-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-
-        .footer-text {
-            font-size: 0.7rem;
-            color: var(--slate);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-top: 2rem;
-        }
-
+        .google-btn-container { display: flex; justify-content: center; margin-bottom: 2rem; }
+        .footer-text { font-size: 0.7rem; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; margin-top: 2rem; }
         .footer-text span { color: var(--blue); font-weight: 600; }
 
         /* Loading overlay */
@@ -151,7 +123,7 @@
     </div>
 
     <script>
-        // UPDATE THIS with your actual Render backend URL
+        // ⚠️ CHECK YOUR RENDER DASHBOARD FOR YOUR EXACT API URL
         const API_URL = 'https://nexora-central-api.onrender.com/api';
 
         async function handleCredentialResponse(response) {
