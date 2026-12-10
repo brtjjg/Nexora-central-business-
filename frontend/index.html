@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central Business | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        :root {
+            --navy: #101B35;
+            --blue: #2563EB;
+            --purple: #8B5CF6;
+            --white: #FFFFFF;
+            --slate: #64748B;
+            --bg: #0B1120; /* Darker navy for the login background */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .login-card {
+            background: rgba(16, 27, 53, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle purple glow at the top */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+        }
+
+        .brand-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-subtitle {
+            font-size: 0.85rem;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
+        p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; }
+
+        .google-btn-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-text {
+            font-size: 0.7rem;
+            color: var(--slate);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 2rem;
+        }
+
+        .footer-text span { color: var(--blue); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-title" style="color: var(--white);">NEXORA</div>
+        <div class="brand-subtitle">Central Business</div>
+        
+        <h1>Welcome back</h1>
+        <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
+
+        <!-- Google Login Button will be rendered here by Google API -->
+        <div id="g_id_onload"
+             data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
+        <div class="google-btn-container">
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="pill"
+                 data-theme="outline"
+                 data-text="continue_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+        </div>
+
+        <div class="footer-text">
+            Secure Corporate Access · <span>Nexora Technologies</span>
+        </div>
+    </div>
+
+    <script>
+        // This function runs after Google verifies the user
+        function handleCredentialResponse(response) {
+            console.log("Encoded JWT ID token: " + response.credential);
+            // Here you will send response.credential to your Render backend
+            // to verify against the authorized_emails database table.
+        }
+    </script>
+</body>
+</html>
