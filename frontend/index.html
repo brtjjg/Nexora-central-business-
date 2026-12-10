@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexora Central Business | Secure Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
@@ -68,7 +69,7 @@
         }
 
         h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
-        p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; }
+        p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.5; }
 
         .google-btn-container {
             display: flex;
@@ -85,6 +86,29 @@
         }
 
         .footer-text span { color: var(--blue); font-weight: 600; }
+
+        /* Loading overlay */
+        #loadingOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 17, 32, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border-left-color: var(--blue);
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -96,9 +120,9 @@
         <h1>Welcome back</h1>
         <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
 
-        <!-- Google Login Button will be rendered here by Google API -->
+        <!-- Google Login Button -->
         <div id="g_id_onload"
-             data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+             data-client_id="824735112137-0rtumnlar35gujels9junkujei9s3piv.apps.googleusercontent.com"
              data-context="signin"
              data-ux_mode="popup"
              data-callback="handleCredentialResponse"
@@ -120,40 +144,47 @@
         </div>
     </div>
 
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Verifying corporate access...</p>
+    </div>
+
     <script>
-        // This function runs after Google verifies the user
-        function handleCredentialResponse(response) {
-            console.log("Encoded JWT ID token: " + response.credential);
-            // Here you will send response.credential to your Render backend
-            // to verify against the authorized_emails database table.
-        }
-        <script>
-    const API_URL = 'https://your-render-backend-url.onrender.com/api';
+        // UPDATE THIS with your actual Render backend URL
+        const API_URL = 'https://nexora-central-api.onrender.com/api';
 
-    async function handleCredentialResponse(response) {
-        try {
-            const res = await fetch(`${API_URL}/auth/google`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ credential: response.credential }),
-                credentials: 'include' // Crucial for cookies
-            });
+        async function handleCredentialResponse(response) {
+            // Show loading screen
+            document.getElementById('loadingOverlay').style.display = 'flex';
 
-            const data = await res.json();
+            try {
+                const res = await fetch(`${API_URL}/auth/google`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential: response.credential }),
+                    credentials: 'include' // Crucial for receiving the HTTP-only cookie
+                });
 
-            if (res.ok) {
-                // Login successful - redirect to dashboard
-                alert(`Welcome back, ${data.user.name} (${data.user.role})`);
-                // window.location.href = '/dashboard.html';
-            } else {
-                alert(`Access Denied: ${data.error || data.message}`);
+                const data = await res.json();
+
+                // Hide loading screen
+                document.getElementById('loadingOverlay').style.display = 'none';
+
+                if (res.ok) {
+                    // Login successful
+                    alert(`Welcome back, ${data.user.name}.\nRole: ${data.user.role}`);
+                    // Future: window.location.href = '/dashboard.html';
+                } else {
+                    // Access denied or pending approval
+                    alert(`Access: ${data.error || data.message}`);
+                }
+            } catch (err) {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                console.error(err);
+                alert('Network error. Could not connect to the Nexora API. Please check if the backend is running.');
             }
-        } catch (err) {
-            console.error(err);
-            alert('Network error. Is the backend running?');
         }
-    }
-</script>
     </script>
 </body>
 </html>
