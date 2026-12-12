@@ -175,7 +175,7 @@ router.post('/activate', async (req, res) => {
 
 // POST /api/employees/onboarding - Step 2 (Submit Profile)
 router.post('/onboarding', async (req, res) => {
-    const { email, formData, signatureDataUrl } = req.body;
+    const { email, formData, signatureDataUrl, cameraPhotoUrl } = req.body;
 
     try {
         // 1. Get the employee ID using the email
@@ -211,6 +211,9 @@ router.post('/onboarding', async (req, res) => {
                 // Employment
                 previous_employer: formData.prevEmployer,
                 previous_role: formData.prevRole,
+                department: formData.department,
+                job_title: formData.jobTitle,
+                employee_category: formData.employeeCategory,
                 
                 // Financial
                 payment_method: formData.paymentMethod,
@@ -220,7 +223,9 @@ router.post('/onboarding', async (req, res) => {
                 bank_account_number: formData.bankAccountNumber,
                 kra_pin: formData.kraPin,
                 
+                // Verification
                 signature_data_url: signatureDataUrl,
+                camera_photo_url: cameraPhotoUrl, 
                 onboarding_completed: true
             });
 
@@ -243,13 +248,14 @@ router.post('/onboarding', async (req, res) => {
             htmlContent: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                     <h2 style="color: #101E38;">Dear ${formData.fullName},</h2>
-                    <p>Thank you for completing your onboarding profile. We have successfully received your information.</p>
+                    <p>Thank you for completing your onboarding profile and identity verification.</p>
                     <p>Please find a summary of your submitted details and your official Employment Contract below.</p>
                     
                     <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
                         <h3 style="margin-top: 0; color: #2563EB;">Profile Summary</h3>
+                        <p><strong>Department:</strong> ${formData.department}</p>
+                        <p><strong>Job Title:</strong> ${formData.jobTitle}</p>
                         <p><strong>Phone:</strong> ${formData.phone}</p>
-                        <p><strong>National ID:</strong> ${formData.nationalId}</p>
                         <p><strong>Emergency Contact:</strong> ${formData.kinName} (${formData.kinPhone})</p>
                         <p><strong>Payment Method:</strong> ${formData.paymentMethod === 'mpesa' ? 'M-Pesa (' + formData.mpesaNumber + ')' : 'Bank Transfer'}</p>
                     </div>
