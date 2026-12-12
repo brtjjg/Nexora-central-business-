@@ -304,4 +304,114 @@ function formatContractData(employee, profile) {
     };
 }
 
+// TEMPORARY ROUTE: Send Role Emails to All Users
+router.post('/send-role-emails', async (req, res) => {
+    try {
+        const { data: employees, error } = await supabase
+            .from('employees')
+            .select(`email, full_name, roles ( name )`);
+
+        if (error) throw error;
+
+        const brevoApiKey = process.env.BREVO_API_KEY; 
+        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
+        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
+
+        let sentCount = 0;
+
+        for (const emp of employees) {
+            if (!emp.email) continue;
+            const roleName = emp.roles ? emp.roles.name : 'Employee';
+
+            const emailHtml = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <style>
+                    body { margin: 0; padding: 0; background-color: #F1F5F9; font-family: 'Segoe UI', Arial, sans-serif; }
+                    .container { max-width: 600px; margin: 40px auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+                    .header { background-color: #101E38; padding: 30px; text-align: center; }
+                    .header h1 { color: #ffffff; margin: 0; font-size: 28px; letter-spacing: 2px; }
+                    .header p { color: #94a3b8; margin: 5px 0 0 0; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; }
+                    .hero { background-color: #f8fafc; padding: 30px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+                    .hero h2 { color: #2563EB; font-size: 14px; letter-spacing: 2px; margin: 0 0 10px 0; text-transform: uppercase; }
+                    .hero h3 { color: #101E38; font-size: 24px; margin: 0; }
+                    .content { padding: 30px; color: #334155; line-height: 1.6; }
+                    .role-box { background-color: #F1F5F9; border-left: 4px solid #2563EB; padding: 20px; margin: 25px 0; text-align: center; }
+                    .role-box p { margin: 0 0 10px 0; font-size: 12px; color: #64748b; letter-spacing: 1px; text-transform: uppercase; }
+                    .role-box h4 { margin: 0; font-size: 26px; color: #101E38; }
+                    .features { list-style: none; padding: 0; margin: 25px 0; }
+                    .features li { margin-bottom: 10px; display: flex; align-items: center; }
+                    .features li::before { content: '✓'; color: #16A34A; font-weight: bold; margin-right: 10px; }
+                    .footer { background-color: #101E38; padding: 20px; text-align: center; color: #64748b; font-size: 12px; }
+                    .footer h5 { color: #ffffff; margin: 0 0 5px 0; font-size: 16px; letter-spacing: 1px; }
+                    .footer p { margin: 0; font-style: italic; color: #94a3b8; }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <div class="header">
+                        <h1>NEXORA</h1>
+                        <p>Technologies</p>
+                    </div>
+                    
+                    <div class="hero">
+                        <h2>Role Assignment</h2>
+                        <h3>Account Configured</h3>
+                    </div>
+                    
+                    <div class="content">
+                        <p>Hello <strong>${emp.full_name}</strong>,</p>
+                        <p>Welcome to NEXORA. We are pleased to inform you that your system account has been successfully configured and your organizational role has been assigned.</p>
+                        
+                        <div class="role-box">
+                            <p>Assigned Organizational Role</p>
+                            <h4>${roleName}</h4>
+                        </div>
+
+                        <p><strong>What happens next?</strong></p>
+                        <ul class="features">
+                            <li>Sign in using your registered Google account</li>
+                            <li>Access your assigned dashboard</li>
+                            <li>Review your responsibilities and system modules</li>
+                            <li>Secure, role-based access is now active</li>
+                        </ul>
+
+                        <p style="color: #DC2626; font-size: 13px;"><strong>Security Notice:</strong> Your account access is assigned specifically to you. Do not share your login credentials or allow unauthorized individuals to access your account.</p>
+                        
+                        <p>We look forward to your contribution to NEXORA's continued growth and operations.</p>
+                    </div>
+                    
+                    <div class="footer">
+                        <h5>NEXORA TECHNOLOGIES</h5>
+                        <p>Building Systems. Creating Opportunities. Driving Innovation.</p>
+                        <p style="margin-top: 15px; font-size: 10px;">Official System Notification • NEXORA Human Resources & Administration</p>
+                    </div>
+                </div>
+            </body>
+            </html>
+            `;
+
+            await fetch('https://api.brevo.com/v3/smtp/email', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': brevoApiKey },
+                body: JSON.stringify({
+                    sender: { name: senderName, email: senderEmail },
+                    to: [{ email: emp.email, name: emp.full_name }],
+                    subject: 'NEXORA Role Assignment – Account Configured',
+                    htmlContent: emailHtml
+                })
+            });
+            sentCount++;
+        }
+
+        res.json({ success: true, message: `Sent role emails to ${sentCount} users.` });
+
+    } catch (error) {
+        console.error("Role Email Error:", error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
 module.exports = router;
