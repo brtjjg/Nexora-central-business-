@@ -283,4 +283,54 @@ router.post('/onboarding', async (req, res) => {
     }
 });
 
+// GET /api/employees/contract/:email - Fetch contract data
+router.get('/contract/:email', async (req, res) => {
+    const { email } = req.params;
+
+    try {
+        // 1. Get Employee & Profile Data
+        const { data: employee, error: empError } = await supabase
+            .from('employees')
+            .select(`
+                *,
+                employee_profiles (*)
+            `)
+            .eq('email', email)
+            .single();
+
+        if (empError || !employee) {
+            return res.status(404).json({ error: 'Employee record not found' });
+        }
+
+        // 2. Structure the data for the contract
+        const profile = employee.employee_profiles || {};
+        
+        const contractData = {
+            employeeName: profile.full_name || employee.full_name,
+            nationalId: profile.national_id || 'Pending',
+            address: profile.physical_address || 'Pending',
+            phone: profile.phone || 'Pending',
+            
+            jobTitle: profile.job_title || 'Pending Approval',
+            department: profile.department || 'Pending Approval',
+            employmentType: profile.employee_category || 'Permanent',
+            startDate: profile.start_date || new Date().toISOString().split('T')[0],
+            jobGrade: profile.job_grade || 'N/A',
+            
+            salary: profile.approved_salary || 0,
+            paymentMethod: profile.payment_method === 'mpesa' ? `M-Pesa (${profile.mpesa_number})` : `Bank Transfer (${profile.bank_name})`,
+            noticePeriod: profile.notice_period || '30 Days',
+            
+            status: employee.status,
+            signature: profile.signature_data_url
+        };
+
+        res.json({ success: true, contract: contractData });
+
+    } catch (error) {
+        console.error("Contract Fetch Error:", error);
+        res.status(500).json({ error: 'Failed to fetch contract data' });
+    }
+});
+
 module.exports = router;
