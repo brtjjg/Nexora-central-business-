@@ -3,6 +3,12 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 
+// Add this near the top
+const dashboardRoutes = require('./routes/dashboard');
+
+// Add this with your other routes
+app.use('/api/dashboard', dashboardRoutes);
+
 const authRoutes = require('./routes/auth');
 
 const app = express();
