@@ -129,10 +129,21 @@
                 </div>
             </div>
             <div class="flex items-center gap-4">
+                <!-- Notification Bell -->
                 <div class="relative">
                     <span class="text-xl cursor-pointer">🔔</span>
                     <span class="absolute -top-1 -right-2 bg-red text-white text-xs font-bold px-1.5 py-0.5 rounded-full" id="notifBadge">0</span>
                 </div>
+                
+                <!-- Top-Right Logout Button -->
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+
+                <!-- Profile Info -->
                 <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
                     <div class="text-right hidden sm:block">
                         <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
@@ -337,7 +348,7 @@
                         </span>
                     </td>
                     <td class="p-4">
-                        <button onclick="approveEmployee('${emp.id}', this)" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">
+                        <button onclick="approveEmployee('${emp.id}')" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">
                             Approve
                         </button>
                     </td>
@@ -365,9 +376,11 @@
             `).join('');
         }
 
-        async function approveEmployee(id, btn) {
+        async function approveEmployee(id) {
             if (!confirm("Are you sure you want to approve this employee? This will activate their account and send them an email.")) return;
 
+            // Get the clicked button to show a loading state
+            const btn = event.target;
             const originalText = btn.innerText;
             btn.innerText = "Approving...";
             btn.disabled = true;
@@ -413,7 +426,12 @@
         }
 
         async function logout() {
-            await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+            try {
+                await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+            } catch (e) {
+                console.log("Logout request failed, but clearing session locally.");
+            }
+            // Redirect back to login regardless of server response
             window.location.href = 'index.html';
         }
 
