@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employment Contract | Nexora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Georgia', 'serif'] } } }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .page-break { page-break-before: always; }
+            .contract-paper { box-shadow: none !important; border: none !important; margin: 0 !important; max-width: 100% !important; }
+        }
+        .contract-paper {
+            background: white;
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 pb-20">
+
+    <!-- Top Bar (Hidden when printing) -->
+    <div class="bg-navy text-white py-3 px-6 no-print flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <div class="font-bold tracking-widest text-lg">NEXORA <span class="text-xs font-normal text-slate-300 ml-2">Legal Portal</span></div>
+        <div class="flex gap-3">
+            <button onclick="window.print()" class="bg-white text-navy px-4 py-1.5 rounded text-sm font-bold hover:bg-slate-100 transition">Download PDF</button>
+            <button onclick="signContract()" id="signBtn" class="bg-green-600 text-white px-4 py-1.5 rounded text-sm font-bold hover:bg-green-700 transition">Accept & Sign</button>
+        </div>
+    </div>
+
+    <!-- Alert for Loading/Errors -->
+    <div id="loadingAlert" class="bg-blue-100 text-blue-800 text-center py-2 no-print">Loading contract details...</div>
+    <div id="errorAlert" class="bg-red-100 text-red-800 text-center py-2 hidden no-print"></div>
+
+    <!-- THE CONTRACT -->
+    <div class="contract-paper font-serif leading-relaxed text-sm text-justify">
+        
+        <!-- Header -->
+        <div class="text-center mb-8 border-b-2 border-navy pb-4">
+            <h1 class="text-3xl font-bold tracking-widest font-sans text-navy">NEXORA</h1>
+            <h2 class="text-lg font-bold font-sans mt-2">EMPLOYMENT CONTRACT | KENYA</h2>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 p-4 mb-6 font-sans text-xs">
+            <strong>IMPORTANT:</strong> This is a legally binding document. Complete every applicable blank, attach any referenced schedules, and have the final agreement reviewed for compliance with Kenyan employment law before signing.
+        </div>
+
+        <!-- 1. PARTIES -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">1. PARTIES AND COMMENCEMENT</h3>
+        <p>This Employment Contract (the "Agreement") is made on <strong id="contractDate"></strong> between:</p>
+        <p class="mt-2"><strong>Employer:</strong> Nexora / the applicable registered Nexora employing entity, of registered or principal address <strong>Nairobi, Kenya</strong> (the "Employer"); and</p>
+        <p class="mt-2"><strong>Employee:</strong> Full legal name <strong id="empName"></strong>, National ID/Passport No. <strong id="empId"></strong>, of address <strong id="empAddress"></strong> (the "Employee").</p>
+        <p class="mt-2">Employment will commence on <strong id="startDate"></strong> (the "Start Date"). The Employee confirms that the information supplied during recruitment and onboarding is accurate to the best of their knowledge.</p>
+
+        <!-- 2. POSITION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">2. POSITION, DUTIES AND REPORTING</h3>
+        <p>2.1 Job title: <strong id="jobTitle"></strong>. Department/business unit: <strong id="department"></strong>.</p>
+        <p>2.2 The Employee will report to their designated manager. The Employee will perform the duties reasonably associated with the role, the job description and lawful instructions issued by the Employer.</p>
+        <p>2.3 The Employee must act honestly, professionally and in the Employer's legitimate interests; comply with applicable policies, security procedures and lawful directions; and promptly disclose any actual or potential conflict of interest.</p>
+        <p>2.4 The Employer may make reasonable changes to duties, reporting arrangements or work location after consultation where appropriate.</p>
+
+        <!-- 3. HOURS -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">3. PLACE OF WORK AND WORKING HOURS</h3>
+        <p>3.1 Primary work location: <strong>Nairobi, Kenya (Hybrid/Remote as agreed)</strong>.</p>
+        <p>3.2 Normal working days and hours: <strong>Monday - Friday, 8:00 AM - 5:00 PM</strong>.</p>
+        <p>3.3 Working hours, overtime, rest days and public holidays will be administered in accordance with applicable Kenyan law.</p>
+
+        <!-- 4. DURATION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">4. TYPE AND DURATION OF EMPLOYMENT</h3>
+        <p>Arrangement: <strong id="empType"></strong>. If permanent, employment will continue until terminated in accordance with this Agreement and applicable law.</p>
+
+        <!-- 5. PROBATION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">5. PROBATION</h3>
+        <p>Probation period: <strong>3 Months</strong>. Any probation extension and termination during probation must comply with the Employment Act, 2007.</p>
+
+        <!-- 6. REMUNERATION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">6. REMUNERATION AND PAYROLL</h3>
+        <p>6.1 Gross salary/wage: <strong>KES <span id="salary"></span></strong> per month. Pay date/frequency: <strong>End of Month</strong>.</p>
+        <p>6.2 Payment method: <strong id="paymentMethod"></strong>. Payroll details will be handled as restricted personal information.</p>
+        <p>6.3 Statutory deductions and contributions, including applicable tax and statutory social security/health contributions, will be made as required by Kenyan law.</p>
+
+        <!-- 7. LEAVE -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">7. LEAVE AND PUBLIC HOLIDAYS</h3>
+        <p>The Employee will receive annual leave, sick leave, maternity/paternity and other statutory leave in accordance with the Employment Act, 2007.</p>
+
+        <!-- 8. POLICIES -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">8. POLICIES, CONDUCT AND HEALTH & SAFETY</h3>
+        <p>The Employee must comply with the Employer's applicable policies, including code of conduct, attendance, anti-harassment, equal opportunity, health and safety, and information security.</p>
+
+        <!-- 9. CONFIDENTIALITY -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">9. CONFIDENTIALITY AND INFORMATION SECURITY</h3>
+        <p>During and after employment, the Employee must keep confidential all non-public business, financial, technical, customer, and employee information obtained through employment.</p>
+
+        <!-- 10. INTELLECTUAL PROPERTY -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">10. INTELLECTUAL PROPERTY AND WORK PRODUCT</h3>
+        <p>Work product, materials, inventions, software, designs, documents, processes and other deliverables created by the Employee in the course of assigned duties will belong to the Employer.</p>
+
+        <!-- 11. DATA PROTECTION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">11. PERSONAL DATA AND EMPLOYEE RECORDS</h3>
+        <p>The Employer will collect and process employee personal data in accordance with the Data Protection Act, 2019. Sensitive information must be handled securely.</p>
+
+        <!-- 12. CONFLICTS -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">12. CONFLICTS OF INTEREST AND OUTSIDE WORK</h3>
+        <p>The Employee must promptly disclose any actual or potential conflict between personal interests and the Employer's interests.</p>
+
+        <!-- 13. DISCIPLINE -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">13. DISCIPLINE, GRIEVANCES AND PERFORMANCE</h3>
+        <p>Performance concerns, misconduct, disciplinary action and grievances will be handled under the Employer's applicable procedures and in accordance with fair process and Kenyan law.</p>
+
+        <!-- 14. TERMINATION -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">14. TERMINATION AND NOTICE</h3>
+        <p>14.1 Either party may terminate employment by giving the notice required by this Agreement: <strong id="noticePeriod"></strong>.</p>
+        <p>14.2 Termination for misconduct, incapacity, redundancy, or expiry of a fixed term will be handled in accordance with the Employment Act, 2007.</p>
+
+        <!-- 15. GENERAL -->
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">15. GENERAL TERMS</h3>
+        <p>This Agreement is governed by the laws of Kenya. Disputes will be addressed through the applicable internal process and competent Kenyan institutions.</p>
+
+        <!-- 16. SIGNATURES -->
+        <div class="page-break"></div>
+        <h3 class="font-bold font-sans text-navy mt-8 mb-4 border-t-2 border-navy pt-4">18. SIGNATURES</h3>
+        <p class="mb-6">By signing below, the parties confirm that they have read, understood and agree to the terms of this Agreement.</p>
+
+        <div class="grid grid-cols-2 gap-8 mt-8">
+            <!-- Employer -->
+            <div class="border border-slate-300 p-4">
+                <h4 class="font-bold font-sans border-b pb-2 mb-2">FOR THE EMPLOYER (NEXORA)</h4>
+                <p>Name: <strong>Nexora HR Department</strong></p>
+                <p>Title: <strong>Authorized Representative</strong></p>
+                <div class="mt-4 h-16 border-b border-dashed border-slate-400 relative">
+                    <span class="absolute bottom-1 text-xs text-slate-400">Signature</span>
+                </div>
+                <p class="mt-2">Date: <strong id="employerSignDate"></strong></p>
+            </div>
+
+            <!-- Employee -->
+            <div class="border border-slate-300 p-4 bg-slate-50 relative">
+                <h4 class="font-bold font-sans border-b pb-2 mb-2">EMPLOYEE</h4>
+                <p>Full name: <strong id="empNameSign"></strong></p>
+                <p>ID/Passport: <strong id="empIdSign"></strong></p>
+                
+                <div class="mt-4 h-20 border-b border-dashed border-slate-400 relative flex items-end justify-center">
+                    <!-- Digital Signature Image goes here -->
+                    <img id="signatureImage" src="" alt="Signature" class="max-h-16 hidden">
+                    <span class="absolute bottom-1 text-xs text-slate-400" id="signPlaceholder">Signature (Pending)</span>
+                </div>
+                <p class="mt-2">Date: <strong id="employeeSignDate"></strong></p>
+            </div>
+        </div>
+
+        <!-- Template Note -->
+        <p class="mt-8 text-xs text-slate-500 font-sans border-t pt-4">Template note: This document is generated from the Nexora Central Business system. The employing entity's registered legal name, address, role-specific terms, salary, leave arrangements and notice provisions are as approved by Management. Have the final contract checked by a qualified Kenyan employment-law professional before issuing it.</p>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        const urlParams = new URLSearchParams(window.location.search);
+        const employeeEmail = urlParams.get('email');
+
+        if (!employeeEmail) {
+            document.getElementById('loadingAlert').classList.add('hidden');
+            document.getElementById('errorAlert').textContent = "Error: No employee email specified in the URL.";
+            document.getElementById('errorAlert').classList.remove('hidden');
+        } else {
+            loadContract();
+        }
+
+        async function loadContract() {
+            try {
+                const res = await fetch(`${API_URL}/employees/contract/${employeeEmail}`);
+                const data = await res.json();
+
+                if (!res.ok) throw new Error(data.error || 'Failed to load contract');
+
+                const c = data.contract;
+                
+                // Populate Text Fields
+                document.getElementById('contractDate').textContent = new Date().toLocaleDateString('en-GB');
+                document.getElementById('empName').textContent = c.employeeName;
+                document.getElementById('empId').textContent = c.nationalId;
+                document.getElementById('empAddress').textContent = c.address;
+                document.getElementById('startDate').textContent = new Date(c.startDate).toLocaleDateString('en-GB');
+                
+                document.getElementById('jobTitle').textContent = c.jobTitle;
+                document.getElementById('department').textContent = c.department;
+                document.getElementById('empType').textContent = c.employmentType;
+                
+                document.getElementById('salary').textContent = Number(c.salary).toLocaleString();
+                document.getElementById('paymentMethod').textContent = c.paymentMethod;
+                document.getElementById('noticePeriod').textContent = c.noticePeriod;
+                
+                // Signatures
+                document.getElementById('empNameSign').textContent = c.employeeName;
+                document.getElementById('empIdSign').textContent = c.nationalId;
+                document.getElementById('employerSignDate').textContent = new Date().toLocaleDateString('en-GB');
+                
+                // Check if employee already signed during onboarding
+                if (c.signature) {
+                    const sigImg = document.getElementById('signatureImage');
+                    sigImg.src = c.signature;
+                    sigImg.classList.remove('hidden');
+                    document.getElementById('signPlaceholder').classList.add('hidden');
+                    document.getElementById('employeeSignDate').textContent = new Date().toLocaleDateString('en-GB');
+                    
+                    // Disable sign button if already signed
+                    const btn = document.getElementById('signBtn');
+                    btn.textContent = "Contract Signed";
+                    btn.disabled = true;
+                    btn.classList.replace('bg-green-600', 'bg-slate-400');
+                } else {
+                    document.getElementById('employeeSignDate').textContent = "Pending Signature";
+                }
+
+                document.getElementById('loadingAlert').classList.add('hidden');
+
+            } catch (err) {
+                document.getElementById('loadingAlert').classList.add('hidden');
+                document.getElementById('errorAlert').textContent = err.message;
+                document.getElementById('errorAlert').classList.remove('hidden');
+            }
+        }
+
+        function signContract() {
+            // In a full production system, this would trigger a modal to draw a signature
+            // or verify their identity. Since we captured their signature during onboarding,
+            // we just bind it here for this demo.
+            alert("Please complete the onboarding process to generate your signature on this contract.");
+        }
+    </script>
+</body>
+</html>
