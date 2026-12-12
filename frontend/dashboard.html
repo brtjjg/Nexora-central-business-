@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora Central | CEO Dashboard</title>
+    <title>Nexora Central | Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -42,8 +42,8 @@
                 <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric font-medium transition">Dashboard</a>
                 <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">My Tasks</a>
                 <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Businesses</a>
-                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
-                <a href="#" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Departments</a>
+                <a href="#" id="nav-employees" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
+                <a href="#" id="nav-departments" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Departments</a>
                 <a href="#" id="nav-roles" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Roles & Permissions</a>
                 <a href="#" onclick="switchView('projects', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Projects</a>
                 <a href="#" id="nav-financials" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
@@ -65,7 +65,7 @@
         <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10">
             <div class="flex items-center gap-4">
                 <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
-                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">CEO Control Centre</h1>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Control Centre</h1>
             </div>
             <div class="flex items-center gap-4">
                 <div class="text-right hidden sm:block">
@@ -83,10 +83,10 @@
             <div id="view-overview" class="view active">
                 <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
-                    <p class="text-blue-100 text-sm md:text-base">Here is the consolidated overview of all Nexora businesses today.</p>
+                    <p class="text-blue-100 text-sm md:text-base" id="welcomeBannerText">Here is the consolidated overview.</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid">
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-electric">
                         <p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p>
                         <h3 class="text-3xl font-bold text-navy" id="kpiRevenue">$0.00</h3>
@@ -131,10 +131,6 @@
                             <p class="font-medium text-navy text-sm">Review Q3 Financial Report</p>
                             <p class="text-xs text-slate-500 mt-2">Due: Today</p>
                         </div>
-                        <div class="bg-white p-4 rounded-lg shadow-sm mb-3 border-l-4 border-amber-500 cursor-pointer hover:shadow-md transition">
-                            <p class="font-medium text-navy text-sm">Approve new HR hires</p>
-                            <p class="text-xs text-slate-500 mt-2">Due: Tomorrow</p>
-                        </div>
                     </div>
 
                     <div class="bg-slate-100 p-4 rounded-xl border border-slate-200">
@@ -147,7 +143,6 @@
 
                     <div class="bg-slate-100 p-4 rounded-xl border border-slate-200">
                         <h3 class="font-semibold text-slate-600 mb-4 flex justify-between">Completed <span class="bg-slate-300 px-2 rounded-full text-xs py-1">0</span></h3>
-                        <p class="text-sm text-slate-400 text-center mt-8">No tasks completed yet.</p>
                     </div>
                 </div>
             </div>
@@ -169,34 +164,22 @@
                             </tr>
                         </thead>
                         <tbody id="employeesTableBody">
-                            <tr>
-                                <td colspan="3" class="p-4 text-center text-slate-500">Loading employees...</td>
-                            </tr>
+                            <tr><td colspan="3" class="p-4 text-center text-slate-500">Loading employees...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
             <!-- ================= PLACEHOLDER VIEWS ================= -->
-            <div id="view-businesses" class="view">
-                <h2 class="text-2xl font-bold text-navy">Businesses Overview</h2>
-                <p class="text-slate-500 mt-4">This module is under construction.</p>
-            </div>
-            
-            <div id="view-financials" class="view">
-                <h2 class="text-2xl font-bold text-navy">Financials</h2>
-                <p class="text-slate-500 mt-4">This module is under construction.</p>
-            </div>
-
-            <div id="view-roles" class="view">
-                <h2 class="text-2xl font-bold text-navy">Roles & Permissions</h2>
-                <p class="text-slate-500 mt-4">This module is under construction.</p>
-            </div>
-
-            <div id="view-settings" class="view">
-                <h2 class="text-2xl font-bold text-navy">Settings</h2>
-                <p class="text-slate-500 mt-4">This module is under construction.</p>
-            </div>
+            <div id="view-businesses" class="view"><h2 class="text-2xl font-bold text-navy">Businesses</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-departments" class="view"><h2 class="text-2xl font-bold text-navy">Departments</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-financials" class="view"><h2 class="text-2xl font-bold text-navy">Financials</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-roles" class="view"><h2 class="text-2xl font-bold text-navy">Roles & Permissions</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-projects" class="view"><h2 class="text-2xl font-bold text-navy">Projects</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-communications" class="view"><h2 class="text-2xl font-bold text-navy">Communications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Reports & Analytics</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-notifications" class="view"><h2 class="text-2xl font-bold text-navy">Notifications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-settings" class="view"><h2 class="text-2xl font-bold text-navy">Settings</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
 
         </div>
     </main>
@@ -205,15 +188,25 @@
     <div id="addEmployeeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">Invite New Employee</h3>
-            <p class="text-sm text-slate-500 mb-6">An email invitation will be sent to this address to activate their account.</p>
             <form id="addEmployeeForm" onsubmit="inviteEmployee(event)">
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
-                    <input type="text" id="empName" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-electric" placeholder="John Mwangi">
+                    <input type="text" id="empName" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-electric">
                 </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
-                    <input type="email" id="empEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-electric" placeholder="john@example.com">
+                    <input type="email" id="empEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-electric">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Assign Role</label>
+                    <select id="empRole" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-electric">
+                        <option value="">Select a role...</option>
+                        <option value="3">Finance Manager</option>
+                        <option value="4">HR Manager</option>
+                        <option value="6">Developer</option>
+                        <option value="7">Accountant</option>
+                        <option value="14">Employee</option>
+                    </select>
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
                     <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
@@ -229,18 +222,15 @@
         let deptChartInstance = null;
         let currentUser = null;
 
-        // 1. Sidebar Toggle
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('-translate-x-full');
             document.getElementById('mobileOverlay').classList.toggle('hidden');
         }
 
-        // 2. View Switcher Logic
         function switchView(viewId, element) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
             
-            // Update Sidebar styling
             document.querySelectorAll('#sidebarNav a').forEach(a => {
                 a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
                 a.classList.add('text-slate-300');
@@ -252,7 +242,6 @@
             if (window.innerWidth < 768) toggleSidebar();
         }
 
-        // 3. Check Auth & Load Data
         async function initDashboard() {
             try {
                 const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
@@ -261,17 +250,45 @@
                 const data = await res.json();
                 currentUser = data.user;
 
-                // Populate User Info
+                // Populate Header
                 document.getElementById('userName').textContent = currentUser.email;
                 document.getElementById('userRole').textContent = currentUser.role;
                 document.getElementById('userInitial').textContent = currentUser.email.charAt(0).toUpperCase();
                 document.getElementById('welcomeName').textContent = currentUser.email.split('@')[0];
 
-                // 🔒 ROLE SECURITY: Hide sensitive tabs for non-admins (Level 2 or 3)
-                if (currentUser.roleLevel > 1) { 
+                // ==========================================
+                // DYNAMIC ROLE-BASED DASHBOARD LOGIC
+                // ==========================================
+                const pageTitle = document.getElementById('pageTitle');
+                const welcomeText = document.getElementById('welcomeBannerText');
+
+                if (currentUser.role === 'CEO' || currentUser.roleLevel === 1) {
+                    pageTitle.textContent = "CEO Control Centre";
+                    welcomeText.textContent = "Here is the consolidated overview of all Nexora businesses today.";
+                } 
+                else if (currentUser.role === 'Finance Manager' || currentUser.role === 'Accountant') {
+                    pageTitle.textContent = "Finance Dashboard";
+                    welcomeText.textContent = "Here is the financial overview for Nexora.";
+                    // Hide unrelated tabs for Finance
+                    document.getElementById('nav-employees').style.display = 'none';
+                    document.getElementById('nav-roles').style.display = 'none';
+                    document.getElementById('nav-departments').style.display = 'none';
+                } 
+                else if (currentUser.role === 'HR Manager') {
+                    pageTitle.textContent = "HR Dashboard";
+                    welcomeText.textContent = "Manage employees and company structure here.";
+                    // HR doesn't need financials
+                    document.getElementById('nav-financials').style.display = 'none';
+                }
+                else if (currentUser.role === 'Employee' || currentUser.roleLevel === 3) {
+                    pageTitle.textContent = "My Workspace";
+                    welcomeText.textContent = "Here are your assigned tasks and projects.";
+                    // Hide all admin tabs for regular employees
                     document.getElementById('nav-financials').style.display = 'none';
                     document.getElementById('nav-roles').style.display = 'none';
                     document.getElementById('nav-settings').style.display = 'none';
+                    document.getElementById('nav-employees').style.display = 'none';
+                    document.getElementById('nav-departments').style.display = 'none';
                 }
 
                 // Fetch Stats
@@ -284,10 +301,7 @@
                     document.getElementById('kpiApprovals').textContent = stats.pendingApprovals;
                 }
 
-                // Load Employees into table
                 loadEmployees();
-
-                // Init Charts
                 initCharts();
             } catch (err) {
                 console.error(err);
@@ -295,17 +309,19 @@
             }
         }
 
-        // 4. Fetch Employees
         async function loadEmployees() {
+            // Only try to load employees if the tab is visible
+            if (document.getElementById('nav-employees').style.display === 'none') return;
+
             try {
                 const res = await fetch(`${API_URL}/employees`, { credentials: 'include' });
-                if (!res.ok) return; // Silently fail if endpoint doesn't exist yet
+                if (!res.ok) return;
                 
                 const data = await res.json();
                 const tbody = document.getElementById('employeesTableBody');
                 
                 if (!data.employees || data.employees.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees found. Click "+ Add Employee" to invite someone.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees found.</td></tr>`;
                     return;
                 }
 
@@ -325,7 +341,6 @@
             }
         }
 
-        // 5. Send Invitation
         async function inviteEmployee(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
@@ -340,7 +355,8 @@
                     credentials: 'include',
                     body: JSON.stringify({
                         full_name: document.getElementById('empName').value,
-                        email: document.getElementById('empEmail').value
+                        email: document.getElementById('empEmail').value,
+                        role_id: parseInt(document.getElementById('empRole').value)
                     })
                 });
 
@@ -348,7 +364,7 @@
                     alert('Invitation email sent successfully!');
                     document.getElementById('addEmployeeModal').classList.add('hidden');
                     e.target.reset();
-                    loadEmployees(); // Refresh table
+                    loadEmployees(); 
                 } else {
                     const err = await res.json();
                     alert('Error: ' + (err.error || 'Failed to send invite.'));
@@ -361,13 +377,11 @@
             }
         }
 
-        // 6. Logout
         async function logout() {
             await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
             window.location.href = 'index.html';
         }
 
-        // 7. Charts
         function initCharts() {
             if (revenueChartInstance || deptChartInstance) return;
 
@@ -390,7 +404,6 @@
             });
         }
 
-        // Run
         initDashboard();
     </script>
 </body>
