@@ -49,21 +49,21 @@
                 <div id="step-1" class="step active">
                     <h2 class="text-2xl font-bold text-navy mb-4">Personal Information</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Full Legal Name</label><input type="text" id="fullName" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Phone Number</label><input type="tel" id="phone" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Full Legal Name</label><input type="text" id="fullName" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Phone Number</label><input type="tel" id="phone" class="w-full border rounded-lg p-2"></div>
                         <div>
                             <label class="block text-sm font-medium mb-1">Date of Birth</label>
-                            <input type="date" id="dob" required max="2026-12-31" class="w-full border rounded-lg p-2">
+                            <input type="date" id="dob" max="2026-12-31" class="w-full border rounded-lg p-2">
                         </div>
-                        <div><label class="block text-sm font-medium mb-1">Nationality</label><input type="text" id="nationality" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">National ID / Passport</label><input type="text" id="nationalId" required class="w-full border rounded-lg p-2"></div>
-                        <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Physical Address</label><input type="text" id="address" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Nationality</label><input type="text" id="nationality" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">National ID / Passport</label><input type="text" id="nationalId" class="w-full border rounded-lg p-2"></div>
+                        <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Physical Address</label><input type="text" id="address" class="w-full border rounded-lg p-2"></div>
                     </div>
                     <h3 class="text-lg font-bold text-navy mt-6 mb-2">Emergency Contact</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Next of Kin</label><input type="text" id="kinName" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Relationship</label><input type="text" id="kinRelationship" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Kin Phone</label><input type="tel" id="kinPhone" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Next of Kin</label><input type="text" id="kinName" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Relationship</label><input type="text" id="kinRelationship" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Kin Phone</label><input type="tel" id="kinPhone" class="w-full border rounded-lg p-2"></div>
                     </div>
                 </div>
 
@@ -74,7 +74,7 @@
                     <h3 class="text-md font-bold text-slate-700 mt-4 mb-2">High School (Compulsory)</h3>
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">High School Name</label>
-                        <input list="schools" id="highSchool" required class="w-full border rounded-lg p-2" placeholder="Type to search...">
+                        <input list="schools" id="highSchool" class="w-full border rounded-lg p-2" placeholder="Type to search...">
                         <datalist id="schools">
                             <option value="Alliance High School">
                             <option value="Kenya High School">
@@ -118,8 +118,8 @@
                     <h2 class="text-2xl font-bold text-navy mb-4">Employment History</h2>
                     <p class="text-sm text-slate-500 mb-4">If this is your first job, type "None" below.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Previous Employer</label><input type="text" id="prevEmployer" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Previous Job Title</label><input type="text" id="prevRole" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Previous Employer</label><input type="text" id="prevEmployer" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Previous Job Title</label><input type="text" id="prevRole" class="w-full border rounded-lg p-2"></div>
                     </div>
                 </div>
 
@@ -321,6 +321,7 @@
         // --- Submit Form ---
         document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            console.log("Submit button clicked..."); // DEBUG
             
             if (!hasSigned) {
                 return alert("Please provide your digital signature before submitting.");
@@ -360,6 +361,7 @@
             };
 
             const signatureDataUrl = canvas.toDataURL('image/png');
+            console.log("Sending data to backend..."); // DEBUG
 
             try {
                 const res = await fetch(`${API_URL}/employees/onboarding`, {
@@ -371,6 +373,8 @@
                         signatureDataUrl: signatureDataUrl
                     })
                 });
+
+                console.log("Response received. Status:", res.status); // DEBUG
 
                 if (res.ok) {
                     document.querySelector('main').innerHTML = `
@@ -385,13 +389,15 @@
                         </div>
                     `;
                 } else {
-                    const err = await res.json();
-                    alert("Error: " + (err.error || "Failed to submit"));
+                    const errData = await res.json().catch(() => ({}));
+                    const errorMsg = errData.error || `Server returned status ${res.status}`;
+                    alert("Error submitting: " + errorMsg);
                     btn.textContent = 'Submit Onboarding';
                     btn.disabled = false;
                 }
             } catch (err) {
-                alert("Network error. Please check your connection.");
+                console.error("Fetch Error:", err);
+                alert("Network error. Please check your connection or contact IT. Error: " + err.message);
                 btn.textContent = 'Submit Onboarding';
                 btn.disabled = false;
             }
