@@ -3,6 +3,9 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 
+// Add at top
+const employeeRoutes = require('./routes/employees');
+
 const authRoutes = require('./routes/auth');
 const dashboardRoutes = require('./routes/dashboard'); // Ensure you have this file!
 
@@ -25,6 +28,8 @@ app.use(cookieParser());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+// Add below other routes
+app.use('/api/employees', employeeRoutes);
 
 // Health check
 app.get('/', (req, res) => res.send('Nexora Central Business API is Live'));
