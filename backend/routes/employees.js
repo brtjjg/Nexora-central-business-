@@ -11,6 +11,7 @@ const requireAdmin = (req, res, next) => {
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        // Level 1 is CEO, Level 2 is Manager. Level 3 (Employee) cannot access.
         if (decoded.roleLevel > 2) return res.status(403).json({ error: 'Admin access required' });
         req.user = decoded;
         next();
@@ -37,14 +38,19 @@ router.get('/', requireAdmin, async (req, res) => {
 
 // POST /api/employees/invite - Invite new employee
 router.post('/invite', requireAdmin, async (req, res) => {
-    const { full_name, email } = req.body;
+    const { full_name, email, role_id } = req.body; 
 
     if (!full_name || !email) {
         return res.status(400).json({ error: 'Name and email are required' });
     }
 
     try {
-        // 1. Generate Invitation Token
+        // 1. Auto-Authorize Email (So they can bypass the login gate)
+        await supabase
+            .from('authorized_emails')
+            .upsert({ email: email, is_active: true }, { onConflict: 'email' });
+
+        // 2. Generate Invitation Token
         const { data: invite, error: inviteError } = await supabase
             .from('invitations')
             .insert([{ email }])
@@ -53,12 +59,13 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (inviteError) throw inviteError;
 
-        // 2. Create Employee Record (Status: Pending)
+        // 3. Create Employee Record with the assigned Role
         const { data: employee, error: empError } = await supabase
             .from('employees')
             .insert([{
                 full_name,
                 email,
+                role_id: role_id || null, // Save the assigned role
                 status: 'pending'
             }])
             .select()
@@ -66,10 +73,9 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (empError) throw empError;
 
-        // 3. Send Email via Brevo API
+        // 4. Send Email via Brevo API
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
         
-        // Note: Using the exact variable names you have in Render based on your screenshot
         const brevoApiKey = process.env.BREVO_API_KEY; 
         const senderEmail = process.env.BREVO_SENDER_EMAIL || 'nexoraacademyhelpdesk@gmail.com';
         const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Management';
@@ -115,7 +121,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
     }
 });
 
-// POST /api/employees/activate
+// POST /api/employees/activate - Activate account
 router.post('/activate', async (req, res) => {
     const { token } = req.body;
 
