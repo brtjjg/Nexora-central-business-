@@ -161,12 +161,10 @@
 
         async function loadContract() {
             try {
-                // If no token is provided, we fetch the latest employee for DEMO purposes.
+                // If no token is provided, fetch latest employee for DEMO purposes.
                 const endpoint = contractToken 
                     ? `${API_URL}/employees/contract/${contractToken}` 
                     : `${API_URL}/employees/contract/demo`;
-
-                console.log("Fetching contract from:", endpoint);
 
                 const res = await fetch(endpoint);
                 const data = await res.json();
@@ -176,7 +174,6 @@
                 }
 
                 const c = data.contract;
-                console.log("Received data:", c);
 
                 // Populate Text Fields
                 document.getElementById('contractDate').textContent = new Date().toLocaleDateString('en-GB');
@@ -206,8 +203,9 @@
                     document.getElementById('signPlaceholder').classList.add('hidden');
                     document.getElementById('employeeSignDate').textContent = new Date().toLocaleDateString('en-GB');
                     
+                    // Disable button if already signed
                     const btn = document.getElementById('signBtn');
-                    btn.textContent = "Contract Signed";
+                    btn.textContent = "Employee Signed (Pending HR)";
                     btn.disabled = true;
                     btn.classList.replace('bg-green-600', 'bg-slate-400');
                 } else {
@@ -218,7 +216,6 @@
                 console.error("Error loading contract:", err);
                 alert("Error loading contract data: " + err.message);
                 
-                // Show error state on the contract
                 document.getElementById('empName').textContent = "Data Load Failed";
                 document.getElementById('empId').textContent = "Data Load Failed";
                 document.getElementById('empAddress').textContent = "Data Load Failed";
@@ -227,8 +224,37 @@
             }
         }
 
-        function signContract() {
-            alert("Please complete the onboarding process to generate your signature on this contract.");
+        async function signContract() {
+            if (!contractToken) {
+                alert("This is a demo view. Please use the link from your email to sign.");
+                return;
+            }
+            
+            const btn = document.getElementById('signBtn');
+            const originalText = btn.textContent;
+            btn.textContent = "Signing...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_URL}/contracts/${contractToken}/sign`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                if (res.ok) {
+                    alert("Signature recorded! Your contract has been sent to HR for final approval and PDF generation.");
+                    loadContract(); // Reload to show the signed state
+                } else {
+                    const err = await res.json();
+                    alert("Failed to sign contract: " + (err.error || 'Unknown error'));
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                alert("Network error. Could not connect to the server.");
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
         }
 
         // Run on page load
