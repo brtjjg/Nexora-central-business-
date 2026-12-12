@@ -58,9 +58,15 @@ router.post('/:id/execute', async (req, res) => {
 
         // Generate both PDFs using Puppeteer
         const browser = await puppeteer.launch({
-            args: ['--no-sandbox', '--disable-setuid-sandbox'],
-            headless: 'new'
-        });
+    args: [
+        '--no-sandbox', 
+        '--disable-setuid-sandbox',
+        '--single-process',
+        '--no-zygote',
+        '--disable-dev-shm-usage'
+    ],
+    headless: 'new'
+});
         const page = await browser.newPage();
         
         // 1. Generate Individual Contract PDF
