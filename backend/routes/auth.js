@@ -24,7 +24,7 @@ router.post('/google', async (req, res) => {
         const payload = ticket.getPayload();
         const email = payload.email;
 
-        // 2. Check if the email is authorized by Nexora (The Security Gate)
+        // 2. Check if the email is authorized by Nexora
         const { data: authorized, error: authError } = await supabase
             .from('authorized_emails')
             .select('*')
@@ -43,28 +43,15 @@ router.post('/google', async (req, res) => {
             .eq('email', email)
             .single();
 
-        // If employee doesn't exist yet, create a pending profile
         if (!employee) {
-            const { data: newEmp, error: createError } = await supabase
-                .from('employees')
-                .insert([{ 
-                    email: email, 
-                    full_name: payload.name || 'New Employee', 
-                    status: 'pending' 
-                }])
-                .select()
-                .single();
-            
-            if (createError) throw createError;
-            return res.status(202).json({ message: 'Profile created. Awaiting role assignment by Admin.', user: newEmp });
+            return res.status(403).json({ error: 'Employee record not found.' });
         }
 
-        // 4. Block if account is not active
         if (employee.status !== 'active') {
             return res.status(403).json({ error: `Account status is ${employee.status}. Please contact HR.` });
         }
 
-        // 5. Generate JWT Session Token
+        // 4. Generate JWT Session Token
         const sessionToken = jwt.sign(
             { 
                 id: employee.id, 
@@ -76,11 +63,11 @@ router.post('/google', async (req, res) => {
             { expiresIn: '12h' }
         );
 
-        // 6. Set secure HTTP-only cookie
+        // 5. Set secure HTTP-only cookie (STRICT SETTINGS FOR VERCEL -> RENDER)
         res.cookie('nx_session', sessionToken, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'none',
+            secure: true,          // Must be true because Vercel is HTTPS
+            sameSite: 'none',      // Must be 'none' because they are on different domains
             maxAge: 12 * 60 * 60 * 1000 // 12 hours
         });
 
