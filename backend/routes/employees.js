@@ -243,4 +243,27 @@ router.get('/contract/:token', async (req, res) => {
     }
 });
 
+// POST /api/employees/:id/approve - Approve onboarding
+router.post('/:id/approve', requireAdmin, async (req, res) => {
+    const { id } = req.params;
+
+    try {
+        const { data: employee, error } = await supabase
+            .from('employees')
+            .update({ status: 'active' })
+            .eq('id', id)
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        // Optional: Send approval email here if you want
+
+        res.json({ success: true, message: 'Employee approved and activated.', employee });
+    } catch (error) {
+        console.error("Approval Error:", error);
+        res.status(500).json({ error: 'Failed to approve employee' });
+    }
+});
+
 module.exports = router;
