@@ -115,4 +115,46 @@ router.post('/invite', requireAdmin, async (req, res) => {
     }
 });
 
+// POST /api/employees/activate
+router.post('/activate', async (req, res) => {
+    const { token } = req.body;
+
+    if (!token) return res.status(400).json({ error: 'Token is required' });
+
+    try {
+        // 1. Verify the token exists and is not expired
+        const { data: invite, error: inviteError } = await supabase
+            .from('invitations')
+            .select('*')
+            .eq('token', token)
+            .eq('used', false)
+            .gt('expires_at', new Date().toISOString())
+            .single();
+
+        if (inviteError || !invite) {
+            return res.status(400).json({ error: 'Invalid or expired invitation link.' });
+        }
+
+        // 2. Update Employee Status to 'active'
+        const { error: empError } = await supabase
+            .from('employees')
+            .update({ status: 'active' })
+            .eq('email', invite.email);
+
+        if (empError) throw empError;
+
+        // 3. Mark invite as used
+        await supabase
+            .from('invitations')
+            .update({ used: true })
+            .eq('id', invite.id);
+
+        res.json({ success: true, message: 'Account activated successfully!' });
+
+    } catch (error) {
+        console.error("Activation Error:", error);
+        res.status(500).json({ error: 'Server error during activation' });
+    }
+});
+
 module.exports = router;
