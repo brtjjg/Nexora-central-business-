@@ -5,52 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexora Central Business | Secure Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
-            --navy: #101B35;
-            --blue: #2563EB;
-            --purple: #8B5CF6;
-            --white: #FFFFFF;
-            --slate: #64748B;
-            --bg: #0B1120;
+            --navy: #101B35; --blue: #2563EB; --purple: #8B5CF6;
+            --white: #FFFFFF; --slate: #64748B; --bg: #0B1120;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-
-        body {
-            background-color: var(--bg);
-            background-image: radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%);
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
-        }
-
-        .login-card {
-            background: rgba(16, 27, 53, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            padding: 3rem 2.5rem;
-            width: 100%;
-            max-width: 440px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .login-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--blue), var(--purple));
-        }
-
+        body { background-color: var(--bg); background-image: radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%); height: 100vh; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .login-card { background: rgba(16, 27, 53, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 3rem 2.5rem; width: 100%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); text-align: center; position: relative; overflow: hidden; }
+        .login-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--purple)); }
         .brand-title { font-size: 2rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.25rem; }
         .brand-subtitle { font-size: 0.85rem; color: var(--purple); text-transform: uppercase; letter-spacing: 4px; font-weight: 600; margin-bottom: 2.5rem; }
         h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
@@ -58,28 +22,8 @@
         .google-btn-container { display: flex; justify-content: center; margin-bottom: 2rem; }
         .footer-text { font-size: 0.7rem; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; margin-top: 2rem; }
         .footer-text span { color: var(--blue); font-weight: 600; }
-
-        /* Loading overlay */
-        #loadingOverlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(11, 17, 32, 0.9);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            color: white;
-        }
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border-left-color: var(--blue);
-            animation: spin 1s linear infinite;
-            margin-bottom: 1rem;
-        }
+        #loadingOverlay { display: none; position: fixed; inset: 0; background: rgba(11, 17, 32, 0.9); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; color: white; }
+        .spinner { border: 4px solid rgba(255, 255, 255, 0.1); width: 40px; height: 40px; border-radius: 50%; border-left-color: var(--blue); animation: spin 1s linear infinite; margin-bottom: 1rem; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
@@ -92,7 +36,6 @@
         <h1>Welcome back</h1>
         <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
 
-        <!-- Google Login Button -->
         <div id="g_id_onload"
              data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
              data-context="signin"
@@ -116,7 +59,6 @@
         </div>
     </div>
 
-    <!-- Loading Overlay -->
     <div id="loadingOverlay">
         <div class="spinner"></div>
         <p>Verifying corporate access...</p>
@@ -126,7 +68,6 @@
         const API_URL = 'https://nexora-central-business.onrender.com/api';
 
         async function handleCredentialResponse(response) {
-            // Show loading screen
             document.getElementById('loadingOverlay').style.display = 'flex';
 
             try {
@@ -134,23 +75,24 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ credential: response.credential }),
-                    credentials: 'include' // Crucial for receiving the HTTP-only cookie
+                    credentials: 'include' // Crucial
                 });
 
                 const data = await res.json();
 
                 if (res.ok) {
-                    // Login successful -> Redirect to Dashboard
-                    window.location.href = 'dashboard.html';
+                    // Delay redirect by 1 second to ensure the browser saves the cookie
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
                 } else {
-                    // Access denied or pending approval
                     document.getElementById('loadingOverlay').style.display = 'none';
                     alert(`Access: ${data.error || data.message}`);
                 }
             } catch (err) {
                 document.getElementById('loadingOverlay').style.display = 'none';
                 console.error(err);
-                alert('Network error. Could not connect to the Nexora API. Please check if the backend is running.');
+                alert('Network error. Could not connect to the Nexora API.');
             }
         }
     </script>
