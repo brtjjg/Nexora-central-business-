@@ -12,6 +12,7 @@ const requireAdmin = (req, res, next) => {
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        // Level 1 is CEO, Level 2 is Manager. Level 3 (Employee) cannot access.
         if (decoded.roleLevel > 2) return res.status(403).json({ error: 'Admin access required' });
         req.user = decoded;
         next();
@@ -20,18 +21,40 @@ const requireAdmin = (req, res, next) => {
     }
 };
 
-// Setup Nodemailer (using Gmail App Password)
+// Setup Nodemailer using Brevo (Sendinblue)
 const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: "smtp-relay.brevo.com",
+    port: 587,
+    secure: false, // Use STARTTLS (upgrade to TLS)
     auth: {
-        user: process.env.EMAIL_USER, // e.g., nexoraacademyhelpdesk@gmail.com
-        pass: process.env.EMAIL_PASS  // App Password from Google
+        user: process.env.BREVO_SMTP_LOGIN, // Your Brevo login email
+        pass: process.env.BREVO_SMTP_KEY    // Your Brevo SMTP Key
     }
 });
 
-// POST /api/employees/invite
+// GET /api/employees - List all employees
+router.get('/', requireAdmin, async (req, res) => {
+    try {
+        const { data: employees, error } = await supabase
+            .from('employees')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) throw error;
+        res.json({ employees });
+    } catch (error) {
+        console.error("Fetch Employees Error:", error);
+        res.status(500).json({ error: 'Failed to fetch employees' });
+    }
+});
+
+// POST /api/employees/invite - Invite new employee
 router.post('/invite', requireAdmin, async (req, res) => {
-    const { full_name, email, role_id, department_id } = req.body;
+    const { full_name, email } = req.body;
+
+    if (!full_name || !email) {
+        return res.status(400).json({ error: 'Name and email are required' });
+    }
 
     try {
         // 1. Generate Invitation Token
@@ -49,8 +72,6 @@ router.post('/invite', requireAdmin, async (req, res) => {
             .insert([{
                 full_name,
                 email,
-                role_id,
-                department_id,
                 status: 'pending'
             }])
             .select()
@@ -58,27 +79,31 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (empError) throw empError;
 
-        // 3. Send Email
+        // 3. Send Email via Brevo
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
         
         await transporter.sendMail({
-            from: '"Nexora Management" <nexoraacademyhelpdesk@gmail.com>',
+            from: '"Nexora Management" <nexoraacademyhelpdesk@gmail.com>', // This must be a verified sender in Brevo
             to: email,
             subject: 'Welcome to Nexora – Your Employee Account Invitation',
             html: `
-                <h2>Welcome to Nexora, ${full_name}!</h2>
-                <p>Your employee account has been created successfully.</p>
-                <p>To activate your account, click the secure link below:</p>
-                <a href="${activationLink}" style="background:#2563EB;color:white;padding:10px 20px;text-decoration:none;border-radius:5px;">Activate Account</a>
-                <p>This link expires in 48 hours.</p>
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+                    <h2 style="color: #101E38;">Welcome to Nexora, ${full_name}!</h2>
+                    <p>Your employee account has been created successfully.</p>
+                    <p>To activate your account and set up your dashboard, click the secure link below:</p>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="${activationLink}" style="background:#2563EB; color:white; padding:12px 24px; text-decoration:none; border-radius:6px; font-weight:bold;">Activate Your Account</a>
+                    </div>
+                    <p style="font-size: 12px; color: #64748B;">This link expires in 48 hours. If you did not expect this email, please ignore it.</p>
+                </div>
             `
         });
 
         res.status(201).json({ success: true, employee });
 
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Failed to create employee or send email.' });
+        console.error("Employee Invite Error:", error);
+        res.status(500).json({ error: 'Failed to create employee or send email. Please check server logs.' });
     }
 });
 
