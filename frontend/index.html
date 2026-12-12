@@ -142,20 +142,12 @@
 
                 // Hide loading screen
                 document.getElementById('loadingOverlay').style.display = 'none';
-
-                if (res.ok) {
-                    // Login successful
-                    alert(`Welcome back, ${data.user.name}.\nRole: ${data.user.role}`);
-                    // Future: window.location.href = '/dashboard.html';
-                } else {
-                    // Access denied or pending approval
-                    alert(`Access: ${data.error || data.message}`);
-                }
-            } catch (err) {
-                document.getElementById('loadingOverlay').style.display = 'none';
-                console.error(err);
-                alert('Network error. Could not connect to the Nexora API. Please check if the backend is running.');
-            }
+if (res.ok) {
+    // Login successful - Redirect to dashboard
+    window.location.href = 'dashboard.html';
+} else {
+    alert(`Access: ${data.error || data.message}`);
+}
         }
     </script>
 </body>
