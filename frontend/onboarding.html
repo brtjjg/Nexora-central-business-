@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Employee Onboarding | Nexora</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -15,13 +15,16 @@
         .step { display: none; }
         .step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        #signature-pad { border: 2px dashed #cbd5e1; border-radius: 8px; touch-action: none; width: 100%; height: 200px; background: #f8fafc; cursor: crosshair; }
+        
+        /* Signature Pad styling */
+        .canvas-container { position: relative; border: 2px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; cursor: crosshair; }
+        #signature-pad { width: 100%; height: 200px; touch-action: none; }
+        .pen-hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #94a3b8; pointer-events: none; font-size: 1.2rem; }
     </style>
 </head>
-<body class="bg-light font-sans text-slate-800 min-h-screen">
+<body class="bg-light font-sans text-slate-800 min-h-screen pb-20">
 
-    <!-- Header -->
-    <header class="bg-navy text-white py-4 shadow-md">
+    <header class="bg-navy text-white py-4 shadow-md sticky top-0 z-50">
         <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
             <h1 class="text-xl font-bold tracking-widest">NEXORA</h1>
             <span class="text-sm text-slate-300">Employee Onboarding</span>
@@ -48,7 +51,10 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div><label class="block text-sm font-medium mb-1">Full Legal Name</label><input type="text" id="fullName" required class="w-full border rounded-lg p-2"></div>
                         <div><label class="block text-sm font-medium mb-1">Phone Number</label><input type="tel" id="phone" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Date of Birth</label><input type="date" id="dob" required class="w-full border rounded-lg p-2"></div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Date of Birth</label>
+                            <input type="date" id="dob" required max="2026-12-31" class="w-full border rounded-lg p-2">
+                        </div>
                         <div><label class="block text-sm font-medium mb-1">Nationality</label><input type="text" id="nationality" required class="w-full border rounded-lg p-2"></div>
                         <div><label class="block text-sm font-medium mb-1">National ID / Passport</label><input type="text" id="nationalId" required class="w-full border rounded-lg p-2"></div>
                         <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Physical Address</label><input type="text" id="address" required class="w-full border rounded-lg p-2"></div>
@@ -64,13 +70,46 @@
                 <!-- STEP 2: EDUCATION -->
                 <div id="step-2" class="step">
                     <h2 class="text-2xl font-bold text-navy mb-4">Education & Training</h2>
-                    <div class="grid grid-cols-1 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Highest Level of Education</label>
-                            <select id="education" class="w-full border rounded-lg p-2">
-                                <option>High School</option><option>Diploma</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>PhD</option>
-                            </select>
+                    
+                    <h3 class="text-md font-bold text-slate-700 mt-4 mb-2">High School (Compulsory)</h3>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">High School Name</label>
+                        <input list="schools" id="highSchool" required class="w-full border rounded-lg p-2" placeholder="Type to search...">
+                        <datalist id="schools">
+                            <option value="Alliance High School">
+                            <option value="Kenya High School">
+                            <option value="Starehe Boys Centre">
+                            <option value="Loreto High School">
+                            <option value="Mang'u High School">
+                        </datalist>
+                    </div>
+
+                    <h3 class="text-md font-bold text-slate-700 mt-6 mb-2">University / College</h3>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Institution Name</label>
+                        <input list="universities" id="university" class="w-full border rounded-lg p-2" placeholder="Type to search...">
+                        <datalist id="universities">
+                            <option value="University of Nairobi">
+                            <option value="Kenyatta University">
+                            <option value="JKUAT">
+                            <option value="Strathmore University">
+                            <option value="Moi University">
+                        </datalist>
+                    </div>
+
+                    <h3 class="text-md font-bold text-slate-700 mt-6 mb-2">Other Professional Certifications</h3>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Certification Name</label>
+                        <input type="text" id="otherEducation" class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <!-- Institution Request -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6 flex items-start gap-3">
+                        <input type="checkbox" id="institutionRequest" class="mt-1 w-4 h-4 text-blue-600 rounded">
+                        <div>
+                            <label for="institutionRequest" class="font-semibold text-blue-900 text-sm cursor-pointer">My institution is not listed</label>
+                            <p class="text-xs text-blue-700 mt-1">Check this box and we will send a reminder to our team to review and add your institution to the system.</p>
                         </div>
-                        <div><label class="block text-sm font-medium mb-1">Institution Name</label><input type="text" id="institution" required class="w-full border rounded-lg p-2"></div>
                     </div>
                 </div>
 
@@ -90,11 +129,35 @@
                     <div class="bg-red-50 text-red-700 p-3 rounded-lg text-sm mb-4">
                         <strong>Restricted:</strong> This information is encrypted and only visible to the Finance department.
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Bank Name</label><input type="text" id="bankName" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Account Name</label><input type="text" id="bankAccountName" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Account Number</label><input type="text" id="bankAccountNumber" required class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">KRA PIN (Tax ID)</label><input type="text" id="kraPin" required class="w-full border rounded-lg p-2"></div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold mb-2">Select Payment Method</label>
+                        <div class="flex gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="bank" onchange="togglePayment('bank')" checked class="text-blue-600">
+                                Bank Transfer
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="mpesa" onchange="togglePayment('mpesa')" class="text-green-600">
+                                M-Pesa
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bank Fields -->
+                    <div id="bankFields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Bank Name</label><input type="text" id="bankName" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Account Name</label><input type="text" id="bankAccountName" class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Account Number</label><input type="text" id="bankAccountNumber" class="w-full border rounded-lg p-2"></div>
+                    </div>
+
+                    <!-- M-Pesa Fields (Hidden by default) -->
+                    <div id="mpesaFields" class="hidden grid-cols-1 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">M-Pesa Phone Number</label><input type="tel" id="mpesaNumber" class="w-full border rounded-lg p-2" placeholder="e.g., 0712345678"></div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium mb-1">KRA PIN (Tax ID)</label><input type="text" id="kraPin" class="w-full border rounded-lg p-2">
                     </div>
                 </div>
 
@@ -104,10 +167,16 @@
                     <p class="text-sm text-slate-600 mb-4 leading-relaxed">
                         I hereby declare that all the information provided in this onboarding form is true, complete, and accurate to the best of my knowledge. I understand that providing false information may result in termination of employment. I consent to Nexora processing my data for employment purposes.
                     </p>
-                    <label class="block text-sm font-bold mb-2">Sign below:</label>
-                    <canvas id="signature-pad"></canvas>
+                    
+                    <label class="block text-sm font-bold mb-2">Sign below using your finger or mouse:</label>
+                    
+                    <div class="canvas-container" id="canvasContainer">
+                        <div class="pen-hint" id="penHint">✒️ Click here to start signing</div>
+                        <canvas id="signature-pad"></canvas>
+                    </div>
+                    
                     <div class="mt-2 flex justify-end">
-                        <button type="button" onclick="clearSignature()" class="text-sm text-slate-500 hover:text-red-500">Clear Signature</button>
+                        <button type="button" onclick="clearSignature()" class="text-sm text-slate-500 hover:text-red-500 font-medium">Clear Signature</button>
                     </div>
                 </div>
 
@@ -129,7 +198,7 @@
         const employeeEmail = urlParams.get('email');
 
         if (!employeeEmail) {
-            alert("Error: No email provided. Please use the activation link from your email.");
+            alert("Error: No email provided.");
             window.location.href = 'index.html';
         }
 
@@ -139,69 +208,95 @@
             currentStep += direction;
             document.getElementById(`step-${currentStep}`).classList.add('active');
 
-            // Update UI
             document.getElementById('progressBar').style.width = `${(currentStep / totalSteps) * 100}%`;
-            
             document.getElementById('btnPrev').classList.toggle('hidden', currentStep === 1);
             
             if (currentStep === totalSteps) {
                 document.getElementById('btnNext').classList.add('hidden');
                 document.getElementById('btnSubmit').classList.remove('hidden');
+                // Fix canvas rendering when the step becomes visible
+                setTimeout(resizeCanvas, 100); 
             } else {
                 document.getElementById('btnNext').classList.remove('hidden');
                 document.getElementById('btnSubmit').classList.add('hidden');
             }
         }
 
+        // --- Payment Toggle ---
+        function togglePayment(method) {
+            if (method === 'bank') {
+                document.getElementById('bankFields').classList.remove('hidden');
+                document.getElementById('bankFields').classList.add('grid');
+                document.getElementById('mpesaFields').classList.add('hidden');
+                document.getElementById('mpesaFields').classList.remove('grid');
+            } else {
+                document.getElementById('bankFields').classList.add('hidden');
+                document.getElementById('bankFields').classList.remove('grid');
+                document.getElementById('mpesaFields').classList.remove('hidden');
+                document.getElementById('mpesaFields').classList.add('grid');
+            }
+        }
+
         // --- Signature Pad Logic ---
         const canvas = document.getElementById('signature-pad');
         const ctx = canvas.getContext('2d');
+        const penHint = document.getElementById('penHint');
         let isDrawing = false;
         let hasSigned = false;
 
-        // Fix canvas resolution for retina displays
         function resizeCanvas() {
             const ratio = Math.max(window.devicePixelRatio || 1, 1);
-            canvas.width = canvas.offsetWidth * ratio;
-            canvas.height = canvas.offsetHeight * ratio;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
             ctx.scale(ratio, ratio);
+            
+            // Set default pen style
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#101E38';
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
-        canvas.addEventListener('mousedown', startDrawing);
-        canvas.addEventListener('mousemove', draw);
-        canvas.addEventListener('mouseup', stopDrawing);
-        canvas.addEventListener('mouseout', stopDrawing);
-        
-        // Touch support
-        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e.touches[0]); });
-        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e.touches[0]); });
-        canvas.addEventListener('touchend', stopDrawing);
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX;
+            let clientY = e.clientY;
+            
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            }
+            
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
 
         function startDrawing(e) {
+            e.preventDefault();
             isDrawing = true;
             hasSigned = true;
-            draw(e);
+            penHint.style.display = 'none';
+            
+            const { x, y } = getCoordinates(e);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
         }
 
         function draw(e) {
             if (!isDrawing) return;
-            const rect = canvas.getBoundingClientRect();
-            const x = (e.clientX || e.pageX) - rect.left;
-            const y = (e.clientY || e.pageY) - rect.top;
+            e.preventDefault();
             
-            ctx.lineWidth = 2;
-            ctx.lineCap = 'round';
-            ctx.strokeStyle = '#101E38';
-            
+            const { x, y } = getCoordinates(e);
             ctx.lineTo(x, y);
             ctx.stroke();
             ctx.beginPath();
             ctx.moveTo(x, y);
         }
 
-        function stopDrawing() {
+        function stopDrawing(e) {
+            if (e) e.preventDefault();
             isDrawing = false;
             ctx.beginPath();
         }
@@ -209,7 +304,19 @@
         function clearSignature() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             hasSigned = false;
+            penHint.style.display = 'block';
         }
+
+        // Mouse Events
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        
+        // Touch Events
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        canvas.addEventListener('touchend', stopDrawing, { passive: false });
 
         // --- Submit Form ---
         document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
@@ -223,6 +330,8 @@
             btn.textContent = 'Submitting...';
             btn.disabled = true;
 
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
             const formData = {
                 fullName: document.getElementById('fullName').value,
                 phone: document.getElementById('phone').value,
@@ -233,17 +342,23 @@
                 kinName: document.getElementById('kinName').value,
                 kinRelationship: document.getElementById('kinRelationship').value,
                 kinPhone: document.getElementById('kinPhone').value,
-                education: document.getElementById('education').value,
-                institution: document.getElementById('institution').value,
+                
+                highSchool: document.getElementById('highSchool').value,
+                university: document.getElementById('university').value,
+                otherEducation: document.getElementById('otherEducation').value,
+                institutionRequest: document.getElementById('institutionRequest').checked,
+
                 prevEmployer: document.getElementById('prevEmployer').value,
                 prevRole: document.getElementById('prevRole').value,
-                bankName: document.getElementById('bankName').value,
-                bankAccountName: document.getElementById('bankAccountName').value,
-                bankAccountNumber: document.getElementById('bankAccountNumber').value,
+                
+                paymentMethod: paymentMethod,
+                mpesaNumber: paymentMethod === 'mpesa' ? document.getElementById('mpesaNumber').value : null,
+                bankName: paymentMethod === 'bank' ? document.getElementById('bankName').value : null,
+                bankAccountName: paymentMethod === 'bank' ? document.getElementById('bankAccountName').value : null,
+                bankAccountNumber: paymentMethod === 'bank' ? document.getElementById('bankAccountNumber').value : null,
                 kraPin: document.getElementById('kraPin').value
             };
 
-            // Convert canvas signature to base64 image
             const signatureDataUrl = canvas.toDataURL('image/png');
 
             try {
@@ -258,31 +373,30 @@
                 });
 
                 if (res.ok) {
-                    // Replace form with success message
                     document.querySelector('main').innerHTML = `
                         <div class="bg-white p-8 rounded-2xl shadow-sm text-center max-w-lg mx-auto mt-20">
                             <div class="text-green-500 text-6xl mb-4">✓</div>
                             <h1 class="text-2xl font-bold text-navy mb-2">Application Submitted!</h1>
                             <p class="text-slate-600 mb-6">Your onboarding information has been securely submitted to Nexora.</p>
                             <div class="bg-amber-50 text-amber-700 p-4 rounded-lg mb-6 text-sm">
-                                <strong>Status:</strong> Awaiting Approval<br>
-                                HR, Finance, and Management will review your profile. You will receive an email once your account is fully activated.
+                                <strong>Next Steps:</strong> Check your email inbox! We have sent you a summary of your information and your Employment Contract. Your profile is now under review by HR.
                             </div>
                             <a href="index.html" class="text-blue font-semibold hover:underline">Return to Login</a>
                         </div>
                     `;
                 } else {
                     const err = await res.json();
-                    alert("Error: " + err.error);
+                    alert("Error: " + (err.error || "Failed to submit"));
                     btn.textContent = 'Submit Onboarding';
                     btn.disabled = false;
                 }
             } catch (err) {
-                alert("Network error. Please try again.");
+                alert("Network error. Please check your connection.");
                 btn.textContent = 'Submit Onboarding';
                 btn.disabled = false;
             }
         });
+
     </script>
 </body>
 </html>
