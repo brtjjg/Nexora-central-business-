@@ -67,15 +67,13 @@ router.post('/invite', requireAdmin, async (req, res) => {
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
                     <div style="background-color: #101E38; padding: 25px; text-align: center; border-radius: 8px 8px 0 0;">
                         <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 2px;">NEXORA</h1>
-                        <p style="color: #94a3b8; margin: 5px 0 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 4px;">Central Business</p>
                     </div>
                     <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                         <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
-                        <p style="color: #475569; line-height: 1.6;">Your employee profile has been created in the Nexora Central Business system.</p>
+                        <p style="color: #475569; line-height: 1.6;">Your employee profile has been created. To access your workspace and complete your registration, click below.</p>
                         <div style="text-align: center; margin: 35px 0;">
-                            <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">Start Onboarding</a>
+                            <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Start Onboarding</a>
                         </div>
-                        <p style="color: #64748b; font-size: 14px; line-height: 1.6;"><strong>Important:</strong> This secure link expires in 48 hours.</p>
                     </div>
                 </div>
             `
@@ -142,8 +140,8 @@ router.post('/onboarding', async (req, res) => {
                 institution_request: formData.institutionRequest,
                 previous_employer: formData.prevEmployer,
                 previous_role: formData.prevRole,
-                department: formData.department,     // Populated from Step 4
-                job_title: formData.jobTitle,        // Populated from Step 4
+                department: formData.department,     
+                job_title: formData.jobTitle,        
                 employee_category: formData.employeeCategory,
                 payment_method: formData.paymentMethod,
                 mpesa_number: formData.mpesaNumber,
@@ -160,7 +158,6 @@ router.post('/onboarding', async (req, res) => {
 
         await supabase.from('employees').update({ status: 'pending_approval' }).eq('id', employee.id);
 
-        // SEND EMAIL WITH SECURE TOKEN LINK
         const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
         const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
         
@@ -172,14 +169,12 @@ router.post('/onboarding', async (req, res) => {
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                     <h2 style="color: #101E38;">Dear ${formData.fullName},</h2>
                     <p>Thank you for completing your onboarding profile.</p>
-                    <p>Please review and sign your official Employment Contract below.</p>
+                    <p>Please review your official Employment Contract below.</p>
                     <div style="text-align: center; margin: 30px 0;">
-                        <!-- SECURE TOKEN LINK -->
                         <a href="https://nexora-central-business-frontend.vercel.app/contract.html?token=${employee.contract_token}" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-                            View & Sign Contract
+                            View Contract
                         </a>
                     </div>
-                    <p style="color: #64748b; font-size: 13px;">Your application is now under review by HR and Management.</p>
                 </div>
             `
         };
@@ -197,12 +192,78 @@ router.post('/onboarding', async (req, res) => {
     }
 });
 
+// POST /api/employees/:id/approve - Approve onboarding & Send Email
+router.post('/:id/approve', requireAdmin, async (req, res) => {
+    const { id } = req.params;
+
+    try {
+        // 1. Update Employee Status to Active
+        const { data: employee, error: updateError } = await supabase
+            .from('employees')
+            .update({ status: 'active' })
+            .eq('id', id)
+            .select()
+            .single();
+
+        if (updateError) throw updateError;
+        if (!employee) return res.status(404).json({ error: 'Employee not found' });
+
+        // 2. Send Approval Email via Brevo
+        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
+        const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
+        
+        const emailData = {
+            sender: { name: senderName, email: senderEmail },
+            to: [{ email: employee.email, name: employee.full_name }],
+            subject: 'Your Nexora Account is Active!',
+            htmlContent: `
+                <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
+                    <div style="background-color: #101E38; padding: 25px; text-align: center; border-radius: 8px 8px 0 0;">
+                        <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 2px;">NEXORA</h1>
+                    </div>
+                    <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
+                        <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${employee.full_name}!</h2>
+                        <p style="color: #475569; line-height: 1.6;">
+                            Congratulations! Your onboarding has been successfully reviewed and approved by Nexora HR.
+                        </p>
+                        <p style="color: #475569; line-height: 1.6;">
+                            Your account is now active. You can now log in to access your dashboard and view your employment details.
+                        </p>
+                        <div style="text-align: center; margin: 35px 0;">
+                            <a href="https://nexora-central-business-frontend.vercel.app/" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
+                                Login to Your Dashboard
+                            </a>
+                        </div>
+                        <p style="color: #64748b; font-size: 14px;">If you have any questions, please contact the HR department.</p>
+                    </div>
+                </div>
+            `
+        };
+
+        const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
+            body: JSON.stringify(emailData)
+        });
+
+        if (!brevoRes.ok) {
+            console.error("Brevo failed to send approval email");
+            // We don't fail the whole request if email fails, but we log it
+        }
+
+        res.json({ success: true, message: 'Employee approved and activation email sent.' });
+
+    } catch (error) {
+        console.error("Approval Error:", error);
+        res.status(500).json({ error: 'Failed to approve employee' });
+    }
+});
+
 // GET /api/employees/contract/:token - Fetch contract data securely
 router.get('/contract/:token', async (req, res) => {
     const { token } = req.params;
 
     try {
-        // Look up employee by the SECURE CONTRACT TOKEN, not email
         const { data: employee, error: empError } = await supabase
             .from('employees')
             .select(`*, employee_profiles (*)`)
@@ -214,56 +275,33 @@ router.get('/contract/:token', async (req, res) => {
         }
 
         const profile = employee.employee_profiles || {};
-        
-        const contractData = {
-            employeeName: profile.full_name || employee.full_name,
-            nationalId: profile.national_id || 'Pending',
-            address: profile.physical_address || 'Pending',
-            phone: profile.phone || 'Pending',
-            
-            jobTitle: profile.job_title || 'Pending Approval',
-            department: profile.department || 'Pending Approval',
-            employmentType: profile.employee_category || 'Permanent',
-            startDate: profile.start_date || new Date().toISOString().split('T')[0],
-            jobGrade: profile.job_grade || 'N/A',
-            
-            salary: profile.approved_salary || 0,
-            paymentMethod: profile.payment_method === 'mpesa' ? `M-Pesa (${profile.mpesa_number})` : `Bank Transfer (${profile.bank_name})`,
-            noticePeriod: profile.notice_period || '30 Days',
-            
-            status: employee.status,
-            signature: profile.signature_data_url
-        };
-
-        res.json({ success: true, contract: contractData });
+        res.json({ success: true, contract: formatContractData(employee, profile) });
 
     } catch (error) {
-        console.error("Contract Fetch Error:", error);
         res.status(500).json({ error: 'Failed to fetch contract data' });
     }
 });
 
-// POST /api/employees/:id/approve - Approve onboarding
-router.post('/:id/approve', requireAdmin, async (req, res) => {
-    const { id } = req.params;
-
-    try {
-        const { data: employee, error } = await supabase
-            .from('employees')
-            .update({ status: 'active' })
-            .eq('id', id)
-            .select()
-            .single();
-
-        if (error) throw error;
-
-        // Optional: Send approval email here if you want
-
-        res.json({ success: true, message: 'Employee approved and activated.', employee });
-    } catch (error) {
-        console.error("Approval Error:", error);
-        res.status(500).json({ error: 'Failed to approve employee' });
-    }
-});
+function formatContractData(employee, profile) {
+    return {
+        employeeName: profile.full_name || employee.full_name,
+        nationalId: profile.national_id || 'Not Provided',
+        address: profile.physical_address || 'Not Provided',
+        phone: profile.phone || 'Not Provided',
+        
+        jobTitle: profile.job_title || 'Pending Approval',
+        department: profile.department || 'Pending Approval',
+        employmentType: profile.employee_category || 'Permanent',
+        startDate: profile.start_date || 'Pending',
+        jobGrade: profile.job_grade || 'N/A',
+        
+        salary: profile.approved_salary || 0,
+        paymentMethod: profile.payment_method === 'mpesa' ? `M-Pesa (${profile.mpesa_number})` : `Bank Transfer (${profile.bank_name})`,
+        noticePeriod: profile.notice_period || '30 Days',
+        
+        status: employee.status,
+        signature: profile.signature_data_url
+    };
+}
 
 module.exports = router;
