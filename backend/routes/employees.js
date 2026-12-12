@@ -69,7 +69,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
                 full_name,
                 email,
                 role_id: role_id || null,
-                status: 'onboarding' // They must complete onboarding first
+                status: 'onboarding'
             }], { onConflict: 'email' })
             .select()
             .single();
@@ -80,7 +80,6 @@ router.post('/invite', requireAdmin, async (req, res) => {
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
         
         const brevoApiKey = process.env.BREVO_API_KEY; 
-        // Fallbacks just in case env vars fail
         const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
         const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
 
@@ -90,45 +89,29 @@ router.post('/invite', requireAdmin, async (req, res) => {
             subject: 'Action Required: Complete Your Nexora Employee Onboarding',
             htmlContent: `
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
-                    
-                    <!-- Header -->
                     <div style="background-color: #101E38; padding: 25px; text-align: center; border-radius: 8px 8px 0 0;">
                         <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 2px;">NEXORA</h1>
                         <p style="color: #94a3b8; margin: 5px 0 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 4px;">Central Business</p>
                     </div>
-                    
-                    <!-- Body -->
                     <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                         <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
                         <p style="color: #475569; line-height: 1.6;">
                             Your employee profile has been created in the Nexora Central Business system. To access your workspace and complete your registration, please click the secure button below.
                         </p>
-                        
                         <div style="text-align: center; margin: 35px 0;">
                             <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
                                 Start Onboarding
                             </a>
                         </div>
-                        
                         <p style="color: #64748b; font-size: 14px; line-height: 1.6;">
                             <strong>Important:</strong> This secure link expires in 48 hours. You will be required to set up your profile, provide emergency contacts, and digitally sign the company declaration.
                         </p>
-                        
                         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
-                        
-                        <!-- Professional Signature -->
                         <p style="color: #64748b; font-size: 13px; margin: 0; line-height: 1.5;">
                             Best regards,<br>
                             <strong style="color: #101E38;">Nexora Human Resources</strong><br>
-                            Nexora Central Business<br>
-                            <a href="mailto:hr@nexora.com" style="color: #2563EB; text-decoration: none;">hr@nexora.com</a>
+                            Nexora Central Business
                         </p>
-                    </div>
-                    
-                    <!-- Footer -->
-                    <div style="text-align: center; margin-top: 20px; color: #94a3b8; font-size: 11px;">
-                        &copy; 2026 Nexora Technologies. All rights reserved.<br>
-                        This is an automated message, please do not reply directly to this email.
                     </div>
                 </div>
             `
@@ -177,13 +160,11 @@ router.post('/activate', async (req, res) => {
             return res.status(400).json({ error: 'Invalid or expired invitation link.' });
         }
 
-        // Mark invite as used
         await supabase
             .from('invitations')
             .update({ used: true })
             .eq('id', invite.id);
 
-        // Return the email so the frontend can redirect to onboarding.html
         res.json({ success: true, email: invite.email });
 
     } catch (error) {
@@ -220,27 +201,76 @@ router.post('/onboarding', async (req, res) => {
                 kin_name: formData.kinName,
                 kin_relationship: formData.kinRelationship,
                 kin_phone: formData.kinPhone,
-                highest_education: formData.education,
-                institution: formData.institution,
+                
+                // Education
+                high_school: formData.highSchool,
+                university: formData.university,
+                other_education: formData.otherEducation,
+                institution_request: formData.institutionRequest,
+                
+                // Employment
                 previous_employer: formData.prevEmployer,
                 previous_role: formData.prevRole,
+                
+                // Financial
+                payment_method: formData.paymentMethod,
+                mpesa_number: formData.mpesaNumber,
                 bank_name: formData.bankName,
                 bank_account_name: formData.bankAccountName,
                 bank_account_number: formData.bankAccountNumber,
                 kra_pin: formData.kraPin,
+                
                 signature_data_url: signatureDataUrl,
                 onboarding_completed: true
             });
 
         if (profileError) throw profileError;
 
-        // 3. Change status to 'pending_approval' so they don't get dashboard access yet
+        // 3. Change status to 'pending_approval'
         await supabase
             .from('employees')
             .update({ status: 'pending_approval' })
             .eq('id', employee.id);
 
-        res.json({ success: true, message: 'Onboarding submitted successfully. Awaiting HR approval.' });
+        // 4. Send Final Email with Contract
+        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
+        const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
+        
+        const emailData = {
+            sender: { name: senderName, email: senderEmail },
+            to: [{ email: email, name: formData.fullName }],
+            subject: 'Onboarding Complete: Your Nexora Employment Contract',
+            htmlContent: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #101E38;">Dear ${formData.fullName},</h2>
+                    <p>Thank you for completing your onboarding profile. We have successfully received your information.</p>
+                    <p>Please find a summary of your submitted details and your official Employment Contract below.</p>
+                    
+                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                        <h3 style="margin-top: 0; color: #2563EB;">Profile Summary</h3>
+                        <p><strong>Phone:</strong> ${formData.phone}</p>
+                        <p><strong>National ID:</strong> ${formData.nationalId}</p>
+                        <p><strong>Emergency Contact:</strong> ${formData.kinName} (${formData.kinPhone})</p>
+                        <p><strong>Payment Method:</strong> ${formData.paymentMethod === 'mpesa' ? 'M-Pesa (' + formData.mpesaNumber + ')' : 'Bank Transfer'}</p>
+                    </div>
+
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="https://nexora-central-business-frontend.vercel.app/contract.html" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                            View Employment Contract
+                        </a>
+                    </div>
+                    <p style="color: #64748b; font-size: 13px;">Your application is now under review by HR and Management. You will be notified once your account is activated.</p>
+                </div>
+            `
+        };
+
+        await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
+            body: JSON.stringify(emailData)
+        });
+
+        res.json({ success: true, message: 'Onboarding submitted successfully.' });
     } catch (error) {
         console.error("Onboarding Submit Error:", error);
         res.status(500).json({ error: 'Failed to submit onboarding data' });
