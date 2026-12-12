@@ -11,28 +11,21 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        navy: '#101E38',
-                        electric: '#2563EB',
-                        light: '#F1F5F9'
-                    },
+                    colors: { navy: '#101E38', electric: '#2563EB', light: '#F1F5F9' },
                     fontFamily: { sans: ['Inter', 'sans-serif'] }
                 }
             }
         }
     </script>
     <style>
-        /* Custom scrollbar for sidebar */
         aside::-webkit-scrollbar { width: 5px; }
         aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
     </style>
 </head>
 <body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
 
-    <!-- Mobile Menu Overlay -->
     <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
 
-    <!-- Sidebar -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
             <span class="text-xl font-bold tracking-widest text-white">NEXORA</span>
@@ -41,9 +34,7 @@
         
         <div class="flex-1 overflow-y-auto py-4">
             <nav class="space-y-1 text-sm">
-                <a href="#" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric font-medium">
-                    Dashboard
-                </a>
+                <a href="#" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric font-medium">Dashboard</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">My Tasks</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Businesses</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
@@ -52,7 +43,7 @@
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Projects</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Communications</a>
-                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports & Analytics</a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Notifications</a>
                 <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Settings</a>
             </nav>
@@ -63,9 +54,7 @@
         </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
-        <!-- Header -->
         <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10">
             <div class="flex items-center gap-4">
                 <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
@@ -80,15 +69,12 @@
             </div>
         </header>
 
-        <!-- Content Area -->
         <div class="flex-1 overflow-y-auto p-4 md:p-8">
-            <!-- Welcome Banner -->
             <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                 <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
                 <p class="text-blue-100 text-sm md:text-base">Here is the consolidated overview of all Nexora businesses today.</p>
             </div>
 
-            <!-- Stats Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-electric">
                     <p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p>
@@ -108,10 +94,9 @@
                 </div>
             </div>
 
-            <!-- Charts Section -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                    <h3 class="font-semibold text-navy mb-4">Revenue Overview (6 Months)</h3>
+                    <h3 class="font-semibold text-navy mb-4">Revenue Overview</h3>
                     <canvas id="revenueChart" height="120"></canvas>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
@@ -125,20 +110,23 @@
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
 
-        // Toggle Mobile Sidebar
         function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('mobileOverlay');
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('mobileOverlay').classList.toggle('hidden');
         }
 
-        // Check Auth & Load Data
         async function initDashboard() {
             try {
-                // 1. Check Session
-                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
-                if (!res.ok) throw new Error('Not logged in');
+                // Fetch user session
+                const res = await fetch(`${API_URL}/auth/me`, { 
+                    credentials: 'include' 
+                });
+                
+                // If the cookie wasn't sent or is invalid, throw error
+                if (!res.ok) {
+                    console.error("Auth check failed. Status:", res.status);
+                    throw new Error('Not logged in');
+                }
                 
                 const data = await res.json();
                 const user = data.user;
@@ -149,74 +137,56 @@
                 document.getElementById('userInitial').textContent = user.email.charAt(0).toUpperCase();
                 document.getElementById('welcomeName').textContent = user.email.split('@')[0];
 
-                // 2. Fetch Live Stats
+                // Fetch Stats
                 const statsRes = await fetch(`${API_URL}/dashboard/stats`, { credentials: 'include' });
-                const stats = await statsRes.json();
+                
+                // If stats fail (e.g., database table missing), don't crash the page, just default to 0
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    document.getElementById('kpiRevenue').textContent = `$${stats.revenue.toLocaleString()}`;
+                    document.getElementById('kpiEmployees').textContent = stats.activeEmployees;
+                    document.getElementById('kpiTasks').textContent = stats.completedTasks;
+                    document.getElementById('kpiApprovals').textContent = stats.pendingApprovals;
+                }
 
-                // Update KPI Cards
-                document.getElementById('kpiRevenue').textContent = `$${stats.revenue.toLocaleString()}`;
-                document.getElementById('kpiEmployees').textContent = stats.activeEmployees;
-                document.getElementById('kpiTasks').textContent = stats.completedTasks;
-                document.getElementById('kpiApprovals').textContent = stats.pendingApprovals;
-
-                // Initialize Charts
                 initCharts();
 
             } catch (err) {
-                console.error(err);
-                window.location.href = 'index.html';
+                console.error("Dashboard Init Error:", err);
+                // Wait 1 second before redirecting to prevent infinite loops if there are network issues
+                setTimeout(() => { window.location.href = 'index.html'; }, 1000);
             }
         }
 
-        // Logout
         async function logout() {
             await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
             window.location.href = 'index.html';
         }
 
-        // Charts
         function initCharts() {
-            // Revenue Chart
             new Chart(document.getElementById('revenueChart').getContext('2d'), {
                 type: 'line',
                 data: {
                     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
                     datasets: [{
-                        label: 'Revenue',
-                        data: [12000, 19000, 15000, 22000, 24000, 24500], // Replace with real data later
-                        borderColor: '#2563EB',
-                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                        fill: true,
-                        tension: 0.4,
-                        borderWidth: 2
+                        label: 'Revenue', data: [12000, 19000, 15000, 22000, 24000, 24500],
+                        borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.4, borderWidth: 2
                     }]
                 },
-                options: { 
-                    responsive: true, 
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true } }
-                }
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
             });
 
-            // Department Chart
             new Chart(document.getElementById('deptChart').getContext('2d'), {
                 type: 'doughnut',
                 data: {
                     labels: ['Finance', 'HR', 'Technology', 'Operations'],
-                    datasets: [{
-                        data: [25, 15, 40, 20], // Replace with real data later
-                        backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'],
-                        borderWidth: 0
-                    }]
+                    datasets: [{ data: [25, 15, 40, 20], backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'], borderWidth: 0 }]
                 },
-                options: { 
-                    responsive: true, 
-                    cutout: '70%', 
-                    plugins: { legend: { position: 'bottom' } } 
-                }
+                options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
             });
         }
 
+        // Run
         initDashboard();
     </script>
 </body>
