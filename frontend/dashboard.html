@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#101B35',
+                        electric: '#2563EB',
+                        purple: '#8B5CF6',
+                        light: '#F1F5F9'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-20">
+        <div class="h-16 flex items-center px-6 border-b border-slate-700">
+            <span class="text-xl font-bold tracking-widest text-white">NEXORA</span>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <nav class="space-y-1">
+                <a href="#" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric">
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                    <span class="font-medium">My Tasks</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                    <span class="font-medium">Employees</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                    <span class="font-medium">Financials</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Header -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-8 z-10">
+            <h1 class="text-xl font-semibold text-navy" id="pageTitle">Overview</h1>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                    <p class="text-xs text-slate-500" id="userRole">Role</p>
+                </div>
+                <div class="w-10 h-10 bg-electric text-white rounded-full flex items-center justify-center font-bold" id="userInitial">N</div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-8">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-8 text-white mb-8 shadow-md">
+                <h2 class="text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
+                <p class="text-blue-100">Here is what's happening across Nexora Central today.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-electric">
+                    <p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p>
+                    <h3 class="text-3xl font-bold text-navy">$24,500</h3>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-purple">
+                    <p class="text-sm text-slate-500 font-medium mb-1">Active Employees</p>
+                    <h3 class="text-3xl font-bold text-navy">42</h3>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500">
+                    <p class="text-sm text-slate-500 font-medium mb-1">Tasks Completed</p>
+                    <h3 class="text-3xl font-bold text-navy">128</h3>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500">
+                    <p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p>
+                    <h3 class="text-3xl font-bold text-navy">7</h3>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-semibold text-navy mb-4">Revenue Overview</h3>
+                    <canvas id="revenueChart" height="100"></canvas>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-semibold text-navy mb-4">Department Performance</h3>
+                    <canvas id="deptChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+
+        // 1. Check Auth Session on Load
+        async function checkSession() {
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Not logged in');
+                
+                const data = await res.json();
+                const user = data.user;
+
+                // Populate User Info
+                document.getElementById('userName').textContent = user.email;
+                document.getElementById('userRole').textContent = user.role;
+                document.getElementById('userInitial').textContent = user.email.charAt(0).toUpperCase();
+                document.getElementById('welcomeName').textContent = user.email.split('@')[0];
+                document.getElementById('pageTitle').textContent = `${user.role} Dashboard`;
+
+                // Initialize Charts
+                initCharts();
+
+            } catch (err) {
+                // If not logged in, kick back to login page
+                window.location.href = 'index.html';
+            }
+        }
+
+        // 2. Logout
+        async function logout() {
+            await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+            window.location.href = 'index.html';
+        }
+
+        // 3. Chart.js Implementation
+        function initCharts() {
+            // Revenue Chart
+            const ctx1 = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: [12000, 19000, 15000, 22000, 24000, 24500],
+                        borderColor: '#2563EB',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+
+            // Department Chart
+            const ctx2 = document.getElementById('deptChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Finance', 'HR', 'Technology', 'Operations'],
+                    datasets: [{
+                        data: [30, 20, 35, 15],
+                        backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        // Run on page load
+        checkSession();
+    </script>
+</body>
+</html>
