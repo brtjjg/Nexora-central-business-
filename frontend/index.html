@@ -92,7 +92,7 @@
         <h1>Welcome back</h1>
         <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
 
-        <!-- Google Login Button - UPDATED WITH NEW CLIENT ID -->
+        <!-- Google Login Button -->
         <div id="g_id_onload"
              data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
              data-context="signin"
@@ -123,7 +123,6 @@
     </div>
 
     <script>
-        // Your live Render API URL
         const API_URL = 'https://nexora-central-business.onrender.com/api';
 
         async function handleCredentialResponse(response) {
@@ -140,14 +139,19 @@
 
                 const data = await res.json();
 
-                // Hide loading screen
+                if (res.ok) {
+                    // Login successful -> Redirect to Dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Access denied or pending approval
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                    alert(`Access: ${data.error || data.message}`);
+                }
+            } catch (err) {
                 document.getElementById('loadingOverlay').style.display = 'none';
-if (res.ok) {
-    // Login successful - Redirect to dashboard
-    window.location.href = 'dashboard.html';
-} else {
-    alert(`Access: ${data.error || data.message}`);
-}
+                console.error(err);
+                alert('Network error. Could not connect to the Nexora API. Please check if the backend is running.');
+            }
         }
     </script>
 </body>
