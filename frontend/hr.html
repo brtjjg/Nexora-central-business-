@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | HR Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#101E38',
+                        bg: '#F3F6FA',
+                        blue: '#2563EB',
+                        green: '#159B68',
+                        amber: '#D97706',
+                        red: '#DC2626',
+                        purple: '#7C3AED'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Accordion for Sidebar */
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="bg-bg font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- HR SIDEBAR -->
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700 bg-navy">
+            <span class="text-xl font-bold tracking-widest text-white">NEXORA <span class="text-xs font-normal text-slate-400">HR</span></span>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-4 text-sm">
+            <nav class="space-y-1" id="sidebarNav">
+                
+                <!-- 1. Overview -->
+                <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 bg-blue/20 text-blue border-r-4 border-blue font-medium transition">
+                    <span class="mr-3">📊</span> Dashboard
+                </a>
+
+                <!-- 2. Employee Management -->
+                <details class="group">
+                    <summary class="flex items-center justify-between px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                        <div class="flex items-center"><span class="mr-3">👥</span> Employee Management</div>
+                        <span class="text-xs">▼</span>
+                    </summary>
+                    <div class="bg-slate-900/50">
+                        <a href="#" onclick="switchView('employees', this)" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Employee Directory</a>
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Departments</a>
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Job Positions</a>
+                    </div>
+                </details>
+
+                <!-- 3. Recruitment -->
+                <details class="group">
+                    <summary class="flex items-center justify-between px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                        <div class="flex items-center"><span class="mr-3">📢</span> Recruitment</div>
+                        <span class="text-xs">▼</span>
+                    </summary>
+                    <div class="bg-slate-900/50">
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Job Vacancies</a>
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Applications</a>
+                    </div>
+                </details>
+
+                <!-- 4. Onboarding -->
+                <details class="group" open>
+                    <summary class="flex items-center justify-between px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                        <div class="flex items-center"><span class="mr-3">🚀</span> Onboarding</div>
+                        <span class="text-xs">▼</span>
+                    </summary>
+                    <div class="bg-slate-900/50">
+                        <a href="#" onclick="switchView('onboarding', this)" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">HR Approvals</a>
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Activation Invitations</a>
+                    </div>
+                </details>
+
+                <!-- 5. Contracts & Legal -->
+                <details class="group">
+                    <summary class="flex items-center justify-between px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">
+                        <div class="flex items-center"><span class="mr-3">📝</span> Contracts & Legal</div>
+                        <span class="text-xs">▼</span>
+                    </summary>
+                    <div class="bg-slate-900/50">
+                        <a href="#" onclick="switchView('contracts', this)" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Employment Contracts</a>
+                        <a href="#" class="block px-10 py-2 text-slate-400 hover:text-white hover:bg-white/5">Pending Signatures</a>
+                    </div>
+                </details>
+
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⏱️</span> Attendance & Leave</a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">💰</span> Payroll Coordination</a>
+                <a href="#" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⭐</span> Performance</a>
+                
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <!-- Top Navigation -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
+            <div class="flex items-center gap-4 w-full md:w-1/2">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <div class="relative w-full max-w-md hidden sm:block">
+                    <input type="text" placeholder="Search employees, documents..." class="w-full bg-bg border border-slate-200 rounded-full py-2 px-10 text-sm focus:outline-none focus:border-blue">
+                    <span class="absolute left-3 top-2.5 text-slate-400">🔍</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <span class="text-xl cursor-pointer">🔔</span>
+                    <span class="absolute -top-1 -right-2 bg-red text-white text-xs font-bold px-1.5 py-0.5 rounded-full">3</span>
+                </div>
+                <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                        <p class="text-xs text-slate-500" id="userRole">HR Manager</p>
+                    </div>
+                    <div class="w-10 h-10 bg-blue text-white rounded-full flex items-center justify-center font-bold" id="userInitial">H</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            
+            <!-- VIEW: OVERVIEW -->
+            <div id="view-overview" class="view active">
+                <h2 class="text-2xl font-bold text-navy mb-6">HR Overview</h2>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-blue">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Total Employees</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiTotalEmployees">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-amber">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiPendingApprovals">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-purple">
+                        <p class="text-sm text-slate-500 font-medium mb-1">New Onboarding</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiNewOnboarding">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-green">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Contracts Pending</p>
+                        <h3 class="text-3xl font-bold text-navy">0</h3>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Workforce by Department</h3>
+                        <canvas id="deptChart" height="150"></canvas>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Recent HR Activity</h3>
+                        <div class="text-sm text-slate-500 text-center mt-10">No recent activity.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: ONBOARDING APPROVALS -->
+            <div id="view-onboarding" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Onboarding Approvals</h2>
+                    <button onclick="loadPendingEmployees()" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Refresh</button>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
+                                <th class="p-4 font-medium">Employee Name</th>
+                                <th class="p-4 font-medium">Email</th>
+                                <th class="p-4 font-medium">Status</th>
+                                <th class="p-4 font-medium">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingTableBody">
+                            <tr><td colspan="4" class="p-4 text-center text-slate-500">Loading pending employees...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VIEW: EMPLOYEE DIRECTORY -->
+            <div id="view-employees" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Employee Directory</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
+                                <th class="p-4 font-medium">Name</th>
+                                <th class="p-4 font-medium">Email</th>
+                                <th class="p-4 font-medium">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allEmployeesTableBody">
+                            <tr><td colspan="3" class="p-4 text-center text-slate-500">Loading directory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PLACEHOLDERS -->
+            <div id="view-contracts" class="view"><h2 class="text-2xl font-bold text-navy">Contracts & Legal</h2><p class="mt-4 text-slate-500">Module under construction.</p></div>
+
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        let currentUser = null;
+        let allEmployees = [];
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('-translate-x-full'); 
+            document.getElementById('mobileOverlay').classList.toggle('hidden'); 
+        }
+
+        function switchView(viewId, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            
+            // Update active state on sidebar
+            document.querySelectorAll('#sidebarNav a').forEach(a => {
+                a.classList.remove('bg-blue/20', 'text-blue', 'border-blue', 'border-r-4', 'font-medium');
+                a.classList.add('text-slate-300');
+            });
+            if(el) {
+                el.classList.remove('text-slate-300');
+                el.classList.add('bg-blue/20', 'text-blue', 'border-blue', 'border-r-4', 'font-medium');
+            }
+            
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        async function initHRDashboard() {
+            try {
+                // 1. Verify Auth
+                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Not logged in');
+                
+                const data = await res.json();
+                currentUser = data.user;
+
+                // Security check: Only HR and CEO can view this
+                if (currentUser.role !== 'HR Manager' && currentUser.role !== 'HR Assistant' && currentUser.role !== 'CEO') {
+                    alert("Access Denied. You are not authorized to view the HR Dashboard.");
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                document.getElementById('userName').textContent = currentUser.email;
+                document.getElementById('userRole').textContent = currentUser.role;
+                document.getElementById('userInitial').textContent = currentUser.email.charAt(0).toUpperCase();
+
+                // 2. Load Data
+                await fetchEmployees();
+
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+            }
+        }
+
+        async function fetchEmployees() {
+            try {
+                const res = await fetch(`${API_URL}/employees`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Failed to fetch employees');
+                
+                const data = await res.json();
+                allEmployees = data.employees || [];
+                
+                updateKPIs();
+                renderPendingTable();
+                renderAllEmployeesTable();
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function updateKPIs() {
+            const total = allEmployees.filter(e => e.status === 'active').length;
+            const pending = allEmployees.filter(e => e.status === 'pending_approval').length;
+            const onboarding = allEmployees.filter(e => e.status === 'onboarding').length;
+
+            document.getElementById('kpiTotalEmployees').textContent = total;
+            document.getElementById('kpiPendingApprovals').textContent = pending;
+            document.getElementById('kpiNewOnboarding').textContent = onboarding;
+        }
+
+        function renderPendingTable() {
+            const tbody = document.getElementById('pendingTableBody');
+            // Only show people who submitted onboarding but need HR approval
+            const pendingEmps = allEmployees.filter(e => e.status === 'pending_approval');
+
+            if (pendingEmps.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">No employees awaiting approval.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = pendingEmps.map(emp => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                    <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 rounded text-xs font-semibold bg-amber-100 text-amber-700">
+                            PENDING APPROVAL
+                        </span>
+                    </td>
+                    <td class="p-4">
+                        <button onclick="approveEmployee('${emp.id}')" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">
+                            Approve
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAllEmployeesTable() {
+            const tbody = document.getElementById('allEmployeesTableBody');
+            if (allEmployees.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = allEmployees.map(emp => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                    <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">
+                            ${emp.status.toUpperCase()}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function approveEmployee(id) {
+            if (!confirm("Are you sure you want to approve this employee? This will activate their account.")) return;
+
+            try {
+                const res = await fetch(`${API_URL}/employees/${id}/approve`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+
+                if (res.ok) {
+                    alert("Employee approved and activated successfully!");
+                    fetchEmployees(); // Refresh the list
+                } else {
+                    const err = await res.json();
+                    alert("Failed to approve: " + (err.error || 'Unknown error'));
+                }
+            } catch (err) {
+                alert("Network error.");
+            }
+        }
+
+        function loadPendingEmployees() {
+            fetchEmployees();
+        }
+
+        async function logout() {
+            await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        initHRDashboard();
+    </script>
+</body>
+</html>
