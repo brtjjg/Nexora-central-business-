@@ -80,22 +80,56 @@ router.post('/invite', requireAdmin, async (req, res) => {
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
         
         const brevoApiKey = process.env.BREVO_API_KEY; 
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'nexoraacademyhelpdesk@gmail.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Management';
+        // Fallbacks just in case env vars fail
+        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
+        const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
 
         const emailData = {
             sender: { name: senderName, email: senderEmail },
             to: [{ email: email, name: full_name }],
-            subject: 'Welcome to Nexora – Activate & Complete Onboarding',
+            subject: 'Action Required: Complete Your Nexora Employee Onboarding',
             htmlContent: `
-                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-                    <h2 style="color: #101E38;">Welcome to Nexora, ${full_name}!</h2>
-                    <p>Your employee account has been created successfully.</p>
-                    <p>To activate your account and complete your onboarding profile, click the secure link below:</p>
-                    <div style="text-align: center; margin: 30px 0;">
-                        <a href="${activationLink}" style="background:#2563EB; color:white; padding:12px 24px; text-decoration:none; border-radius:6px; font-weight:bold;">Start Onboarding</a>
+                <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
+                    
+                    <!-- Header -->
+                    <div style="background-color: #101E38; padding: 25px; text-align: center; border-radius: 8px 8px 0 0;">
+                        <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 2px;">NEXORA</h1>
+                        <p style="color: #94a3b8; margin: 5px 0 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: 4px;">Central Business</p>
                     </div>
-                    <p style="font-size: 12px; color: #64748B;">This link expires in 48 hours.</p>
+                    
+                    <!-- Body -->
+                    <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
+                        <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
+                        <p style="color: #475569; line-height: 1.6;">
+                            Your employee profile has been created in the Nexora Central Business system. To access your workspace and complete your registration, please click the secure button below.
+                        </p>
+                        
+                        <div style="text-align: center; margin: 35px 0;">
+                            <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
+                                Start Onboarding
+                            </a>
+                        </div>
+                        
+                        <p style="color: #64748b; font-size: 14px; line-height: 1.6;">
+                            <strong>Important:</strong> This secure link expires in 48 hours. You will be required to set up your profile, provide emergency contacts, and digitally sign the company declaration.
+                        </p>
+                        
+                        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
+                        
+                        <!-- Professional Signature -->
+                        <p style="color: #64748b; font-size: 13px; margin: 0; line-height: 1.5;">
+                            Best regards,<br>
+                            <strong style="color: #101E38;">Nexora Human Resources</strong><br>
+                            Nexora Central Business<br>
+                            <a href="mailto:hr@nexora.com" style="color: #2563EB; text-decoration: none;">hr@nexora.com</a>
+                        </p>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="text-align: center; margin-top: 20px; color: #94a3b8; font-size: 11px;">
+                        &copy; 2026 Nexora Technologies. All rights reserved.<br>
+                        This is an automated message, please do not reply directly to this email.
+                    </div>
                 </div>
             `
         };
