@@ -131,7 +131,7 @@
             <div class="flex items-center gap-4">
                 <div class="relative">
                     <span class="text-xl cursor-pointer">🔔</span>
-                    <span class="absolute -top-1 -right-2 bg-red text-white text-xs font-bold px-1.5 py-0.5 rounded-full">3</span>
+                    <span class="absolute -top-1 -right-2 bg-red text-white text-xs font-bold px-1.5 py-0.5 rounded-full" id="notifBadge">0</span>
                 </div>
                 <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
                     <div class="text-right hidden sm:block">
@@ -187,7 +187,7 @@
             <div id="view-onboarding" class="view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold text-navy">Onboarding Approvals</h2>
-                    <button onclick="loadPendingEmployees()" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Refresh</button>
+                    <button onclick="fetchEmployees()" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Refresh</button>
                 </div>
                 
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -281,6 +281,7 @@
 
                 // 2. Load Data
                 await fetchEmployees();
+                initChart();
 
             } catch (err) {
                 console.error(err);
@@ -313,6 +314,7 @@
             document.getElementById('kpiTotalEmployees').textContent = total;
             document.getElementById('kpiPendingApprovals').textContent = pending;
             document.getElementById('kpiNewOnboarding').textContent = onboarding;
+            document.getElementById('notifBadge').textContent = pending;
         }
 
         function renderPendingTable() {
@@ -335,7 +337,7 @@
                         </span>
                     </td>
                     <td class="p-4">
-                        <button onclick="approveEmployee('${emp.id}')" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">
+                        <button onclick="approveEmployee('${emp.id}', this)" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">
                             Approve
                         </button>
                     </td>
@@ -363,8 +365,12 @@
             `).join('');
         }
 
-        async function approveEmployee(id) {
-            if (!confirm("Are you sure you want to approve this employee? This will activate their account.")) return;
+        async function approveEmployee(id, btn) {
+            if (!confirm("Are you sure you want to approve this employee? This will activate their account and send them an email.")) return;
+
+            const originalText = btn.innerText;
+            btn.innerText = "Approving...";
+            btn.disabled = true;
 
             try {
                 const res = await fetch(`${API_URL}/employees/${id}/approve`, {
@@ -372,20 +378,38 @@
                     credentials: 'include'
                 });
 
+                const data = await res.json();
+
                 if (res.ok) {
-                    alert("Employee approved and activated successfully!");
+                    alert(data.message || "Employee approved successfully!");
                     fetchEmployees(); // Refresh the list
                 } else {
-                    const err = await res.json();
-                    alert("Failed to approve: " + (err.error || 'Unknown error'));
+                    alert("Failed to approve: " + (data.error || 'Unknown error'));
+                    btn.innerText = originalText;
+                    btn.disabled = false;
                 }
             } catch (err) {
-                alert("Network error.");
+                console.error(err);
+                alert("Network error. This usually happens if the Render server is waking up from sleep. Please wait 30 seconds and click Approve again.");
+                btn.innerText = originalText;
+                btn.disabled = false;
             }
         }
 
-        function loadPendingEmployees() {
-            fetchEmployees();
+        function initChart() {
+            const ctx = document.getElementById('deptChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Technology', 'Finance', 'HR', 'Operations'],
+                    datasets: [{
+                        data: [45, 20, 15, 20],
+                        backgroundColor: ['#7C3AED', '#159B68', '#DC2626', '#2563EB'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+            });
         }
 
         async function logout() {
