@@ -38,10 +38,6 @@
         </div>
     </div>
 
-    <!-- Alert for Loading/Errors -->
-    <div id="loadingAlert" class="bg-blue-100 text-blue-800 text-center py-2 no-print">Loading contract details...</div>
-    <div id="errorAlert" class="bg-red-100 text-red-800 text-center py-2 hidden no-print"></div>
-
     <!-- THE CONTRACT -->
     <div class="contract-paper font-serif leading-relaxed text-sm text-justify">
         
@@ -57,14 +53,14 @@
 
         <!-- 1. PARTIES -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">1. PARTIES AND COMMENCEMENT</h3>
-        <p>This Employment Contract (the "Agreement") is made on <strong id="contractDate"></strong> between:</p>
+        <p>This Employment Contract (the "Agreement") is made on <strong id="contractDate">...</strong> between:</p>
         <p class="mt-2"><strong>Employer:</strong> Nexora / the applicable registered Nexora employing entity, of registered or principal address <strong>Nairobi, Kenya</strong> (the "Employer"); and</p>
-        <p class="mt-2"><strong>Employee:</strong> Full legal name <strong id="empName"></strong>, National ID/Passport No. <strong id="empId"></strong>, of address <strong id="empAddress"></strong> (the "Employee").</p>
-        <p class="mt-2">Employment will commence on <strong id="startDate"></strong> (the "Start Date"). The Employee confirms that the information supplied during recruitment and onboarding is accurate to the best of their knowledge.</p>
+        <p class="mt-2"><strong>Employee:</strong> Full legal name <strong id="empName">Loading...</strong>, National ID/Passport No. <strong id="empId">Loading...</strong>, of address <strong id="empAddress">Loading...</strong> (the "Employee").</p>
+        <p class="mt-2">Employment will commence on <strong id="startDate">Loading...</strong> (the "Start Date"). The Employee confirms that the information supplied during recruitment and onboarding is accurate to the best of their knowledge.</p>
 
         <!-- 2. POSITION -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">2. POSITION, DUTIES AND REPORTING</h3>
-        <p>2.1 Job title: <strong id="jobTitle"></strong>. Department/business unit: <strong id="department"></strong>.</p>
+        <p>2.1 Job title: <strong id="jobTitle">Loading...</strong>. Department/business unit: <strong id="department">Loading...</strong>.</p>
         <p>2.2 The Employee will report to their designated manager. The Employee will perform the duties reasonably associated with the role, the job description and lawful instructions issued by the Employer.</p>
         <p>2.3 The Employee must act honestly, professionally and in the Employer's legitimate interests; comply with applicable policies, security procedures and lawful directions; and promptly disclose any actual or potential conflict of interest.</p>
         <p>2.4 The Employer may make reasonable changes to duties, reporting arrangements or work location after consultation where appropriate.</p>
@@ -77,7 +73,7 @@
 
         <!-- 4. DURATION -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">4. TYPE AND DURATION OF EMPLOYMENT</h3>
-        <p>Arrangement: <strong id="empType"></strong>. If permanent, employment will continue until terminated in accordance with this Agreement and applicable law.</p>
+        <p>Arrangement: <strong id="empType">Loading...</strong>. If permanent, employment will continue until terminated in accordance with this Agreement and applicable law.</p>
 
         <!-- 5. PROBATION -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">5. PROBATION</h3>
@@ -85,8 +81,8 @@
 
         <!-- 6. REMUNERATION -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">6. REMUNERATION AND PAYROLL</h3>
-        <p>6.1 Gross salary/wage: <strong>KES <span id="salary"></span></strong> per month. Pay date/frequency: <strong>End of Month</strong>.</p>
-        <p>6.2 Payment method: <strong id="paymentMethod"></strong>. Payroll details will be handled as restricted personal information.</p>
+        <p>6.1 Gross salary/wage: <strong>KES <span id="salary">Loading...</span></strong> per month. Pay date/frequency: <strong>End of Month</strong>.</p>
+        <p>6.2 Payment method: <strong id="paymentMethod">Loading...</strong>. Payroll details will be handled as restricted personal information.</p>
         <p>6.3 Statutory deductions and contributions, including applicable tax and statutory social security/health contributions, will be made as required by Kenyan law.</p>
 
         <!-- 7. LEAVE -->
@@ -119,7 +115,7 @@
 
         <!-- 14. TERMINATION -->
         <h3 class="font-bold font-sans text-navy mt-6 mb-2">14. TERMINATION AND NOTICE</h3>
-        <p>14.1 Either party may terminate employment by giving the notice required by this Agreement: <strong id="noticePeriod"></strong>.</p>
+        <p>14.1 Either party may terminate employment by giving the notice required by this Agreement: <strong id="noticePeriod">Loading...</strong>.</p>
         <p>14.2 Termination for misconduct, incapacity, redundancy, or expiry of a fixed term will be handled in accordance with the Employment Act, 2007.</p>
 
         <!-- 15. GENERAL -->
@@ -140,79 +136,76 @@
                 <div class="mt-4 h-16 border-b border-dashed border-slate-400 relative">
                     <span class="absolute bottom-1 text-xs text-slate-400">Signature</span>
                 </div>
-                <p class="mt-2">Date: <strong id="employerSignDate"></strong></p>
+                <p class="mt-2">Date: <strong id="employerSignDate">...</strong></p>
             </div>
 
             <!-- Employee -->
             <div class="border border-slate-300 p-4 bg-slate-50 relative">
                 <h4 class="font-bold font-sans border-b pb-2 mb-2">EMPLOYEE</h4>
-                <p>Full name: <strong id="empNameSign"></strong></p>
-                <p>ID/Passport: <strong id="empIdSign"></strong></p>
+                <p>Full name: <strong id="empNameSign">Loading...</strong></p>
+                <p>ID/Passport: <strong id="empIdSign">Loading...</strong></p>
                 
                 <div class="mt-4 h-20 border-b border-dashed border-slate-400 relative flex items-end justify-center">
-                    <!-- Digital Signature Image goes here -->
                     <img id="signatureImage" src="" alt="Signature" class="max-h-16 hidden">
                     <span class="absolute bottom-1 text-xs text-slate-400" id="signPlaceholder">Signature (Pending)</span>
                 </div>
-                <p class="mt-2">Date: <strong id="employeeSignDate"></strong></p>
+                <p class="mt-2">Date: <strong id="employeeSignDate">Pending</strong></p>
             </div>
         </div>
-
-        <!-- Template Note -->
-        <p class="mt-8 text-xs text-slate-500 font-sans border-t pt-4">Template note: This document is generated from the Nexora Central Business system. The employing entity's registered legal name, address, role-specific terms, salary, leave arrangements and notice provisions are as approved by Management. Have the final contract checked by a qualified Kenyan employment-law professional before issuing it.</p>
     </div>
 
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
         const urlParams = new URLSearchParams(window.location.search);
-        const employeeEmail = urlParams.get('email');
-
-        if (!employeeEmail) {
-            document.getElementById('loadingAlert').classList.add('hidden');
-            document.getElementById('errorAlert').textContent = "Error: No employee email specified in the URL.";
-            document.getElementById('errorAlert').classList.remove('hidden');
-        } else {
-            loadContract();
-        }
+        const contractToken = urlParams.get('token');
 
         async function loadContract() {
             try {
-                const res = await fetch(`${API_URL}/employees/contract/${employeeEmail}`);
+                // If no token is provided, we fetch the latest employee for DEMO purposes.
+                const endpoint = contractToken 
+                    ? `${API_URL}/employees/contract/${contractToken}` 
+                    : `${API_URL}/employees/contract/demo`;
+
+                console.log("Fetching contract from:", endpoint);
+
+                const res = await fetch(endpoint);
                 const data = await res.json();
 
-                if (!res.ok) throw new Error(data.error || 'Failed to load contract');
+                if (!res.ok) {
+                    throw new Error(data.error || `Server error: ${res.status}`);
+                }
 
                 const c = data.contract;
-                
+                console.log("Received data:", c);
+
                 // Populate Text Fields
                 document.getElementById('contractDate').textContent = new Date().toLocaleDateString('en-GB');
-                document.getElementById('empName').textContent = c.employeeName;
-                document.getElementById('empId').textContent = c.nationalId;
-                document.getElementById('empAddress').textContent = c.address;
-                document.getElementById('startDate').textContent = new Date(c.startDate).toLocaleDateString('en-GB');
+                document.getElementById('empName').textContent = c.employeeName || 'Not Provided';
+                document.getElementById('empId').textContent = c.nationalId || 'Not Provided';
+                document.getElementById('empAddress').textContent = c.address || 'Not Provided';
                 
-                document.getElementById('jobTitle').textContent = c.jobTitle;
-                document.getElementById('department').textContent = c.department;
-                document.getElementById('empType').textContent = c.employmentType;
+                document.getElementById('startDate').textContent = c.startDate !== 'Pending' ? new Date(c.startDate).toLocaleDateString('en-GB') : 'Pending Approval';
+                document.getElementById('jobTitle').textContent = c.jobTitle || 'Pending Approval';
+                document.getElementById('department').textContent = c.department || 'Pending Approval';
+                document.getElementById('empType').textContent = c.employmentType || 'Permanent';
                 
-                document.getElementById('salary').textContent = Number(c.salary).toLocaleString();
-                document.getElementById('paymentMethod').textContent = c.paymentMethod;
-                document.getElementById('noticePeriod').textContent = c.noticePeriod;
+                document.getElementById('salary').textContent = c.salary > 0 ? Number(c.salary).toLocaleString() : 'Pending Approval';
+                document.getElementById('paymentMethod').textContent = c.paymentMethod || 'Pending';
+                document.getElementById('noticePeriod').textContent = c.noticePeriod || '30 Days';
                 
                 // Signatures
-                document.getElementById('empNameSign').textContent = c.employeeName;
-                document.getElementById('empIdSign').textContent = c.nationalId;
+                document.getElementById('empNameSign').textContent = c.employeeName || 'Not Provided';
+                document.getElementById('empIdSign').textContent = c.nationalId || 'Not Provided';
                 document.getElementById('employerSignDate').textContent = new Date().toLocaleDateString('en-GB');
                 
-                // Check if employee already signed during onboarding
-                if (c.signature) {
+                // Load signature image if it exists
+                if (c.signature && c.signature.startsWith('data:image')) {
                     const sigImg = document.getElementById('signatureImage');
                     sigImg.src = c.signature;
                     sigImg.classList.remove('hidden');
                     document.getElementById('signPlaceholder').classList.add('hidden');
                     document.getElementById('employeeSignDate').textContent = new Date().toLocaleDateString('en-GB');
                     
-                    // Disable sign button if already signed
                     const btn = document.getElementById('signBtn');
                     btn.textContent = "Contract Signed";
                     btn.disabled = true;
@@ -221,21 +214,25 @@
                     document.getElementById('employeeSignDate').textContent = "Pending Signature";
                 }
 
-                document.getElementById('loadingAlert').classList.add('hidden');
-
             } catch (err) {
-                document.getElementById('loadingAlert').classList.add('hidden');
-                document.getElementById('errorAlert').textContent = err.message;
-                document.getElementById('errorAlert').classList.remove('hidden');
+                console.error("Error loading contract:", err);
+                alert("Error loading contract data: " + err.message);
+                
+                // Show error state on the contract
+                document.getElementById('empName').textContent = "Data Load Failed";
+                document.getElementById('empId').textContent = "Data Load Failed";
+                document.getElementById('empAddress').textContent = "Data Load Failed";
+                document.getElementById('empNameSign').textContent = "Data Load Failed";
+                document.getElementById('empIdSign').textContent = "Data Load Failed";
             }
         }
 
         function signContract() {
-            // In a full production system, this would trigger a modal to draw a signature
-            // or verify their identity. Since we captured their signature during onboarding,
-            // we just bind it here for this demo.
             alert("Please complete the onboarding process to generate your signature on this contract.");
         }
+
+        // Run on page load
+        loadContract();
     </script>
 </body>
 </html>
