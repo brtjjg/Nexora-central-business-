@@ -5,13 +5,11 @@ const jwt = require('jsonwebtoken');
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_KEY);
 
-// Middleware to check if the requester is CEO or Admin
 const requireAdmin = (req, res, next) => {
     const token = req.cookies.nx_session;
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        // Level 1 is CEO, Level 2 is Manager. Level 3 (Employee) cannot access.
         if (decoded.roleLevel > 2) return res.status(403).json({ error: 'Admin access required' });
         req.user = decoded;
         next();
@@ -31,7 +29,6 @@ router.get('/', requireAdmin, async (req, res) => {
         if (error) throw error;
         res.json({ employees });
     } catch (error) {
-        console.error("Fetch Employees Error:", error);
         res.status(500).json({ error: 'Failed to fetch employees' });
     }
 });
@@ -40,43 +37,22 @@ router.get('/', requireAdmin, async (req, res) => {
 router.post('/invite', requireAdmin, async (req, res) => {
     const { full_name, email, role_id } = req.body; 
 
-    if (!full_name || !email) {
-        return res.status(400).json({ error: 'Name and email are required' });
-    }
+    if (!full_name || !email) return res.status(400).json({ error: 'Name and email are required' });
 
     try {
-        // 1. Auto-Authorize Email (So they can bypass the login gate)
-        await supabase
-            .from('authorized_emails')
-            .upsert({ email: email, is_active: true }, { onConflict: 'email' });
-
-        // 2. CLEAR OLD INVITES (Fixes the 23505 duplicate key error)
+        await supabase.from('authorized_emails').upsert({ email: email, is_active: true }, { onConflict: 'email' });
         await supabase.from('invitations').delete().eq('email', email);
 
-        // 3. Generate NEW Invitation Token
         const { data: invite, error: inviteError } = await supabase
-            .from('invitations')
-            .insert([{ email }])
-            .select()
-            .single();
-
+            .from('invitations').insert([{ email }]).select().single();
         if (inviteError) throw inviteError;
 
-        // 4. Create or Update Employee Record
         const { data: employee, error: empError } = await supabase
             .from('employees')
-            .upsert([{
-                full_name,
-                email,
-                role_id: role_id || null,
-                status: 'onboarding'
-            }], { onConflict: 'email' })
-            .select()
-            .single();
-
+            .upsert([{ full_name, email, role_id: role_id || null, status: 'onboarding' }], { onConflict: 'email' })
+            .select().single();
         if (empError) throw empError;
 
-        // 5. Send Email via Brevo API
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
         
         const brevoApiKey = process.env.BREVO_API_KEY; 
@@ -95,43 +71,21 @@ router.post('/invite', requireAdmin, async (req, res) => {
                     </div>
                     <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                         <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
-                        <p style="color: #475569; line-height: 1.6;">
-                            Your employee profile has been created in the Nexora Central Business system. To access your workspace and complete your registration, please click the secure button below.
-                        </p>
+                        <p style="color: #475569; line-height: 1.6;">Your employee profile has been created in the Nexora Central Business system.</p>
                         <div style="text-align: center; margin: 35px 0;">
-                            <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
-                                Start Onboarding
-                            </a>
+                            <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">Start Onboarding</a>
                         </div>
-                        <p style="color: #64748b; font-size: 14px; line-height: 1.6;">
-                            <strong>Important:</strong> This secure link expires in 48 hours. You will be required to set up your profile, provide emergency contacts, and digitally sign the company declaration.
-                        </p>
-                        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
-                        <p style="color: #64748b; font-size: 13px; margin: 0; line-height: 1.5;">
-                            Best regards,<br>
-                            <strong style="color: #101E38;">Nexora Human Resources</strong><br>
-                            Nexora Central Business
-                        </p>
+                        <p style="color: #64748b; font-size: 14px; line-height: 1.6;"><strong>Important:</strong> This secure link expires in 48 hours.</p>
                     </div>
                 </div>
             `
         };
 
-        const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+        await fetch('https://api.brevo.com/v3/smtp/email', {
             method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'api-key': brevoApiKey
-            },
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': brevoApiKey },
             body: JSON.stringify(emailData)
         });
-
-        if (!brevoRes.ok) {
-            const brevoError = await brevoRes.json();
-            console.error("Brevo API Error:", brevoError);
-            throw new Error('Brevo failed to send email');
-        }
 
         res.status(201).json({ success: true, employee });
 
@@ -144,31 +98,17 @@ router.post('/invite', requireAdmin, async (req, res) => {
 // POST /api/employees/activate - Step 1 of Onboarding
 router.post('/activate', async (req, res) => {
     const { token } = req.body;
-
     if (!token) return res.status(400).json({ error: 'Token is required' });
 
     try {
         const { data: invite, error: inviteError } = await supabase
-            .from('invitations')
-            .select('*')
-            .eq('token', token)
-            .eq('used', false)
-            .gt('expires_at', new Date().toISOString())
-            .single();
+            .from('invitations').select('*').eq('token', token).eq('used', false).gt('expires_at', new Date().toISOString()).single();
 
-        if (inviteError || !invite) {
-            return res.status(400).json({ error: 'Invalid or expired invitation link.' });
-        }
+        if (inviteError || !invite) return res.status(400).json({ error: 'Invalid or expired invitation link.' });
 
-        await supabase
-            .from('invitations')
-            .update({ used: true })
-            .eq('id', invite.id);
-
+        await supabase.from('invitations').update({ used: true }).eq('id', invite.id);
         res.json({ success: true, email: invite.email });
-
     } catch (error) {
-        console.error("Activation Error:", error);
         res.status(500).json({ error: 'Server error during activation' });
     }
 });
@@ -178,16 +118,11 @@ router.post('/onboarding', async (req, res) => {
     const { email, formData, signatureDataUrl, cameraPhotoUrl } = req.body;
 
     try {
-        // 1. Get the employee ID using the email
         const { data: employee, error: empError } = await supabase
-            .from('employees')
-            .select('id')
-            .eq('email', email)
-            .single();
+            .from('employees').select('id, contract_token').eq('email', email).single();
             
         if (empError || !employee) return res.status(404).json({ error: 'Employee not found' });
 
-        // 2. Save the detailed profile
         const { error: profileError } = await supabase
             .from('employee_profiles')
             .upsert({
@@ -201,29 +136,21 @@ router.post('/onboarding', async (req, res) => {
                 kin_name: formData.kinName,
                 kin_relationship: formData.kinRelationship,
                 kin_phone: formData.kinPhone,
-                
-                // Education
                 high_school: formData.highSchool,
                 university: formData.university,
                 other_education: formData.otherEducation,
                 institution_request: formData.institutionRequest,
-                
-                // Employment
                 previous_employer: formData.prevEmployer,
                 previous_role: formData.prevRole,
-                department: formData.department,
-                job_title: formData.jobTitle,
+                department: formData.department,     // Populated from Step 4
+                job_title: formData.jobTitle,        // Populated from Step 4
                 employee_category: formData.employeeCategory,
-                
-                // Financial
                 payment_method: formData.paymentMethod,
                 mpesa_number: formData.mpesaNumber,
                 bank_name: formData.bankName,
                 bank_account_name: formData.bankAccountName,
                 bank_account_number: formData.bankAccountNumber,
                 kra_pin: formData.kraPin,
-                
-                // Verification
                 signature_data_url: signatureDataUrl,
                 camera_photo_url: cameraPhotoUrl, 
                 onboarding_completed: true
@@ -231,13 +158,9 @@ router.post('/onboarding', async (req, res) => {
 
         if (profileError) throw profileError;
 
-        // 3. Change status to 'pending_approval'
-        await supabase
-            .from('employees')
-            .update({ status: 'pending_approval' })
-            .eq('id', employee.id);
+        await supabase.from('employees').update({ status: 'pending_approval' }).eq('id', employee.id);
 
-        // 4. Send Final Email with Contract
+        // SEND EMAIL WITH SECURE TOKEN LINK
         const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
         const senderName = process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
         
@@ -248,24 +171,15 @@ router.post('/onboarding', async (req, res) => {
             htmlContent: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
                     <h2 style="color: #101E38;">Dear ${formData.fullName},</h2>
-                    <p>Thank you for completing your onboarding profile and identity verification.</p>
-                    <p>Please find a summary of your submitted details and your official Employment Contract below.</p>
-                    
-                    <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                        <h3 style="margin-top: 0; color: #2563EB;">Profile Summary</h3>
-                        <p><strong>Department:</strong> ${formData.department}</p>
-                        <p><strong>Job Title:</strong> ${formData.jobTitle}</p>
-                        <p><strong>Phone:</strong> ${formData.phone}</p>
-                        <p><strong>Emergency Contact:</strong> ${formData.kinName} (${formData.kinPhone})</p>
-                        <p><strong>Payment Method:</strong> ${formData.paymentMethod === 'mpesa' ? 'M-Pesa (' + formData.mpesaNumber + ')' : 'Bank Transfer'}</p>
-                    </div>
-
+                    <p>Thank you for completing your onboarding profile.</p>
+                    <p>Please review and sign your official Employment Contract below.</p>
                     <div style="text-align: center; margin: 30px 0;">
-                        <a href="https://nexora-central-business-frontend.vercel.app/contract.html" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-                            View Employment Contract
+                        <!-- SECURE TOKEN LINK -->
+                        <a href="https://nexora-central-business-frontend.vercel.app/contract.html?token=${employee.contract_token}" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                            View & Sign Contract
                         </a>
                     </div>
-                    <p style="color: #64748b; font-size: 13px;">Your application is now under review by HR and Management. You will be notified once your account is activated.</p>
+                    <p style="color: #64748b; font-size: 13px;">Your application is now under review by HR and Management.</p>
                 </div>
             `
         };
@@ -283,26 +197,22 @@ router.post('/onboarding', async (req, res) => {
     }
 });
 
-// GET /api/employees/contract/:email - Fetch contract data
-router.get('/contract/:email', async (req, res) => {
-    const { email } = req.params;
+// GET /api/employees/contract/:token - Fetch contract data securely
+router.get('/contract/:token', async (req, res) => {
+    const { token } = req.params;
 
     try {
-        // 1. Get Employee & Profile Data
+        // Look up employee by the SECURE CONTRACT TOKEN, not email
         const { data: employee, error: empError } = await supabase
             .from('employees')
-            .select(`
-                *,
-                employee_profiles (*)
-            `)
-            .eq('email', email)
+            .select(`*, employee_profiles (*)`)
+            .eq('contract_token', token) 
             .single();
 
         if (empError || !employee) {
-            return res.status(404).json({ error: 'Employee record not found' });
+            return res.status(404).json({ error: 'Contract not found or invalid token' });
         }
 
-        // 2. Structure the data for the contract
         const profile = employee.employee_profiles || {};
         
         const contractData = {
