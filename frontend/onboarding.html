@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding | Nexora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', blue: '#153E75', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #signature-pad { border: 2px dashed #cbd5e1; border-radius: 8px; touch-action: none; width: 100%; height: 200px; background: #f8fafc; cursor: crosshair; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-navy text-white py-4 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-widest">NEXORA</h1>
+            <span class="text-sm text-slate-300">Employee Onboarding</span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+                <span>Personal</span><span>Education</span><span>Employment</span><span>Financial</span><span>Signature</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2">
+                <div id="progressBar" class="bg-blue h-2 rounded-full transition-all duration-300" style="width: 20%;"></div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+            <form id="onboardingForm">
+                
+                <!-- STEP 1: PERSONAL -->
+                <div id="step-1" class="step active">
+                    <h2 class="text-2xl font-bold text-navy mb-4">Personal Information</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Full Legal Name</label><input type="text" id="fullName" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Phone Number</label><input type="tel" id="phone" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Date of Birth</label><input type="date" id="dob" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Nationality</label><input type="text" id="nationality" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">National ID / Passport</label><input type="text" id="nationalId" required class="w-full border rounded-lg p-2"></div>
+                        <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Physical Address</label><input type="text" id="address" required class="w-full border rounded-lg p-2"></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy mt-6 mb-2">Emergency Contact</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Next of Kin</label><input type="text" id="kinName" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Relationship</label><input type="text" id="kinRelationship" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Kin Phone</label><input type="tel" id="kinPhone" required class="w-full border rounded-lg p-2"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: EDUCATION -->
+                <div id="step-2" class="step">
+                    <h2 class="text-2xl font-bold text-navy mb-4">Education & Training</h2>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Highest Level of Education</label>
+                            <select id="education" class="w-full border rounded-lg p-2">
+                                <option>High School</option><option>Diploma</option><option>Bachelor's Degree</option><option>Master's Degree</option><option>PhD</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-sm font-medium mb-1">Institution Name</label><input type="text" id="institution" required class="w-full border rounded-lg p-2"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: EMPLOYMENT -->
+                <div id="step-3" class="step">
+                    <h2 class="text-2xl font-bold text-navy mb-4">Employment History</h2>
+                    <p class="text-sm text-slate-500 mb-4">If this is your first job, type "None" below.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Previous Employer</label><input type="text" id="prevEmployer" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Previous Job Title</label><input type="text" id="prevRole" required class="w-full border rounded-lg p-2"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: FINANCIAL -->
+                <div id="step-4" class="step">
+                    <h2 class="text-2xl font-bold text-navy mb-4">Financial & Payroll</h2>
+                    <div class="bg-red-50 text-red-700 p-3 rounded-lg text-sm mb-4">
+                        <strong>Restricted:</strong> This information is encrypted and only visible to the Finance department.
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-medium mb-1">Bank Name</label><input type="text" id="bankName" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Account Name</label><input type="text" id="bankAccountName" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">Account Number</label><input type="text" id="bankAccountNumber" required class="w-full border rounded-lg p-2"></div>
+                        <div><label class="block text-sm font-medium mb-1">KRA PIN (Tax ID)</label><input type="text" id="kraPin" required class="w-full border rounded-lg p-2"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: SIGNATURE -->
+                <div id="step-5" class="step">
+                    <h2 class="text-2xl font-bold text-navy mb-4">Declaration & Signature</h2>
+                    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                        I hereby declare that all the information provided in this onboarding form is true, complete, and accurate to the best of my knowledge. I understand that providing false information may result in termination of employment. I consent to Nexora processing my data for employment purposes.
+                    </p>
+                    <label class="block text-sm font-bold mb-2">Sign below:</label>
+                    <canvas id="signature-pad"></canvas>
+                    <div class="mt-2 flex justify-end">
+                        <button type="button" onclick="clearSignature()" class="text-sm text-slate-500 hover:text-red-500">Clear Signature</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between mt-8 pt-4 border-t border-slate-200">
+                    <button type="button" id="btnPrev" onclick="changeStep(-1)" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg hidden">Back</button>
+                    <button type="button" id="btnNext" onclick="changeStep(1)" class="px-6 py-2 bg-blue text-white rounded-lg hover:bg-blue-700 ml-auto">Next</button>
+                    <button type="submit" id="btnSubmit" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 ml-auto hidden">Submit Onboarding</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        let currentStep = 1;
+        const totalSteps = 5;
+        const urlParams = new URLSearchParams(window.location.search);
+        const employeeEmail = urlParams.get('email');
+
+        if (!employeeEmail) {
+            alert("Error: No email provided. Please use the activation link from your email.");
+            window.location.href = 'index.html';
+        }
+
+        // --- Step Navigation ---
+        function changeStep(direction) {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep += direction;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+
+            // Update UI
+            document.getElementById('progressBar').style.width = `${(currentStep / totalSteps) * 100}%`;
+            
+            document.getElementById('btnPrev').classList.toggle('hidden', currentStep === 1);
+            
+            if (currentStep === totalSteps) {
+                document.getElementById('btnNext').classList.add('hidden');
+                document.getElementById('btnSubmit').classList.remove('hidden');
+            } else {
+                document.getElementById('btnNext').classList.remove('hidden');
+                document.getElementById('btnSubmit').classList.add('hidden');
+            }
+        }
+
+        // --- Signature Pad Logic ---
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let hasSigned = false;
+
+        // Fix canvas resolution for retina displays
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            ctx.scale(ratio, ratio);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        
+        // Touch support
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e.touches[0]); });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e.touches[0]); });
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function startDrawing(e) {
+            isDrawing = true;
+            hasSigned = true;
+            draw(e);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.pageX) - rect.left;
+            const y = (e.clientY || e.pageY) - rect.top;
+            
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#101E38';
+            
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.beginPath();
+        }
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
+        }
+
+        // --- Submit Form ---
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!hasSigned) {
+                return alert("Please provide your digital signature before submitting.");
+            }
+
+            const btn = document.getElementById('btnSubmit');
+            btn.textContent = 'Submitting...';
+            btn.disabled = true;
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                nationality: document.getElementById('nationality').value,
+                nationalId: document.getElementById('nationalId').value,
+                address: document.getElementById('address').value,
+                kinName: document.getElementById('kinName').value,
+                kinRelationship: document.getElementById('kinRelationship').value,
+                kinPhone: document.getElementById('kinPhone').value,
+                education: document.getElementById('education').value,
+                institution: document.getElementById('institution').value,
+                prevEmployer: document.getElementById('prevEmployer').value,
+                prevRole: document.getElementById('prevRole').value,
+                bankName: document.getElementById('bankName').value,
+                bankAccountName: document.getElementById('bankAccountName').value,
+                bankAccountNumber: document.getElementById('bankAccountNumber').value,
+                kraPin: document.getElementById('kraPin').value
+            };
+
+            // Convert canvas signature to base64 image
+            const signatureDataUrl = canvas.toDataURL('image/png');
+
+            try {
+                const res = await fetch(`${API_URL}/employees/onboarding`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: employeeEmail,
+                        formData: formData,
+                        signatureDataUrl: signatureDataUrl
+                    })
+                });
+
+                if (res.ok) {
+                    // Replace form with success message
+                    document.querySelector('main').innerHTML = `
+                        <div class="bg-white p-8 rounded-2xl shadow-sm text-center max-w-lg mx-auto mt-20">
+                            <div class="text-green-500 text-6xl mb-4">✓</div>
+                            <h1 class="text-2xl font-bold text-navy mb-2">Application Submitted!</h1>
+                            <p class="text-slate-600 mb-6">Your onboarding information has been securely submitted to Nexora.</p>
+                            <div class="bg-amber-50 text-amber-700 p-4 rounded-lg mb-6 text-sm">
+                                <strong>Status:</strong> Awaiting Approval<br>
+                                HR, Finance, and Management will review your profile. You will receive an email once your account is fully activated.
+                            </div>
+                            <a href="index.html" class="text-blue font-semibold hover:underline">Return to Login</a>
+                        </div>
+                    `;
+                } else {
+                    const err = await res.json();
+                    alert("Error: " + err.error);
+                    btn.textContent = 'Submit Onboarding';
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                alert("Network error. Please try again.");
+                btn.textContent = 'Submit Onboarding';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
