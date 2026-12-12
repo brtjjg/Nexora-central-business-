@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexora Central Business | Secure Login</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
@@ -36,6 +37,7 @@
         <h1>Welcome back</h1>
         <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
 
+        <!-- Google Login Button -->
         <div id="g_id_onload"
              data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
              data-context="signin"
@@ -59,6 +61,7 @@
         </div>
     </div>
 
+    <!-- Loading Overlay -->
     <div id="loadingOverlay">
         <div class="spinner"></div>
         <p>Verifying corporate access...</p>
@@ -68,6 +71,7 @@
         const API_URL = 'https://nexora-central-business.onrender.com/api';
 
         async function handleCredentialResponse(response) {
+            // Show loading screen
             document.getElementById('loadingOverlay').style.display = 'flex';
 
             try {
@@ -75,24 +79,38 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ credential: response.credential }),
-                    credentials: 'include' // Crucial
+                    credentials: 'include' // Crucial for receiving the HTTP-only cookie
                 });
 
                 const data = await res.json();
 
                 if (res.ok) {
-                    // Delay redirect by 1 second to ensure the browser saves the cookie
+                    // ROLE-BASED REDIRECTION LOGIC
+                    const role = data.user.role;
+                    
                     setTimeout(() => {
-                        window.location.href = 'dashboard.html';
-                    }, 1000);
+                        if (role === 'Finance Manager' || role === 'Accountant' || role === 'Finance Assistant' || role === 'Accounting Assistant') {
+                            window.location.href = 'finance.html';
+                        } 
+                        else if (role === 'HR Manager' || role === 'HR Assistant') {
+                            // We haven't built hr.html yet, so temporarily routing to CEO dashboard
+                            window.location.href = 'ceo.html'; 
+                        } 
+                        else {
+                            // CEO, Directors, and Employees default here for now
+                            window.location.href = 'ceo.html';
+                        }
+                    }, 800); // Slight delay to ensure cookie is saved
+                    
                 } else {
+                    // Access denied or pending approval
                     document.getElementById('loadingOverlay').style.display = 'none';
                     alert(`Access: ${data.error || data.message}`);
                 }
             } catch (err) {
                 document.getElementById('loadingOverlay').style.display = 'none';
                 console.error(err);
-                alert('Network error. Could not connect to the Nexora API.');
+                alert('Network error. Could not connect to the Nexora API. Please check if the backend is running.');
             }
         }
     </script>
