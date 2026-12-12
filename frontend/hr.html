@@ -280,11 +280,7 @@
             } catch (err) { alert("Network error."); btn.textContent = "Execute Contract"; btn.disabled = false; }
         }
 
-        async function logout() {
-            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
-            window.location.href = 'index.html';
-        }
-
+        async function logout() { try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {} window.location.href = 'index.html'; }
         initHRDashboard();
     </script>
 </body>
