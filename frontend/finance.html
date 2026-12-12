@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Finance Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', teal: '#0D9488', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .finance-active { background-color: rgba(13, 148, 136, 0.15) !important; color: #0D9488 !important; border-right-color: #0D9488 !important; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- FINANCE SIDEBAR -->
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
+            <span class="text-xl font-bold tracking-widest text-teal">FINANCE</span>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <nav class="space-y-1 text-sm" id="sidebarNav">
+                <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 finance-active font-medium transition">Overview</a>
+                <a href="#" onclick="switchView('revenue', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Revenue Management</a>
+                <a href="#" onclick="switchView('expenses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Expenses Management</a>
+                <a href="#" onclick="switchView('cashflow', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Cash Flow</a>
+                <a href="#" onclick="switchView('invoices', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Invoices</a>
+                <a href="#" onclick="switchView('payments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Payments</a>
+                <a href="#" onclick="switchView('payroll', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Payroll</a>
+                <a href="#" onclick="switchView('budgets', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Budgets</a>
+                <a href="#" onclick="switchView('accounts', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Business Accounts</a>
+                <a href="#" onclick="switchView('accounting', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Accounting Records</a>
+                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financial Reports</a>
+                <a href="#" onclick="switchView('approvals', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Approvals</a>
+                <a href="#" onclick="switchView('audit', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Audit History</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Finance Overview</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                    <p class="text-xs text-slate-500" id="userRole">Finance</p>
+                </div>
+                <div class="w-10 h-10 bg-teal text-white rounded-full flex items-center justify-center font-bold" id="userInitial">F</div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            <!-- OVERVIEW -->
+            <div id="view-overview" class="view active">
+                <div class="bg-gradient-to-r from-teal to-emerald-600 rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
+                    <h2 class="text-xl md:text-2xl font-bold mb-2">Finance Overview</h2>
+                    <p class="text-teal-100 text-sm md:text-base">Monitor revenue, expenses, and company financial health.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-teal">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p>
+                        <h3 class="text-3xl font-bold text-navy" id="finKpiRevenue">KES 0.00</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-red-500">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Total Expenses</p>
+                        <h3 class="text-3xl font-bold text-navy" id="finKpiExpenses">KES 0.00</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Net Profit</p>
+                        <h3 class="text-3xl font-bold text-navy" id="finKpiProfit">KES 0.00</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p>
+                        <h3 class="text-3xl font-bold text-navy" id="finKpiApprovals">0</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="font-semibold text-navy mb-4">Revenue vs Expenses</h3>
+                        <canvas id="financeChart" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLACEHOLDERS -->
+            <div id="view-revenue" class="view"><h2 class="text-2xl font-bold text-navy">Revenue Management</h2></div>
+            <div id="view-expenses" class="view"><h2 class="text-2xl font-bold text-navy">Expenses Management</h2></div>
+            <div id="view-cashflow" class="view"><h2 class="text-2xl font-bold text-navy">Cash Flow</h2></div>
+            <div id="view-invoices" class="view"><h2 class="text-2xl font-bold text-navy">Invoices</h2></div>
+            <div id="view-payments" class="view"><h2 class="text-2xl font-bold text-navy">Payments</h2></div>
+            <div id="view-payroll" class="view"><h2 class="text-2xl font-bold text-navy">Payroll</h2></div>
+            <div id="view-budgets" class="view"><h2 class="text-2xl font-bold text-navy">Budgets</h2></div>
+            <div id="view-accounts" class="view"><h2 class="text-2xl font-bold text-navy">Business Accounts</h2></div>
+            <div id="view-accounting" class="view"><h2 class="text-2xl font-bold text-navy">Accounting Records</h2></div>
+            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Financial Reports</h2></div>
+            <div id="view-approvals" class="view"><h2 class="text-2xl font-bold text-navy">Approvals</h2></div>
+            <div id="view-audit" class="view"><h2 class="text-2xl font-bold text-navy">Audit History</h2></div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+        function switchView(viewId, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => a.classList.remove('finance-active', 'font-medium'));
+            el.classList.add('finance-active', 'font-medium');
+            document.getElementById('pageTitle').textContent = el.innerText;
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        async function initDashboard() {
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Not logged in');
+                const data = await res.json();
+                
+                // Security check - if a non-finance user tries to access this file
+                if (data.user.role !== 'Finance Manager' && data.user.role !== 'Accountant' && data.user.role !== 'CEO') {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                document.getElementById('userName').textContent = data.user.email;
+                document.getElementById('userRole').textContent = data.user.role;
+                document.getElementById('userInitial').textContent = data.user.email.charAt(0).toUpperCase();
+
+                // Fetch Finance Stats
+                const statsRes = await fetch(`${API_URL}/dashboard/finance-stats`, { credentials: 'include' });
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    document.getElementById('finKpiRevenue').textContent = `KES ${stats.totalRevenue.toLocaleString()}`;
+                    document.getElementById('finKpiExpenses').textContent = `KES ${stats.totalExpenses.toLocaleString()}`;
+                    document.getElementById('finKpiProfit').textContent = `KES ${stats.netProfit.toLocaleString()}`;
+                    document.getElementById('finKpiApprovals').textContent = stats.pendingApprovals;
+                }
+
+                // Chart
+                new Chart(document.getElementById('financeChart').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            { label: 'Revenue', data: [5000, 7000, 6000, 9000, 8500, 10000], backgroundColor: '#0D9488' },
+                            { label: 'Expenses', data: [2000, 3000, 2500, 4000, 3500, 3000], backgroundColor: '#DC2626' }
+                        ]
+                    },
+                    options: { responsive: true }
+                });
+
+            } catch (err) { window.location.href = 'index.html'; }
+        }
+
+        async function logout() { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); window.location.href = 'index.html'; }
+        initDashboard();
+    </script>
+</body>
+</html>
