@@ -54,17 +54,27 @@
     </aside>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
-        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10">
+        <!-- HEADER -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
             <div class="flex items-center gap-4">
                 <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
                 <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Finance Overview</h1>
             </div>
-            <div class="flex items-center gap-4">
-                <div class="text-right hidden sm:block">
-                    <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
-                    <p class="text-xs text-slate-500" id="userRole">Finance</p>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="window.location.reload()" class="text-slate-400 hover:text-teal transition" title="Refresh Data">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                        <p class="text-xs text-slate-500" id="userRole">Finance</p>
+                    </div>
+                    <div class="w-10 h-10 bg-teal text-white rounded-full flex items-center justify-center font-bold" id="userInitial">F</div>
                 </div>
-                <div class="w-10 h-10 bg-teal text-white rounded-full flex items-center justify-center font-bold" id="userInitial">F</div>
             </div>
         </header>
 
@@ -75,47 +85,30 @@
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Finance Overview</h2>
                     <p class="text-teal-100 text-sm md:text-base">Monitor revenue, expenses, and company financial health.</p>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-teal">
-                        <p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p>
-                        <h3 class="text-3xl font-bold text-navy" id="finKpiRevenue">KES 0.00</h3>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-red-500">
-                        <p class="text-sm text-slate-500 font-medium mb-1">Total Expenses</p>
-                        <h3 class="text-3xl font-bold text-navy" id="finKpiExpenses">KES 0.00</h3>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500">
-                        <p class="text-sm text-slate-500 font-medium mb-1">Net Profit</p>
-                        <h3 class="text-3xl font-bold text-navy" id="finKpiProfit">KES 0.00</h3>
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500">
-                        <p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p>
-                        <h3 class="text-3xl font-bold text-navy" id="finKpiApprovals">0</h3>
-                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-teal"><p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p><h3 class="text-3xl font-bold text-navy" id="finKpiRevenue">KES 0.00</h3></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-red-500"><p class="text-sm text-slate-500 font-medium mb-1">Total Expenses</p><h3 class="text-3xl font-bold text-navy" id="finKpiExpenses">KES 0.00</h3></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500"><p class="text-sm text-slate-500 font-medium mb-1">Net Profit</p><h3 class="text-3xl font-bold text-navy" id="finKpiProfit">KES 0.00</h3></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500"><p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p><h3 class="text-3xl font-bold text-navy" id="finKpiApprovals">0</h3></div>
                 </div>
-
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                        <h3 class="font-semibold text-navy mb-4">Revenue vs Expenses</h3>
-                        <canvas id="financeChart" height="120"></canvas>
-                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Revenue vs Expenses</h3><canvas id="financeChart" height="120"></canvas></div>
                 </div>
             </div>
 
-            <!-- PLACEHOLDERS -->
-            <div id="view-revenue" class="view"><h2 class="text-2xl font-bold text-navy">Revenue Management</h2></div>
-            <div id="view-expenses" class="view"><h2 class="text-2xl font-bold text-navy">Expenses Management</h2></div>
-            <div id="view-cashflow" class="view"><h2 class="text-2xl font-bold text-navy">Cash Flow</h2></div>
-            <div id="view-invoices" class="view"><h2 class="text-2xl font-bold text-navy">Invoices</h2></div>
-            <div id="view-payments" class="view"><h2 class="text-2xl font-bold text-navy">Payments</h2></div>
-            <div id="view-payroll" class="view"><h2 class="text-2xl font-bold text-navy">Payroll</h2></div>
-            <div id="view-budgets" class="view"><h2 class="text-2xl font-bold text-navy">Budgets</h2></div>
-            <div id="view-accounts" class="view"><h2 class="text-2xl font-bold text-navy">Business Accounts</h2></div>
-            <div id="view-accounting" class="view"><h2 class="text-2xl font-bold text-navy">Accounting Records</h2></div>
-            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Financial Reports</h2></div>
-            <div id="view-approvals" class="view"><h2 class="text-2xl font-bold text-navy">Approvals</h2></div>
-            <div id="view-audit" class="view"><h2 class="text-2xl font-bold text-navy">Audit History</h2></div>
+            <!-- PLACEHOLDER VIEWS -->
+            <div id="view-revenue" class="view"><h2 class="text-2xl font-bold text-navy">Revenue Management</h2><p class="text-slate-500 mt-4">Record and track income here.</p></div>
+            <div id="view-expenses" class="view"><h2 class="text-2xl font-bold text-navy">Expenses Management</h2><p class="text-slate-500 mt-4">Record company spending here.</p></div>
+            <div id="view-cashflow" class="view"><h2 class="text-2xl font-bold text-navy">Cash Flow</h2><p class="text-slate-500 mt-4">Track money in and out.</p></div>
+            <div id="view-invoices" class="view"><h2 class="text-2xl font-bold text-navy">Invoices</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-payments" class="view"><h2 class="text-2xl font-bold text-navy">Payments</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-payroll" class="view"><h2 class="text-2xl font-bold text-navy">Payroll</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-budgets" class="view"><h2 class="text-2xl font-bold text-navy">Budgets</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-accounts" class="view"><h2 class="text-2xl font-bold text-navy">Business Accounts</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-accounting" class="view"><h2 class="text-2xl font-bold text-navy">Accounting Records</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Financial Reports</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-approvals" class="view"><h2 class="text-2xl font-bold text-navy">Approvals</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-audit" class="view"><h2 class="text-2xl font-bold text-navy">Audit History</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
         </div>
     </main>
 
@@ -123,12 +116,15 @@
         const API_URL = 'https://nexora-central-business.onrender.com/api';
         
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+        
         function switchView(viewId, el) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById('view-' + viewId).classList.add('active');
-            document.querySelectorAll('#sidebarNav a').forEach(a => a.classList.remove('finance-active', 'font-medium'));
-            el.classList.add('finance-active', 'font-medium');
-            document.getElementById('pageTitle').textContent = el.innerText;
+            const target = document.getElementById('view-' + viewId);
+            if(target) target.classList.add('active');
+            
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('finance-active', 'font-medium'); a.classList.add('text-slate-300'); });
+            if(el) { el.classList.remove('text-slate-300'); el.classList.add('finance-active', 'font-medium'); }
+            document.getElementById('pageTitle').textContent = el ? el.innerText : 'Finance';
             if (window.innerWidth < 768) toggleSidebar();
         }
 
@@ -138,17 +134,14 @@
                 if (!res.ok) throw new Error('Not logged in');
                 const data = await res.json();
                 
-                // Security check - if a non-finance user tries to access this file
                 if (data.user.role !== 'Finance Manager' && data.user.role !== 'Accountant' && data.user.role !== 'CEO') {
-                    window.location.href = 'index.html';
-                    return;
+                    window.location.href = 'index.html'; return;
                 }
 
                 document.getElementById('userName').textContent = data.user.email;
                 document.getElementById('userRole').textContent = data.user.role;
                 document.getElementById('userInitial').textContent = data.user.email.charAt(0).toUpperCase();
 
-                // Fetch Finance Stats
                 const statsRes = await fetch(`${API_URL}/dashboard/finance-stats`, { credentials: 'include' });
                 if (statsRes.ok) {
                     const stats = await statsRes.json();
@@ -158,23 +151,19 @@
                     document.getElementById('finKpiApprovals').textContent = stats.pendingApprovals;
                 }
 
-                // Chart
                 new Chart(document.getElementById('financeChart').getContext('2d'), {
                     type: 'bar',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [
-                            { label: 'Revenue', data: [5000, 7000, 6000, 9000, 8500, 10000], backgroundColor: '#0D9488' },
-                            { label: 'Expenses', data: [2000, 3000, 2500, 4000, 3500, 3000], backgroundColor: '#DC2626' }
-                        ]
-                    },
+                    data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Revenue', data: [5000, 7000, 6000, 9000, 8500, 10000], backgroundColor: '#0D9488' }, { label: 'Expenses', data: [2000, 3000, 2500, 4000, 3500, 3000], backgroundColor: '#DC2626' }] },
                     options: { responsive: true }
                 });
-
             } catch (err) { window.location.href = 'index.html'; }
         }
 
-        async function logout() { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); window.location.href = 'index.html'; }
+        async function logout() {
+            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
+            window.location.href = 'index.html';
+        }
+
         initDashboard();
     </script>
 </body>
