@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Account | Nexora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #101B35; --blue: #2563EB; --white: #FFFFFF; --bg: #0B1120; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); background-image: radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%); height: 100vh; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .card { background: rgba(16, 27, 53, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 3rem 2.5rem; width: 100%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); text-align: center; position: relative; overflow: hidden; }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--blue), #8B5CF6); }
+        h1 { font-size: 1.5rem; margin-bottom: 1rem; font-weight: 600; }
+        p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.5; }
+        .btn { background: var(--blue); color: white; border: none; padding: 12px 24px; border-radius: 50px; font-weight: 600; cursor: pointer; width: 100%; text-decoration: none; display: inline-block; transition: background 0.2s; }
+        .btn:hover { background: #1d4ed8; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .spinner { border: 3px solid rgba(255, 255, 255, 0.1); width: 30px; height: 30px; border-radius: 50%; border-left-color: var(--blue); animation: spin 1s linear infinite; margin: 0 auto 1rem; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .error { color: #ef4444; margin-bottom: 1rem; font-size: 0.9rem; }
+        .success { color: #10b981; margin-bottom: 1rem; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>NEXORA</h1>
+        
+        <div id="loadingState">
+            <div class="spinner"></div>
+            <p>Verifying your invitation...</p>
+        </div>
+
+        <div id="errorState" style="display: none;">
+            <div class="error" id="errorMessage">Invalid link</div>
+            <a href="index.html" class="btn">Return to Login</a>
+        </div>
+
+        <div id="successState" style="display: none;">
+            <div class="success">✅ Account Activated!</div>
+            <p>Your employee account is now active. You can now log in using your Google Account.</p>
+            <a href="index.html" class="btn">Proceed to Login</a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+
+        async function activateAccount() {
+            // Get token from URL (?token=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+
+            if (!token) {
+                showError("No invitation token found in the URL.");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/employees/activate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    document.getElementById('loadingState').style.display = 'none';
+                    document.getElementById('successState').style.display = 'block';
+                } else {
+                    showError(data.error || "Failed to activate account.");
+                }
+            } catch (err) {
+                showError("Network error. Please try again later.");
+            }
+        }
+
+        function showError(msg) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = msg;
+        }
+
+        // Run on load
+        activateAccount();
+    </script>
+</body>
+</html>
