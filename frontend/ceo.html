@@ -24,21 +24,30 @@
 
     <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
 
-    <!-- CEO SIDEBAR -->
+    <!-- CEO SIDEBAR (Full 12 Links) -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
             <span class="text-xl font-bold tracking-widest text-white">NEXORA</span>
             <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
         </div>
+        
         <div class="flex-1 overflow-y-auto py-4">
             <nav class="space-y-1 text-sm" id="sidebarNav">
                 <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric font-medium transition">Dashboard</a>
                 <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">My Tasks</a>
-                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
+                <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Businesses</a>
+                <a href="#" id="nav-employees" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
+                <a href="#" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Departments</a>
+                <a href="#" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Roles & Permissions</a>
+                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Projects</a>
                 <a href="#" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
+                <a href="#" onclick="switchView('communications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Communications</a>
+                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports & Analytics</a>
+                <a href="#" onclick="switchView('notifications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Notifications</a>
                 <a href="#" onclick="switchView('settings', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Settings</a>
             </nav>
         </div>
+        
         <div class="p-4 border-t border-slate-700">
             <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
         </div>
@@ -60,11 +69,12 @@
         </header>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-8">
-            <!-- OVERVIEW -->
+            
+            <!-- ================= OVERVIEW ================= -->
             <div id="view-overview" class="view active">
                 <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
-                    <p class="text-blue-100 text-sm md:text-base">Here is the consolidated overview.</p>
+                    <p class="text-blue-100 text-sm md:text-base">Here is the consolidated overview of all Nexora businesses today.</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-electric">
@@ -84,10 +94,13 @@
                         <h3 class="text-3xl font-bold text-navy" id="kpiApprovals">0</h3>
                     </div>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><canvas id="revenueChart" height="100"></canvas></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Revenue Overview</h3><canvas id="revenueChart" height="120"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Department Performance</h3><canvas id="deptChart" height="120"></canvas></div>
+                </div>
             </div>
 
-            <!-- EMPLOYEES -->
+            <!-- ================= EMPLOYEES ================= -->
             <div id="view-employees" class="view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold text-navy">Employee Directory</h2>
@@ -96,35 +109,45 @@
                 <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
                     <table class="w-full text-left border-collapse">
                         <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4 font-medium">Name</th><th class="p-4 font-medium">Email</th><th class="p-4 font-medium">Status</th></tr></thead>
-                        <tbody id="employeesTableBody"><tr><td colspan="3" class="p-4 text-center">Loading...</td></tr></tbody>
+                        <tbody id="employeesTableBody"><tr><td colspan="3" class="p-4 text-center text-slate-500">Loading employees...</td></tr></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- PLACEHOLDERS -->
-            <div id="view-tasks" class="view"><h2 class="text-2xl font-bold text-navy">Tasks</h2></div>
-            <div id="view-financials" class="view"><h2 class="text-2xl font-bold text-navy">Financials</h2></div>
-            <div id="view-settings" class="view"><h2 class="text-2xl font-bold text-navy">Settings</h2></div>
+            <!-- ================= PLACEHOLDER VIEWS ================= -->
+            <div id="view-tasks" class="view"><h2 class="text-2xl font-bold text-navy">My Tasks</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-businesses" class="view"><h2 class="text-2xl font-bold text-navy">Businesses</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-departments" class="view"><h2 class="text-2xl font-bold text-navy">Departments</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-roles" class="view"><h2 class="text-2xl font-bold text-navy">Roles & Permissions</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-projects" class="view"><h2 class="text-2xl font-bold text-navy">Projects</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-financials" class="view"><h2 class="text-2xl font-bold text-navy">Financials</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-communications" class="view"><h2 class="text-2xl font-bold text-navy">Communications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Reports & Analytics</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-notifications" class="view"><h2 class="text-2xl font-bold text-navy">Notifications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <div id="view-settings" class="view"><h2 class="text-2xl font-bold text-navy">Settings</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+
         </div>
     </main>
 
-    <!-- MODAL -->
+    <!-- ================= ADD EMPLOYEE MODAL ================= -->
     <div id="addEmployeeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">Invite New Employee</h3>
             <form id="addEmployeeForm" onsubmit="inviteEmployee(event)">
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Full Name</label><input type="text" id="empName" required class="w-full px-3 py-2 border rounded-lg"></div>
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Email</label><input type="email" id="empEmail" required class="w-full px-3 py-2 border rounded-lg"></div>
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Role</label>
-                    <select id="empRole" required class="w-full px-3 py-2 border rounded-lg">
+                <div class="mb-4"><label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label><input type="text" id="empName" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:border-electric"></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label><input type="email" id="empEmail" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:border-electric"></div>
+                <div class="mb-4"><label class="block text-sm font-medium text-slate-700 mb-1">Assign Role</label>
+                    <select id="empRole" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:border-electric">
+                        <option value="">Select a role...</option>
                         <option value="3">Finance Manager</option>
                         <option value="4">HR Manager</option>
+                        <option value="6">Developer</option>
                         <option value="14">Employee</option>
                     </select>
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
-                    <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" class="px-4 py-2 text-slate-600">Cancel</button>
-                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Send Invitation</button>
+                    <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg hover:bg-blue-700">Send Invitation</button>
                 </div>
             </form>
         </div>
@@ -132,13 +155,24 @@
 
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
-        
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+        let currentUser = null;
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('-translate-x-full'); 
+            document.getElementById('mobileOverlay').classList.toggle('hidden'); 
+        }
+
         function switchView(viewId, el) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
-            document.querySelectorAll('#sidebarNav a').forEach(a => a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium'));
+            
+            document.querySelectorAll('#sidebarNav a').forEach(a => {
+                a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
+                a.classList.add('text-slate-300');
+            });
+            el.classList.remove('text-slate-300');
             el.classList.add('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
+
             document.getElementById('pageTitle').textContent = el.innerText;
             if (window.innerWidth < 768) toggleSidebar();
         }
@@ -148,11 +182,12 @@
                 const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
                 if (!res.ok) throw new Error('Not logged in');
                 const data = await res.json();
-                
-                document.getElementById('userName').textContent = data.user.email;
-                document.getElementById('userRole').textContent = data.user.role;
-                document.getElementById('userInitial').textContent = data.user.email.charAt(0).toUpperCase();
-                document.getElementById('welcomeName').textContent = data.user.email.split('@')[0];
+                currentUser = data.user;
+
+                document.getElementById('userName').textContent = currentUser.email;
+                document.getElementById('userRole').textContent = currentUser.role;
+                document.getElementById('userInitial').textContent = currentUser.email.charAt(0).toUpperCase();
+                document.getElementById('welcomeName').textContent = currentUser.email.split('@')[0];
 
                 // Fetch Stats
                 const statsRes = await fetch(`${API_URL}/dashboard/stats`, { credentials: 'include' });
@@ -165,8 +200,13 @@
                 }
 
                 loadEmployees();
+                
+                // Charts
                 new Chart(document.getElementById('revenueChart').getContext('2d'), {
-                    type: 'line', data: { labels: ['Jan', 'Feb', 'Mar'], datasets: [{ label: 'Revenue', data: [1000, 3000, 5000], borderColor: '#2563EB' }] }
+                    type: 'line', data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Revenue', data: [12000, 19000, 15000, 22000, 24000, 24500], borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.4 }] }
+                });
+                new Chart(document.getElementById('deptChart').getContext('2d'), {
+                    type: 'doughnut', data: { labels: ['Finance', 'HR', 'Tech', 'Ops'], datasets: [{ data: [25, 15, 40, 20], backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'], borderWidth: 0 }] }, options: { cutout: '70%' }
                 });
             } catch (err) { window.location.href = 'index.html'; }
         }
@@ -176,8 +216,14 @@
             if (res.ok) {
                 const data = await res.json();
                 const tbody = document.getElementById('employeesTableBody');
-                if(!data.employees.length) return tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center">No employees yet.</td></tr>`;
-                tbody.innerHTML = data.employees.map(emp => `<tr><td class="p-4">${emp.full_name}</td><td class="p-4">${emp.email}</td><td class="p-4">${emp.status}</td></tr>`).join('');
+                if(!data.employees || !data.employees.length) return tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>`;
+                tbody.innerHTML = data.employees.map(emp => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                        <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                        <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${emp.status.toUpperCase()}</span></td>
+                    </tr>
+                `).join('');
             }
         }
 
@@ -188,14 +234,23 @@
             try {
                 const res = await fetch(`${API_URL}/employees/invite`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                    body: JSON.stringify({ full_name: document.getElementById('empName').value, email: document.getElementById('empEmail').value, role_id: parseInt(document.getElementById('empRole').value) })
+                    body: JSON.stringify({ 
+                        full_name: document.getElementById('empName').value, 
+                        email: document.getElementById('empEmail').value, 
+                        role_id: parseInt(document.getElementById('empRole').value) 
+                    })
                 });
-                if (res.ok) { alert('Invite sent!'); document.getElementById('addEmployeeModal').classList.add('hidden'); e.target.reset(); loadEmployees(); }
-                else { alert('Error sending invite.'); }
-            } catch (err) { alert('Network error'); } finally { btn.textContent = 'Send Invitation'; btn.disabled = false; }
+                if (res.ok) {
+                    alert('Invitation email sent successfully!');
+                    document.getElementById('addEmployeeModal').classList.add('hidden');
+                    e.target.reset();
+                    loadEmployees(); 
+                } else { alert('Error sending invite.'); }
+            } catch (err) { alert('Network error.'); } finally { btn.textContent = 'Send Invitation'; btn.disabled = false; }
         }
 
         async function logout() { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); window.location.href = 'index.html'; }
+        
         initDashboard();
     </script>
 </body>
