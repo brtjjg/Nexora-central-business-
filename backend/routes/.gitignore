@@ -1,0 +1,3 @@
+# Puppeteer cache
+backend/.cache/
+.cache/
