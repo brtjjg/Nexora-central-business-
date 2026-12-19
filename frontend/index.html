@@ -377,7 +377,7 @@
             inset: 0;
             background:
                 linear-gradient(90deg, #050b18 0%, rgba(5, 11, 24, 0.95) 28%, rgba(5, 11, 24, 0.58) 52%, rgba(5, 11, 24, 0.1) 80%),
-                linear-gradient(180deg, rgba(5, 11, 24, 0.35), transparent 25%, rgba(5, 11, 24, 0.55) 100%);
+                linear-gradient(180deg, rgba(5, 11, 24, 0.12), transparent 32%, rgba(5, 11, 24, 0.55) 100%);
             pointer-events: none;
         }
 
@@ -1555,21 +1555,21 @@
             <div class="hero-bg" aria-hidden="true">
                 <svg class="hero-svg" viewBox="0 0 900 520" preserveAspectRatio="xMaxYMid slice">
                     <defs>
-                        <!-- Animated sky gradient: dawn → midday → dusk → night → dawn -->
+                        <!-- Animated sky gradient: dawn → bright midday → dusk → deep night → dawn -->
                         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stop-color="#040a18">
                                 <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#16305c;#0a2a55;#1a1f47;#040a18;#16305c"
+                                         values="#16305c;#1e5aa8;#1a1f47;#02060f;#16305c"
                                          keyTimes="0;0.25;0.5;0.75;1"/>
                             </stop>
                             <stop offset="0.55" stop-color="#071a3a">
                                 <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#23406e;#164a86;#3a2a5c;#071a3a;#23406e"
+                                         values="#23406e;#2a73b8;#3a2a5c;#050f22;#23406e"
                                          keyTimes="0;0.25;0.5;0.75;1"/>
                             </stop>
                             <stop offset="1" stop-color="#0a2550">
                                 <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#5a3a52;#1a5088;#7a3f4f;#0a2550;#5a3a52"
+                                         values="#5a3a52;#3b86c9;#7a3f4f;#081630;#5a3a52"
                                          keyTimes="0;0.25;0.5;0.75;1"/>
                             </stop>
                         </linearGradient>
@@ -1609,26 +1609,84 @@
                             <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
                         </radialGradient>
 
+                        <!-- SUN GLOW: warmer + smaller at horizon, bright + large at midday -->
                         <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#fff7d6" stop-opacity="0.85"/>
-                            <stop offset="0.4" stop-color="#fde68a" stop-opacity="0.4"/>
+                            <stop offset="0" stop-color="#ffd28a" stop-opacity="0.7">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#ffd28a;#fff1c2;#fff7d6;#fff1c2;#ffd28a;#ffd28a"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                         values="0.7;0.85;0.95;0.85;0.7;0.7"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            </stop>
+                            <stop offset="0.4" stop-color="#fb923c" stop-opacity="0.35">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#fb923c;#fde68a;#fde68a;#fde68a;#fb923c;#fb923c"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                         values="0.35;0.45;0.5;0.45;0.35;0.35"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            </stop>
                             <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
                         </radialGradient>
+
+                        <!-- SUN CORE: orange at horizon → white-hot at midday -->
                         <radialGradient id="sunCore" cx="0.4" cy="0.38" r="0.7">
-                            <stop offset="0" stop-color="#fffbeb"/>
-                            <stop offset="0.55" stop-color="#fde047"/>
-                            <stop offset="1" stop-color="#f59e0b"/>
+                            <stop offset="0" stop-color="#ffc97a">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#ffc97a;#fffbeb;#ffffff;#fffbeb;#ffc97a;#ffc97a"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            </stop>
+                            <stop offset="0.55" stop-color="#fb923c">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#fb923c;#fde047;#fde047;#fde047;#fb923c;#fb923c"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            </stop>
+                            <stop offset="1" stop-color="#ea580c">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#ea580c;#f59e0b;#f59e0b;#f59e0b;#ea580c;#ea580c"
+                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            </stop>
                         </radialGradient>
 
+                        <!-- MOON GLOW: dim blue near horizon, bright cool halo at midnight -->
                         <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.7"/>
-                            <stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.28"/>
+                            <stop offset="0" stop-color="#bfdbfe" stop-opacity="0.45">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#bfdbfe;#bfdbfe;#e0f2fe;#bfdbfe;#bfdbfe"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                         values="0.45;0.45;0.85;0.45;0.45"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                            </stop>
+                            <stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.2">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#93c5fd;#93c5fd;#c7d2fe;#93c5fd;#93c5fd"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                         values="0.2;0.2;0.35;0.2;0.2"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                            </stop>
                             <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
                         </radialGradient>
+
+                        <!-- MOON CORE: grey-blue near horizon → bright white at midnight -->
                         <radialGradient id="moonCore" cx="0.38" cy="0.34" r="0.75">
-                            <stop offset="0" stop-color="#ffffff"/>
-                            <stop offset="0.6" stop-color="#dbeafe"/>
-                            <stop offset="1" stop-color="#93c5fd"/>
+                            <stop offset="0" stop-color="#e2e8f0">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#e2e8f0;#e2e8f0;#ffffff;#e2e8f0;#e2e8f0"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                            </stop>
+                            <stop offset="0.6" stop-color="#93c5fd">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#93c5fd;#93c5fd;#dbeafe;#93c5fd;#93c5fd"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                            </stop>
+                            <stop offset="1" stop-color="#60a5fa">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#60a5fa;#60a5fa;#93c5fd;#60a5fa;#60a5fa"
+                                         keyTimes="0;0.56;0.75;0.94;1"/>
+                            </stop>
                         </radialGradient>
 
                         <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
@@ -1641,32 +1699,76 @@
                     <!-- Sky (animates through the day/night cycle) -->
                     <rect width="900" height="520" fill="url(#sky)"/>
 
-                    <!-- SUN: rises left → right during the first half of the cycle -->
+                    <!-- SUN: rises left → right; brightness peaks at midday -->
                     <g>
                         <animateMotion dur="24s" repeatCount="indefinite"
                                        keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"
                                        path="M 20,480 Q 450,-80 880,480"/>
                         <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
                                    values="0;1;1;0;0" keyTimes="0;0.04;0.44;0.5;1"/>
-                        <circle r="150" fill="url(#sunGlow)" opacity="0.6"/>
-                        <circle r="28" fill="url(#sunCore)"/>
+
+                        <!-- Glow: grows and brightens toward midday -->
+                        <circle r="150" fill="url(#sunGlow)" opacity="0.6">
+                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                     values="110;160;180;160;110;110"
+                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                            <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                     values="0.35;0.65;0.85;0.65;0.35;0.35"
+                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                        </circle>
+
+                        <!-- Core: radius 24 at horizon → 32 at midday -->
+                        <circle r="28" fill="url(#sunCore)">
+                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                     values="24;28;32;28;24;24"
+                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                        </circle>
+
+                        <!-- Gentle shimmer -->
+                        <circle r="34" fill="#ffffff" opacity="0">
+                            <animate attributeName="opacity" values="0;0.22;0" dur="4s" repeatCount="indefinite"/>
+                            <animate attributeName="r" values="30;36;30" dur="4s" repeatCount="indefinite"/>
+                        </circle>
                     </g>
 
-                    <!-- MOON: rises left → right during the second half of the cycle -->
+                    <!-- MOON: rises left → right during second half; brightness peaks at midnight -->
                     <g>
                         <animateMotion dur="24s" repeatCount="indefinite"
                                        keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear"
                                        path="M 40,480 Q 450,-40 860,480"/>
                         <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
                                    values="0;0;1;1;0" keyTimes="0;0.5;0.56;0.94;1"/>
-                        <circle r="120" fill="url(#moonGlow)" opacity="0.55"/>
-                        <circle r="22" fill="url(#moonCore)"/>
+
+                        <!-- Glow: dim blue near horizon → bright cool halo at midnight -->
+                        <circle r="120" fill="url(#moonGlow)" opacity="0.55">
+                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                     values="90;90;110;150;110;90"
+                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                            <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                     values="0.35;0.35;0.5;0.8;0.5;0.35"
+                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                        </circle>
+
+                        <!-- Core: radius 18 near horizon → 26 at midnight -->
+                        <circle r="22" fill="url(#moonCore)">
+                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                     values="18;18;20;26;20;18"
+                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                        </circle>
+
+                        <!-- Craters -->
                         <g fill="#93c5fd" opacity="0.55">
                             <circle cx="-6" cy="-4" r="3.5"/>
                             <circle cx="7" cy="6" r="4.5"/>
                             <circle cx="2" cy="-10" r="2.5"/>
                             <circle cx="-9" cy="8" r="2.2"/>
                         </g>
+
+                        <!-- Gentle halo breathing -->
+                        <circle r="30" fill="#e0f2fe" opacity="0">
+                            <animate attributeName="opacity" values="0;0.18;0" dur="5s" repeatCount="indefinite"/>
+                            <animate attributeName="r" values="26;34;26" dur="5s" repeatCount="indefinite"/>
+                        </circle>
                     </g>
 
                     <!-- Stars: fade in at night, fade out during the day -->
@@ -2816,7 +2918,6 @@
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             if (reduceMotion) {
-                // Keep sun/moon frozen at the correct real-world position
                 if (typeof svg.pauseAnimations === 'function') {
                     svg.pauseAnimations();
                 }
