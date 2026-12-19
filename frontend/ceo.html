@@ -24,7 +24,6 @@
 
     <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
 
-    <!-- CEO SIDEBAR -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
             <span class="text-xl font-bold tracking-widest text-white">NEXORA</span>
@@ -52,7 +51,6 @@
     </aside>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
-        <!-- HEADER -->
         <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
             <div class="flex items-center gap-4">
                 <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
@@ -77,7 +75,6 @@
         </header>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-8">
-            <!-- OVERVIEW -->
             <div id="view-overview" class="view active">
                 <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
@@ -95,7 +92,7 @@
                 </div>
             </div>
 
-            <!-- EMPLOYEES -->
+            <!-- EMPLOYEES with Invite Modal -->
             <div id="view-employees" class="view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold text-navy">Employee Directory</h2>
@@ -120,24 +117,39 @@
             <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Reports & Analytics</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
             <div id="view-notifications" class="view"><h2 class="text-2xl font-bold text-navy">Notifications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
             <div id="view-settings" class="view"><h2 class="text-2xl font-bold text-navy">Settings</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-
         </div>
     </main>
 
-    <!-- ADD EMPLOYEE MODAL -->
+    <!-- ADD EMPLOYEE MODAL with FULL role list -->
     <div id="addEmployeeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">Invite New Employee</h3>
             <form id="addEmployeeForm" onsubmit="inviteEmployee(event)">
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Full Name</label><input type="text" id="empName" required class="w-full px-3 py-2 border rounded-lg focus:border-electric"></div>
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Email Address</label><input type="email" id="empEmail" required class="w-full px-3 py-2 border rounded-lg focus:border-electric"></div>
-                <div class="mb-4"><label class="block text-sm font-medium mb-1">Assign Role</label>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Full Name</label>
+                    <input type="text" id="empName" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Email Address</label>
+                    <input type="email" id="empEmail" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-1">Assign Role</label>
                     <select id="empRole" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
                         <option value="">Select a role...</option>
+                        <option value="2">Director</option>
                         <option value="3">Finance Manager</option>
                         <option value="4">HR Manager</option>
+                        <option value="5">Department Manager</option>
                         <option value="6">Developer</option>
-                        <option value="14">Employee</option>
+                        <option value="7">Accountant</option>
+                        <option value="8">Director Assistant</option>
+                        <option value="9">Finance Assistant</option>
+                        <option value="10">HR Assistant</option>
+                        <option value="11">Department Assistant</option>
+                        <option value="12">Technical Assistant</option>
+                        <option value="13">Accounting Assistant</option>
+                        <option value="14" selected>Employee</option>
                     </select>
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
@@ -152,16 +164,25 @@
         const API_URL = 'https://nexora-central-business.onrender.com/api';
         let currentUser = null;
 
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
-        
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('mobileOverlay').classList.toggle('hidden');
+        }
+
         function switchView(viewId, el) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             const target = document.getElementById('view-' + viewId);
-            if(target) target.classList.add('active');
-            
-            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium'); a.classList.add('text-slate-300'); });
-            if(el) { el.classList.remove('text-slate-300'); el.classList.add('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium'); }
-            document.getElementById('pageTitle').textContent = el ? el.innerText : 'Dashboard';
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('#sidebarNav a').forEach(a => {
+                a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
+                a.classList.add('text-slate-300');
+            });
+            if (el) {
+                el.classList.remove('text-slate-300');
+                el.classList.add('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
+                document.getElementById('pageTitle').textContent = el.innerText.trim();
+            }
             if (window.innerWidth < 768) toggleSidebar();
         }
 
@@ -189,12 +210,23 @@
                 loadEmployees();
 
                 new Chart(document.getElementById('revenueChart').getContext('2d'), {
-                    type: 'line', data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Revenue', data: [12000, 19000, 15000, 22000, 24000, 24500], borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.4 }] }
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{ label: 'Revenue', data: [12000, 19000, 15000, 22000, 24000, 24500], borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.4 }]
+                    }
                 });
                 new Chart(document.getElementById('deptChart').getContext('2d'), {
-                    type: 'doughnut', data: { labels: ['Finance', 'HR', 'Tech', 'Ops'], datasets: [{ data: [25, 15, 40, 20], backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'], borderWidth: 0 }] }, options: { cutout: '70%' }
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Finance', 'HR', 'Tech', 'Ops'],
+                        datasets: [{ data: [25, 15, 40, 20], backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'], borderWidth: 0 }]
+                    },
+                    options: { cutout: '70%' }
                 });
-            } catch (err) { window.location.href = 'index.html'; }
+            } catch (err) {
+                window.location.href = 'index.html';
+            }
         }
 
         async function loadEmployees() {
@@ -203,38 +235,54 @@
                 if (res.ok) {
                     const data = await res.json();
                     const tbody = document.getElementById('employeesTableBody');
-                    if(!data.employees || !data.employees.length) return tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>`;
+                    if (!data.employees || !data.employees.length) {
+                        tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>`;
+                        return;
+                    }
                     tbody.innerHTML = data.employees.map(emp => `
                         <tr class="border-b border-slate-100 hover:bg-slate-50">
                             <td class="p-4 font-medium text-navy">${emp.full_name}</td>
                             <td class="p-4 text-sm text-slate-600">${emp.email}</td>
-                            <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${emp.status.toUpperCase()}</span></td>
+                            <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td>
                         </tr>
                     `).join('');
                 }
-            } catch (err) { console.error(err); }
+            } catch (err) {
+                console.error(err);
+            }
         }
 
         async function inviteEmployee(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
-            btn.textContent = 'Sending...'; btn.disabled = true;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
             try {
                 const res = await fetch(`${API_URL}/employees/invite`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                    body: JSON.stringify({ 
-                        full_name: document.getElementById('empName').value, 
-                        email: document.getElementById('empEmail').value, 
-                        role_id: parseInt(document.getElementById('empRole').value) 
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        full_name: document.getElementById('empName').value,
+                        email: document.getElementById('empEmail').value,
+                        role_id: parseInt(document.getElementById('empRole').value)
                     })
                 });
                 if (res.ok) {
                     alert('Invitation email sent successfully!');
                     document.getElementById('addEmployeeModal').classList.add('hidden');
                     e.target.reset();
-                    loadEmployees(); 
-                } else { alert('Error sending invite.'); }
-            } catch (err) { alert('Network error.'); } finally { btn.textContent = 'Send Invitation'; btn.disabled = false; }
+                    loadEmployees();
+                } else {
+                    const err = await res.json();
+                    alert('Error: ' + (err.error || 'Failed to invite.'));
+                }
+            } catch (err) {
+                alert('Network error.');
+            } finally {
+                btn.textContent = 'Send Invitation';
+                btn.disabled = false;
+            }
         }
 
         async function logout() {
