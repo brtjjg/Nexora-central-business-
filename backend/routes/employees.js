@@ -23,18 +23,35 @@ const requireAdmin = (req, res, next) => {
 };
 
 // ============================================================
-// BREVO EMAIL HELPER — properly surfaces errors
+// BREVO EMAIL HELPER — properly normalizes recipients & surfaces errors
 // ============================================================
 async function sendBrevoEmail({ to, subject, htmlContent }) {
     const apiKey = process.env.BREVO_API_KEY;
     const senderEmail = process.env.BREVO_SENDER_EMAIL;
     const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
 
-    if (!apiKey) {
-        throw new Error('BREVO_API_KEY is missing on server');
+    if (!apiKey) throw new Error('BREVO_API_KEY is missing on server');
+    if (!senderEmail) throw new Error('BREVO_SENDER_EMAIL is missing on server');
+
+    // ✅ FIX: normalize recipients whether caller passes string, object, or array
+    let recipients;
+    if (Array.isArray(to)) {
+        recipients = to.map(r =>
+            typeof r === 'string' ? { email: r } : { email: r.email, name: r.name }
+        );
+    } else if (typeof to === 'string') {
+        recipients = [{ email: to }];
+    } else if (to && to.email) {
+        recipients = [{ email: to.email, name: to.name }];
+    } else {
+        throw new Error('Invalid recipient in sendBrevoEmail');
     }
-    if (!senderEmail) {
-        throw new Error('BREVO_SENDER_EMAIL is missing on server');
+
+    // Validate emails look valid before hitting Brevo
+    for (const r of recipients) {
+        if (!r.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) {
+            throw new Error(`Invalid email address: ${r.email}`);
+        }
     }
 
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -46,7 +63,7 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
         },
         body: JSON.stringify({
             sender: { name: senderName, email: senderEmail },
-            to: Array.isArray(to) ? to : [{ email: to }],
+            to: recipients,
             subject,
             htmlContent
         })
@@ -64,7 +81,7 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
 }
 
 // ============================================================
-// GET /api/employees - List all employees
+// GET /api/employees - List all employees (Admin only)
 // ============================================================
 router.get('/', requireAdmin, async (req, res) => {
     try {
@@ -91,12 +108,15 @@ router.post('/invite', requireAdmin, async (req, res) => {
     }
 
     try {
+        // 1. Auto-Authorize Email
         await supabase
             .from('authorized_emails')
             .upsert({ email: email, is_active: true }, { onConflict: 'email' });
 
+        // 2. Clear old invites
         await supabase.from('invitations').delete().eq('email', email);
 
+        // 3. Generate NEW Invitation Token
         const { data: invite, error: inviteError } = await supabase
             .from('invitations')
             .insert([{ email }])
@@ -105,6 +125,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (inviteError) throw inviteError;
 
+        // 4. Create or Update Employee Record
         const { data: employee, error: empError } = await supabase
             .from('employees')
             .upsert([{
@@ -118,6 +139,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (empError) throw empError;
 
+        // 5. Send Onboarding Invitation Email via Brevo
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
 
         await sendBrevoEmail({
@@ -132,7 +154,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
                     <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                         <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
                         <p style="color: #475569; line-height: 1.6;">
-                            Your employee profile has been created in the Nexora Central Business system. Click the button below to complete your onboarding.
+                            Your employee profile has been created in the Nexora Central Business system. To access your workspace and complete your registration, please click the secure button below.
                         </p>
                         <div style="text-align: center; margin: 35px 0;">
                             <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
@@ -140,12 +162,13 @@ router.post('/invite', requireAdmin, async (req, res) => {
                             </a>
                         </div>
                         <p style="color: #64748b; font-size: 14px; line-height: 1.6;">
-                            <strong>Important:</strong> This secure link expires in 48 hours.
+                            <strong>Important:</strong> This secure link expires in 48 hours. You will be required to set up your profile, provide emergency contacts, and digitally sign the company declaration.
                         </p>
                         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
                         <p style="color: #64748b; font-size: 13px; margin: 0; line-height: 1.5;">
                             Best regards,<br>
-                            <strong style="color: #101E38;">Nexora Human Resources</strong>
+                            <strong style="color: #101E38;">Nexora Human Resources</strong><br>
+                            Nexora Central Business
                         </p>
                     </div>
                 </div>
@@ -204,6 +227,7 @@ router.post('/onboarding', async (req, res) => {
 
         if (empError || !employee) return res.status(404).json({ error: 'Employee not found' });
 
+        // 1. Save the detailed profile
         const { error: profileError } = await supabase
             .from('employee_profiles')
             .upsert({
@@ -239,19 +263,21 @@ router.post('/onboarding', async (req, res) => {
 
         if (profileError) throw profileError;
 
+        // 2. Change status to 'pending_approval'
         await supabase.from('employees').update({ status: 'pending_approval' }).eq('id', employee.id);
 
-        // Ensure token
+        // 3. Ensure contract token
         let contractToken = employee.contract_token;
         if (!contractToken) {
             contractToken = crypto.randomUUID();
             await supabase.from('employees').update({ contract_token: contractToken }).eq('id', employee.id);
         }
 
+        // 4. Send Contract Email with Secure Token Link
         const contractLink = `https://nexora-central-business-frontend.vercel.app/contract.html?token=${contractToken}`;
 
         await sendBrevoEmail({
-            to: { email, name: formData.fullName },
+            to: { email: email, name: formData.fullName },
             subject: 'Onboarding Complete: Your Nexora Employment Contract',
             htmlContent: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -307,13 +333,14 @@ router.post('/:id/approve', requireAdmin, async (req, res) => {
                             Congratulations! Your onboarding has been successfully reviewed and approved by Nexora HR.
                         </p>
                         <p style="color: #475569; line-height: 1.6;">
-                            Your account is now active. You can log in to access your dashboard.
+                            Your account is now active. You can log in to access your dashboard and view your employment details.
                         </p>
                         <div style="text-align: center; margin: 35px 0;">
                             <a href="https://nexora-central-business-frontend.vercel.app/" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
                                 Login to Your Dashboard
                             </a>
                         </div>
+                        <p style="color: #64748b; font-size: 14px;">If you have any questions, please contact the HR department.</p>
                     </div>
                 </div>
             `
@@ -340,6 +367,7 @@ router.get('/contract/demo', async (req, res) => {
             .single();
 
         if (error || !employee) return res.status(404).json({ error: 'No employees found' });
+
         const profile = employee.employee_profiles || {};
         res.json({ success: true, contract: formatContractData(employee, profile) });
     } catch (error) {
@@ -348,10 +376,11 @@ router.get('/contract/demo', async (req, res) => {
 });
 
 // ============================================================
-// GET /api/employees/contract/:token - Fetch Contract Data
+// GET /api/employees/contract/:token - Fetch Contract Data (Secure)
 // ============================================================
 router.get('/contract/:token', async (req, res) => {
     const { token } = req.params;
+
     try {
         const { data: employee, error: empError } = await supabase
             .from('employees')
@@ -365,6 +394,7 @@ router.get('/contract/:token', async (req, res) => {
 
         const profile = employee.employee_profiles || {};
         res.json({ success: true, contract: formatContractData(employee, profile) });
+
     } catch (error) {
         res.status(500).json({ error: 'Failed to fetch contract data' });
     }
@@ -413,7 +443,7 @@ router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
                             <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                                 <h2 style="color: #101E38; margin-top: 0;">Hi ${emp.full_name},</h2>
                                 <p style="color: #475569; line-height: 1.6;">
-                                    This is a reminder that your employee profile is still pending. Please complete your onboarding.
+                                    This is a reminder that your employee profile is still pending. Please complete your onboarding to activate your account.
                                 </p>
                                 <div style="text-align: center; margin: 35px 0;">
                                     <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
@@ -498,7 +528,7 @@ router.post('/send-role-emails', async (req, res) => {
                     </div>
                     <div class="content">
                         <p>Hello <strong>${emp.full_name}</strong>,</p>
-                        <p>Welcome to NEXORA. Your system account has been successfully configured and your organizational role has been assigned.</p>
+                        <p>Welcome to NEXORA. We are pleased to inform you that your system account has been successfully configured and your organizational role has been assigned.</p>
                         <div class="role-box">
                             <p>Assigned Organizational Role</p>
                             <h4>${roleName}</h4>
@@ -510,11 +540,13 @@ router.post('/send-role-emails', async (req, res) => {
                             <li>Review your responsibilities and system modules</li>
                             <li>Secure, role-based access is now active</li>
                         </ul>
-                        <p style="color: #DC2626; font-size: 13px;"><strong>Security Notice:</strong> Do not share your login credentials.</p>
+                        <p style="color: #DC2626; font-size: 13px;"><strong>Security Notice:</strong> Your account access is assigned specifically to you. Do not share your login credentials or allow unauthorized individuals to access your account.</p>
+                        <p>We look forward to your contribution to NEXORA's continued growth and operations.</p>
                     </div>
                     <div class="footer">
                         <h5>NEXORA TECHNOLOGIES</h5>
                         <p>Building Systems. Creating Opportunities. Driving Innovation.</p>
+                        <p style="margin-top: 15px; font-size: 10px;">Official System Notification • NEXORA Human Resources & Administration</p>
                     </div>
                 </div>
             </body>
