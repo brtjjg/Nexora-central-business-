@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora Central Business | Secure Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Nexora Central Business | Innovating Today. Empowering Tomorrow.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
@@ -14,56 +14,400 @@
             --white: #FFFFFF;
             --slate: #64748B;
             --bg: #0B1120;
+            --card: rgba(16, 27, 53, 0.82);
+            --border: rgba(255, 255, 255, 0.1);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
         body {
             background-color: var(--bg);
-            background-image: radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%);
-            height: 100vh;
+            background-image:
+                radial-gradient(circle at 50% -20%, #1e3a8a 0%, var(--bg) 70%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 35%);
+            min-height: 100vh;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(11, 17, 32, 0.82);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-wrap {
+            min-height: 76px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: var(--white);
-            padding: 1rem;
+            justify-content: space-between;
+            gap: 1rem;
         }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.55rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563EB, #8B5CF6);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-title-sm {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .brand-subtitle-sm {
+            font-size: 0.58rem;
+            color: #a78bfa;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.45rem;
+            margin-left: auto;
+        }
+
+        .nav-links > a,
+        .more-toggle {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links > a:hover,
+        .nav-links > a.active,
+        .more-toggle:hover {
+            color: #ffffff;
+        }
+
+        .nav-links > a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+        }
+
+        .more-menu {
+            position: relative;
+        }
+
+        .more-toggle::after {
+            content: ' ▾';
+            font-size: 0.7rem;
+            color: #94a3b8;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.6rem);
+            right: 0;
+            min-width: 210px;
+            background: rgba(16, 27, 53, 0.98);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.55rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .more-menu.open .dropdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .dropdown a,
+        .dropdown button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.7rem 0.8rem;
+            border-radius: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .dropdown a:hover,
+        .dropdown button:hover {
+            background: rgba(37, 99, 235, 0.14);
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        .header-google {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.9rem 1.35rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            color: #ffffff;
+            background: linear-gradient(135deg, #2563EB, #3b82f6);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.32);
+        }
+
+        .btn-outline {
+            color: #dbeafe;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+        }
+
+        .btn-ghost {
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-sm {
+            padding: 0.7rem 1rem;
+            font-size: 0.82rem;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            padding: 4.5rem 0 3.5rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #c4b5fd;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5.6vw, 4.3rem);
+            line-height: 1.04;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+        }
+
+        .gradient-text {
+            display: block;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            font-weight: 600;
+            color: #dbeafe;
+            margin-bottom: 1.35rem;
+            font-style: italic;
+        }
+
+        .hero-intro {
+            color: #94a3b8;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            max-width: 620px;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+
+        /* ---------- Login Card ---------- */
         .login-card {
             background: rgba(16, 27, 53, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 24px;
-            padding: 3rem 2.5rem;
+            padding: 2.5rem 2rem;
             width: 100%;
             max-width: 440px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             text-align: center;
             position: relative;
             overflow: hidden;
+            justify-self: end;
         }
+
         .login-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             height: 4px;
             background: linear-gradient(90deg, var(--blue), var(--purple));
         }
-        .brand-title { font-size: 2rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.25rem; }
-        .brand-subtitle { font-size: 0.85rem; color: var(--purple); text-transform: uppercase; letter-spacing: 4px; font-weight: 600; margin-bottom: 2.5rem; }
-        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
-        p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.5; }
-        .google-btn-container { display: flex; justify-content: center; margin-bottom: 2rem; }
-        .footer-text { font-size: 0.7rem; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; margin-top: 2rem; }
-        .footer-text span { color: var(--blue); font-weight: 600; }
-        #loadingOverlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(11, 17, 32, 0.9); z-index: 9999;
-            align-items: center; justify-content: center; flex-direction: column; color: white;
+
+        .login-card .brand-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 0.25rem;
+            color: #ffffff;
         }
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1); width: 40px; height: 40px;
-            border-radius: 50%; border-left-color: var(--blue);
-            animation: spin 1s linear infinite; margin-bottom: 1rem;
+
+        .login-card .brand-subtitle {
+            font-size: 0.78rem;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 2rem;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .login-card h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .login-card p.desc {
+            color: #94a3b8;
+            font-size: 0.93rem;
+            margin-bottom: 2rem;
+            line-height: 1.55;
+        }
+
+        .google-btn-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-card .footer-text {
+            font-size: 0.66rem;
+            color: var(--slate);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+        }
+
+        .login-card .footer-text span {
+            color: var(--blue);
+            font-weight: 600;
+        }
+
         .return-notice {
             background: rgba(37, 99, 235, 0.15);
             border: 1px solid rgba(37, 99, 235, 0.4);
@@ -73,49 +417,1103 @@
             font-size: 0.85rem;
             margin-bottom: 1.5rem;
             display: none;
+            line-height: 1.45;
         }
-        .return-notice.visible { display: block; }
+
+        .return-notice.visible {
+            display: block;
+        }
+
+        .login-card.pulse {
+            animation: cardPulse 1s ease;
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+            50% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28), 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        }
+
+        /* ---------- Sections ---------- */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: rgba(255, 255, 255, 0.018);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.7rem;
+        }
+
+        .section-head p {
+            color: #94a3b8;
+            font-size: 0.97rem;
+            line-height: 1.65;
+        }
+
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(96, 165, 250, 0.38);
+        }
+
+        .info-card .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 1.1rem;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 1.55rem;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+        }
+
+        .info-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        /* ---------- Platform cards ---------- */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+        }
+
+        .platform-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.55rem;
+            text-align: left;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            color: #ffffff;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            min-height: 220px;
+            width: 100%;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(96, 165, 250, 0.45);
+            background: rgba(20, 34, 66, 0.9);
+        }
+
+        .platform-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            margin-bottom: 0.2rem;
+        }
+
+        .platform-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .platform-card p {
+            color: #94a3b8;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+            font-size: 0.64rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            border: 1px solid transparent;
+        }
+
+        .badge.live {
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+
+        .badge.soon {
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .card-link {
+            color: #60a5fa;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+
+        /* ---------- About ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .about-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.8rem 1.5rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 0.7rem;
+            color: #dbeafe;
+        }
+
+        .about-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ---------- Services ---------- */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            text-align: left;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.35rem;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            width: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(139, 92, 246, 0.45);
+        }
+
+        .service-card h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #94a3b8;
+            font-size: 0.84rem;
+            line-height: 1.55;
+        }
+
+        .service-card .service-status {
+            margin-top: 0.35rem;
+            font-size: 0.72rem;
+            color: #fcd34d;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        /* ---------- Values ---------- */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .value-card {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: rgba(16, 27, 53, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.1rem 1.2rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .value-card:hover {
+            border-color: rgba(96, 165, 250, 0.38);
+            transform: translateY(-2px);
+        }
+
+        .value-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(139, 92, 246, 0.13);
+            border: 1px solid rgba(139, 92, 246, 0.24);
+            font-size: 1.1rem;
+        }
+
+        .value-card h3 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        /* ---------- CTA Banner ---------- */
+        .cta-banner {
+            padding: 0 0 5rem;
+        }
+
+        .cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 2rem;
+            border-radius: 22px;
+            background:
+                linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(139, 92, 246, 0.16)),
+                rgba(16, 27, 53, 0.9);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+        }
+
+        .cta-inner h2 {
+            font-size: clamp(1.15rem, 2vw, 1.45rem);
+            margin-bottom: 0.4rem;
+        }
+
+        .cta-inner p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        /* ---------- Footer ---------- */
+        .site-footer {
+            background: #070c17;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4rem 0 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .footer-brand .brand {
+            margin-bottom: 1rem;
+        }
+
+        .footer-intro {
+            color: #94a3b8;
+            font-size: 0.86rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            max-width: 340px;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #cbd5e1;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            font-size: 0.74rem;
+            font-weight: 800;
+            transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(37, 99, 235, 0.22);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-links a,
+        .footer-links button {
+            color: #94a3b8;
+            text-decoration: none;
+            background: none;
+            border: 0;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.84rem;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover,
+        .footer-links button:hover {
+            color: #ffffff;
+        }
+
+        .footer-note {
+            color: #94a3b8;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
+
+        /* ---------- Loading overlay ---------- */
+        #loadingOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 17, 32, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border-left-color: var(--blue);
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ---------- Coming Soon Modal ---------- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(5, 10, 20, 0.78);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 430px;
+            background: #101B35;
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            border-radius: 24px;
+            padding: 2rem 1.7rem;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+            animation: modalIn 0.22s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+        }
+
+        .modal-card h2 {
+            font-size: 1.55rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 0.65rem;
+        }
+
+        .modal-sub {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+        }
+
+        .badge.under-dev {
+            color: #fcd34d;
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.35);
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 980px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.2rem;
+                padding: 1rem 1.25rem 1.2rem;
+                background: rgba(11, 17, 32, 0.98);
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links > a,
+            .more-toggle {
+                padding: 0.8rem 0.25rem;
+                width: 100%;
+                text-align: left;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .more-menu {
+                width: 100%;
+            }
+
+            .dropdown {
+                position: static;
+                display: none;
+                margin-top: 0.4rem;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .more-menu.open .dropdown {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .login-card {
+                justify-self: stretch;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .three-grid,
+            .about-grid,
+            .values-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .header-google {
+                transform: scale(0.82);
+                transform-origin: right center;
+                margin-right: -0.5rem;
+            }
+
+            .brand-mark {
+                width: 38px;
+                height: 38px;
+                font-size: 1.3rem;
+            }
+
+            .brand-title-sm {
+                font-size: 0.95rem;
+            }
+
+            .brand-subtitle-sm {
+                font-size: 0.5rem;
+                letter-spacing: 1.5px;
+            }
+
+            .hero {
+                padding: 3.2rem 0 2.8rem;
+            }
+
+            .section {
+                padding: 3.8rem 0;
+            }
+
+            .cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .three-grid,
+            .about-grid,
+            .values-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .login-card {
+                padding: 2rem 1.25rem;
+            }
+
+            .header-google {
+                transform: scale(0.74);
+                margin-right: -1.2rem;
+            }
+
+            .nav-wrap {
+                min-height: 68px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="login-card">
-        <div class="brand-title" style="color: var(--white);">NEXORA</div>
-        <div class="brand-subtitle">Central Business</div>
-
-        <h1>Welcome back</h1>
-        <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
-
-        <div id="returnNotice" class="return-notice">
-            🔗 You'll be redirected back after signing in.
-        </div>
-
-        <div id="g_id_onload"
-             data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
-             data-context="signin"
-             data-ux_mode="popup"
-             data-callback="handleCredentialResponse"
-             data-auto_prompt="false">
-        </div>
-        <div class="google-btn-container">
-            <div class="g_id_signin"
-                 data-type="standard"
-                 data-shape="pill"
-                 data-theme="outline"
-                 data-text="continue_with"
-                 data-size="large"
-                 data-logo_alignment="left">
-            </div>
-        </div>
-
-        <div class="footer-text">
-            Secure Corporate Access · <span>Nexora Technologies</span>
-        </div>
+    <!-- Existing Google Identity Services configuration -->
+    <div id="g_id_onload"
+         data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
+         data-context="signin"
+         data-ux_mode="popup"
+         data-callback="handleCredentialResponse"
+         data-auto_prompt="false">
     </div>
 
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="#home" aria-label="Nexora Central Business Home">
+                <span class="brand-mark">N</span>
+                <span class="brand-text">
+                    <span class="brand-title-sm">NEXORA</span>
+                    <span class="brand-subtitle-sm">Central Business</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="mainNav" aria-label="Primary navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#services">Our Services</a>
+                <a href="#platforms">Our Platforms</a>
+                <a href="#about">About Nexora</a>
+                <a href="#support">Support</a>
+
+                <div class="more-menu">
+                    <button class="more-toggle" type="button" id="moreToggle" aria-expanded="false">More</button>
+                    <div class="dropdown" id="moreDropdown">
+                        <a href="#values">Corporate Values</a>
+                        <a href="#support">Contact</a>
+                        <button type="button" data-coming-soon="Privacy Policy">Privacy Policy</button>
+                        <button type="button" data-coming-soon="Terms &amp; Conditions">Terms &amp; Conditions</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <div class="google-btn-container header-google">
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-shape="pill"
+                         data-theme="filled_blue"
+                         data-text="signin_with"
+                         data-size="medium"
+                         data-logo_alignment="left">
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">NEXORA CENTRAL BUSINESS</span>
+                    <h1>
+                        Welcome to
+                        <span class="gradient-text">Nexora Central Business</span>
+                    </h1>
+                    <p class="tagline">Innovating Today. Empowering Tomorrow.</p>
+
+                    <p class="hero-intro">
+                        Nexora Central Business is a growing technology and business organization committed to
+                        developing innovative digital solutions, empowering businesses, transforming education and
+                        creating opportunities through technology.
+                    </p>
+                    <p class="hero-intro">
+                        We bring together education, technology, digital commerce, creative production and
+                        professional services under one corporate ecosystem.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#platforms" class="btn btn-primary">Explore Our Platforms →</a>
+                        <a href="#about" class="btn btn-outline">Discover Nexora</a>
+                        <button type="button" class="btn btn-ghost" data-scroll-login>Get Started</button>
+                    </div>
+                </div>
+
+                <aside class="login-card" id="loginCard" aria-label="Secure corporate sign in">
+                    <div class="brand-title">NEXORA</div>
+                    <div class="brand-subtitle">Central Business</div>
+
+                    <h2>Welcome back</h2>
+                    <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
+
+                    <div id="returnNotice" class="return-notice">
+                        🔗 You'll be redirected back after signing in.
+                    </div>
+
+                    <div class="google-btn-container">
+                        <div class="g_id_signin"
+                             data-type="standard"
+                             data-shape="pill"
+                             data-theme="outline"
+                             data-text="continue_with"
+                             data-size="large"
+                             data-logo_alignment="left">
+                        </div>
+                    </div>
+
+                    <div class="footer-text">
+                        Secure Corporate Access · <span>Nexora Technologies</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ================= VISION / MISSION / AMBITIONS ================= -->
+        <section class="section" id="vision">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Vision · Our Mission · Our Ambitions</h2>
+                    <p>The foundation of the Nexora Central Business ecosystem.</p>
+                </div>
+
+                <div class="three-grid">
+                    <article class="info-card">
+                        <div class="icon">🔭</div>
+                        <h3>Our Vision</h3>
+                        <p>To become a leading African technology and innovation company, transforming lives through accessible digital solutions.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To develop reliable, innovative and accessible solutions that empower individuals, businesses and institutions.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="icon">💎</div>
+                        <h3>Our Ambitions</h3>
+                        <p>To expand our impact, grow our ecosystem, create opportunities and build a digitally empowered community.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PLATFORMS ================= -->
+        <section class="section section-alt" id="platforms">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Explore Our Platforms</h2>
+                    <p>Powerful solutions under one Nexora ecosystem.</p>
+                </div>
+
+                <div class="platform-grid">
+                    <a class="platform-card" href="https://edupointai-frontend.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">
+                        <div class="platform-icon">🎓</div>
+                        <span class="badge live">Live</span>
+                        <h3>EduPointAI</h3>
+                        <p>Education guidance, KCSE calculations, career discovery, scholarships and educational opportunities.</p>
+                        <span class="card-link">Visit EduPointAI →</span>
+                    </a>
+
+                    <a class="platform-card" href="https://nexora-e-academy.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">
+                        <div class="platform-icon">📚</div>
+                        <span class="badge live">Live</span>
+                        <h3>Nexora Academy</h3>
+                        <p>Online education, courses, assessments, student dashboards and learning management.</p>
+                        <span class="card-link">Visit Nexora Academy →</span>
+                    </a>
+
+                    <a class="platform-card" href="https://nexora-contributor-portal.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">
+                        <div class="platform-icon">📝</div>
+                        <span class="badge live">Live</span>
+                        <h3>Nexora Contributor Portal</h3>
+                        <p>A platform for contributors to submit educational content for administrative review and publishing.</p>
+                        <span class="card-link">Visit Contributor Portal →</span>
+                    </a>
+
+                    <button class="platform-card" type="button" data-coming-soon="Nexora Studio">
+                        <div class="platform-icon">🎬</div>
+                        <span class="badge soon">Coming Soon</span>
+                        <h3>Nexora Studio</h3>
+                        <p>Creative production, video editing, animation, characters and movie production.</p>
+                        <span class="card-link">Coming Soon</span>
+                    </button>
+
+                    <button class="platform-card" type="button" data-coming-soon="NEXORA Market">
+                        <div class="platform-icon">🛒</div>
+                        <span class="badge soon">Coming Soon</span>
+                        <h3>NEXORA Market</h3>
+                        <p>Digital marketplace for buying and selling products.</p>
+                        <span class="card-link">Coming Soon</span>
+                    </button>
+
+                    <button class="platform-card" type="button" data-coming-soon="Nexora Services">
+                        <div class="platform-icon">🛠️</div>
+                        <span class="badge soon">Coming Soon</span>
+                        <h3>Nexora Services</h3>
+                        <p>Professional technology solutions, website development, automation and business services.</p>
+                        <span class="card-link">Coming Soon</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <h2>About Nexora</h2>
+                    <p>A technology and business organization developing and managing multiple digital products and services.</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h3>Who we are</h3>
+                        <p>Nexora is a technology and business organization developing and managing multiple digital products and services.</p>
+                    </article>
+
+                    <article class="about-card">
+                        <h3>What we do</h3>
+                        <p>We build digital platforms, educational systems, business solutions, automation tools and technology-driven opportunities.</p>
+                    </article>
+
+                    <article class="about-card">
+                        <h3>Our direction</h3>
+                        <p>We aim to expand our ecosystem, improve access to technology and build sustainable solutions serving individuals, businesses and institutions.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SERVICES ================= -->
+        <section class="section section-alt" id="services">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Services</h2>
+                    <p>Technology, education, commerce and professional solutions delivered through the Nexora ecosystem.</p>
+                </div>
+
+                <div class="service-grid">
+                    <button class="service-card" type="button" data-coming-soon="Software development">
+                        <h3>Software development</h3>
+                        <p>Websites, web applications and systems.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="AI solutions">
+                        <h3>AI solutions</h3>
+                        <p>Intelligent applications and automation.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="Business technology">
+                        <h3>Business technology</h3>
+                        <p>Business management and digital systems.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="Education technology">
+                        <h3>Education technology</h3>
+                        <p>Digital education and learning solutions.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="Digital commerce">
+                        <h3>Digital commerce</h3>
+                        <p>Online buying and selling.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="Creative production">
+                        <h3>Creative production</h3>
+                        <p>Animation, video and digital media.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+
+                    <button class="service-card" type="button" data-coming-soon="Professional services">
+                        <h3>Professional services</h3>
+                        <p>Technology and business support.</p>
+                        <span class="service-status">Coming Soon</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VALUES ================= -->
+        <section class="section" id="values">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Corporate Values</h2>
+                    <p>The principles that guide how Nexora builds, serves and grows.</p>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">💡</div>
+                        <h3>Innovation</h3>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3>Integrity</h3>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⭐</div>
+                        <h3>Excellence</h3>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">✅</div>
+                        <h3>Accountability</h3>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">👥</div>
+                        <h3>Customer empowerment</h3>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">📈</div>
+                        <h3>Continuous improvement</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CTA BANNER ================= -->
+        <section class="cta-banner">
+            <div class="container">
+                <div class="cta-inner">
+                    <div>
+                        <h2>Join a growing community of learners, professionals and businesses powered by Nexora.</h2>
+                        <p>Sign in with your approved corporate Google account to access your role-based dashboard.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-scroll-login>Get Started Today →</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" id="support">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="#home" aria-label="Nexora Central Business Home">
+                        <span class="brand-mark">N</span>
+                        <span class="brand-text">
+                            <span class="brand-title-sm">NEXORA</span>
+                            <span class="brand-subtitle-sm">Central Business</span>
+                        </span>
+                    </a>
+
+                    <p class="footer-intro">
+                        Nexora Central Business is a growing technology and business organization committed to
+                        developing innovative digital solutions, empowering businesses, transforming education and
+                        creating opportunities through technology.
+                    </p>
+
+                    <div class="social-row" aria-label="Nexora social media">
+                        <a class="social-btn" href="https://github.com/brtjjg?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+                        <a class="social-btn" href="https://instagram.com/nexoraearn?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+                        <a class="social-btn" href="https://www.tiktok.com/@progra.mmer?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+                        <a class="social-btn" href="https://www.youtube.com/@nex6250?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+                        <a class="social-btn" href="https://linkedin.com/in/brian-o-355551439?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#platforms">Our Platforms</a></li>
+                        <li><a href="#about">About Nexora</a></li>
+                        <li><a href="#values">Corporate Values</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Our Platforms</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://edupointai-frontend.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">EduPointAI</a></li>
+                        <li><a href="https://nexora-e-academy.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">Nexora Academy</a></li>
+                        <li><a href="https://nexora-contributor-portal.vercel.app/?utm_source=chatgpt.com" target="_blank" rel="noopener">Contributor Portal</a></li>
+                        <li><button type="button" data-coming-soon="Nexora Studio">Nexora Studio</button></li>
+                        <li><button type="button" data-coming-soon="NEXORA Market">NEXORA Market</button></li>
+                        <li><button type="button" data-coming-soon="Nexora Services">Nexora Services</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact &amp; Legal</h4>
+                    <p class="footer-note">
+                        Contact information is available through our official social profiles.
+                    </p>
+                    <ul class="footer-links">
+                        <li><a href="#support">Support</a></li>
+                        <li><button type="button" data-coming-soon="Privacy Policy">Privacy Policy</button></li>
+                        <li><button type="button" data-coming-soon="Terms &amp; Conditions">Terms &amp; Conditions</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Nexora Central Business. All rights reserved.</span>
+                <span>Innovating Today. Empowering Tomorrow.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LOADING OVERLAY ================= -->
     <div id="loadingOverlay">
         <div class="spinner"></div>
         <p>Verifying corporate access...</p>
+    </div>
+
+    <!-- ================= COMING SOON MODAL ================= -->
+    <div class="modal" id="comingSoonModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-icon">🚧</div>
+            <h2 id="modalTitle">Coming Soon</h2>
+            <p id="modalMessage">
+                This Nexora platform is currently under development. We are working to bring you an excellent experience.
+            </p>
+            <p class="modal-sub">Stay connected for updates.</p>
+            <span class="badge under-dev">Under Development</span>
+            <div>
+                <button type="button" class="btn btn-primary btn-sm" id="modalClose">Close</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -139,7 +1537,7 @@
             'Employee Support Assistant': 'employee.html'
         };
 
-        // On page load, check if user came from a meeting link and show a notice
+        // Preserve existing return-to-meeting / return-after-login behaviour
         document.addEventListener('DOMContentLoaded', () => {
             const returnUrl = sessionStorage.getItem('returnAfterLogin');
             if (returnUrl) {
@@ -153,6 +1551,112 @@
             }
         });
 
+        // Mobile navigation
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mainNav.classList.toggle('open');
+                menuToggle.textContent = isOpen ? '✕' : '☰';
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            document.querySelectorAll('#mainNav a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('open');
+                    menuToggle.textContent = '☰';
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        // More dropdown
+        const moreToggle = document.getElementById('moreToggle');
+        const moreMenu = document.querySelector('.more-menu');
+
+        if (moreToggle && moreMenu) {
+            moreToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = moreMenu.classList.toggle('open');
+                moreToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!moreMenu.contains(e.target)) {
+                    moreMenu.classList.remove('open');
+                    moreToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Scroll to login card from "Get Started" buttons
+        document.querySelectorAll('[data-scroll-login]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const loginCard = document.getElementById('loginCard');
+                if (!loginCard) return;
+                loginCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                loginCard.classList.add('pulse');
+                setTimeout(() => loginCard.classList.remove('pulse'), 1200);
+
+                if (mainNav && menuToggle) {
+                    mainNav.classList.remove('open');
+                    menuToggle.textContent = '☰';
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Coming Soon modal
+        const modal = document.getElementById('comingSoonModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalClose = document.getElementById('modalClose');
+
+        function openComingSoon(name) {
+            if (!modal || !modalMessage) return;
+
+            if (name && name !== 'Coming Soon') {
+                modalMessage.textContent =
+                    `${name} is currently under development. We are working to bring you an excellent experience.`;
+            } else {
+                modalMessage.textContent =
+                    'This Nexora platform is currently under development. We are working to bring you an excellent experience.';
+            }
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeComingSoon() {
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-coming-soon]').forEach((element) => {
+            element.addEventListener('click', (e) => {
+                e.preventDefault();
+                openComingSoon(element.getAttribute('data-coming-soon'));
+            });
+        });
+
+        if (modalClose) {
+            modalClose.addEventListener('click', closeComingSoon);
+        }
+
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeComingSoon();
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeComingSoon();
+        });
+
+        // Preserve existing Google authentication handler
         async function handleCredentialResponse(response) {
             document.getElementById('loadingOverlay').style.display = 'flex';
 
@@ -169,10 +1673,10 @@
                 if (res.ok) {
                     const role = data.user.role;
                     const defaultDestination = ROLE_ROUTES[role] || 'employee.html';
-                    
+
                     // Check for stored return URL (e.g., from meeting invite click)
                     const returnUrl = sessionStorage.getItem('returnAfterLogin');
-                    
+
                     if (returnUrl) {
                         sessionStorage.removeItem('returnAfterLogin');
                         setTimeout(() => {
