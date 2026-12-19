@@ -101,15 +101,8 @@ async function logAudit(employeeId, action, entityType, entityId, details) {
     } catch (e) { /* silent */ }
 }
 
-async function getHRTeam() {
-    const { data } = await supabase.from('employees')
-        .select('email, full_name, roles(name)')
-        .eq('status', 'active');
-    return (data || []).filter(e => ['HR Manager', 'HR Assistant'].includes(e.roles?.name));
-}
-
 // ============================================================
-// TASKS
+// TASKS (📧 emails assignee)
 // ============================================================
 router.get('/tasks', requireAuth, async (req, res) => {
     try {
@@ -130,7 +123,6 @@ router.post('/tasks', requireRole('CEO','Director','Department Manager','HR Mana
 
         await logAudit(me?.id, 'task_created', 'task', data.id, { title });
 
-        // 📧 Notify assignee
         try {
             const { data: assignee } = await supabase.from('employees')
                 .select('email, full_name').eq('id', assigned_to).single();
@@ -216,7 +208,7 @@ router.patch('/projects/:id', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// BUSINESSES
+// BUSINESSES / DEPARTMENTS / ROLES
 // ============================================================
 router.get('/businesses', requireAuth, async (req, res) => {
     try {
@@ -233,9 +225,6 @@ router.post('/businesses', requireRole('CEO'), async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// DEPARTMENTS
-// ============================================================
 router.get('/departments', requireAuth, async (req, res) => {
     try {
         const { data } = await supabase.from('departments').select('*').order('name');
@@ -251,9 +240,6 @@ router.post('/departments', requireRole('CEO','HR Manager'), async (req, res) =>
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// ROLES
-// ============================================================
 router.get('/roles', requireAuth, async (req, res) => {
     try {
         const { data } = await supabase.from('roles').select('*').order('level');
@@ -262,7 +248,7 @@ router.get('/roles', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// ANNOUNCEMENTS (📧 Emails all active employees)
+// ANNOUNCEMENTS (📧 emails all active employees)
 // ============================================================
 router.get('/announcements', requireAuth, async (req, res) => {
     try {
@@ -280,7 +266,6 @@ router.post('/announcements', requireRole('CEO','HR Manager','Director'), async 
         }]).select().single();
         if (error) throw error;
 
-        // 📧 Email all active employees
         const { data: employees } = await supabase.from('employees')
             .select('email, full_name').eq('status', 'active');
 
@@ -318,7 +303,7 @@ router.post('/announcements', requireRole('CEO','HR Manager','Director'), async 
 });
 
 // ============================================================
-// MESSAGES (📧 Emails recipient)
+// MESSAGES (📧 emails recipient)
 // ============================================================
 router.get('/messages', requireAuth, async (req, res) => {
     try {
@@ -340,7 +325,6 @@ router.post('/messages', requireAuth, async (req, res) => {
         }]).select().single();
         if (error) throw error;
 
-        // 📧 Notify recipient
         try {
             const { data: recipient } = await supabase.from('employees')
                 .select('email, full_name').eq('id', recipient_id).single();
@@ -376,7 +360,7 @@ router.post('/messages', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// FINANCIAL TRANSACTIONS (📧 Email on approval)
+// TRANSACTIONS (📧 emails creator on status change)
 // ============================================================
 router.get('/transactions', requireRole('CEO','Finance Manager','Accountant'), async (req, res) => {
     try {
@@ -406,7 +390,6 @@ router.patch('/transactions/:id', requireRole('CEO','Finance Manager','Accountan
         const { data, error } = await supabase.from('transactions').update(req.body).eq('id', req.params.id).select().single();
         if (error) throw error;
 
-        // 📧 Notify creator on approval/rejection
         if (req.body.status && ['approved','rejected','paid'].includes(req.body.status)) {
             try {
                 const { data: txn } = await supabase.from('transactions')
@@ -441,7 +424,7 @@ router.patch('/transactions/:id', requireRole('CEO','Finance Manager','Accountan
 });
 
 // ============================================================
-// BUDGETS
+// BUDGETS / INVOICES (📧 invoice emails client)
 // ============================================================
 router.get('/budgets', requireRole('CEO','Finance Manager'), async (req, res) => {
     try {
@@ -458,9 +441,6 @@ router.post('/budgets', requireRole('CEO','Finance Manager'), async (req, res) =
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// INVOICES
-// ============================================================
 router.get('/invoices', requireRole('CEO','Finance Manager','Accountant'), async (req, res) => {
     try {
         const { data } = await supabase.from('invoices').select('*').order('created_at', { ascending: false });
@@ -479,7 +459,6 @@ router.post('/invoices', requireRole('CEO','Finance Manager','Accountant'), asyn
         }]).select().single();
         if (error) throw error;
 
-        // 📧 Send invoice email to client
         if (req.body.client_email) {
             try {
                 await sendBrevoEmail({
@@ -519,7 +498,7 @@ router.patch('/invoices/:id', requireRole('CEO','Finance Manager','Accountant'),
 });
 
 // ============================================================
-// LEAVE MANAGEMENT (📧 Notify on approval/rejection)
+// LEAVE (📧 emails employee on approval/rejection)
 // ============================================================
 router.get('/leave', requireRole('CEO','HR Manager','Department Manager'), async (req, res) => {
     try {
@@ -538,7 +517,6 @@ router.patch('/leave/:id', requireRole('CEO','HR Manager','Department Manager'),
         }).eq('id', req.params.id).select().single();
         if (error) throw error;
 
-        // 📧 Notify employee
         try {
             const { data: emp } = await supabase.from('employees')
                 .select('email, full_name').eq('id', data.employee_id).single();
@@ -573,7 +551,7 @@ router.patch('/leave/:id', requireRole('CEO','HR Manager','Department Manager'),
 });
 
 // ============================================================
-// ATTENDANCE ADMIN
+// ATTENDANCE / PAYROLL / SUPPORT
 // ============================================================
 router.get('/attendance', requireRole('CEO','HR Manager','Department Manager'), async (req, res) => {
     try {
@@ -582,9 +560,6 @@ router.get('/attendance', requireRole('CEO','HR Manager','Department Manager'), 
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// PAYROLL
-// ============================================================
 router.get('/payroll', requireRole('CEO','HR Manager','Finance Manager'), async (req, res) => {
     try {
         const { data } = await supabase.from('payroll_records').select('*').order('month', { ascending: false });
@@ -600,9 +575,6 @@ router.post('/payroll', requireRole('CEO','Finance Manager'), async (req, res) =
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// SUPPORT TICKETS (📧 Notify on update)
-// ============================================================
 router.get('/support', requireRole('CEO','HR Manager','Department Manager'), async (req, res) => {
     try {
         const { data } = await supabase.from('support_tickets').select('*').order('created_at', { ascending: false });
@@ -615,7 +587,6 @@ router.patch('/support/:id', requireRole('CEO','HR Manager'), async (req, res) =
         const { data, error } = await supabase.from('support_tickets').update(req.body).eq('id', req.params.id).select().single();
         if (error) throw error;
 
-        // 📧 Notify ticket owner
         try {
             const { data: emp } = await supabase.from('employees')
                 .select('email, full_name').eq('id', data.employee_id).single();
@@ -642,7 +613,7 @@ router.patch('/support/:id', requireRole('CEO','HR Manager'), async (req, res) =
 });
 
 // ============================================================
-// NOTIFICATIONS
+// NOTIFICATIONS / AUDIT / SETTINGS / ANALYTICS / HEALTH
 // ============================================================
 router.get('/notifications', requireAuth, async (req, res) => {
     try {
@@ -660,9 +631,6 @@ router.patch('/notifications/:id/read', requireAuth, async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// AUDIT LOGS
-// ============================================================
 router.get('/audit-logs', requireRole('CEO','Director'), async (req, res) => {
     try {
         const { data } = await supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(200);
@@ -670,9 +638,6 @@ router.get('/audit-logs', requireRole('CEO','Director'), async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// SETTINGS
-// ============================================================
 router.get('/settings', requireRole('CEO','Director'), async (req, res) => {
     try {
         const { data } = await supabase.from('settings').select('*');
@@ -689,9 +654,6 @@ router.post('/settings', requireRole('CEO'), async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// ANALYTICS
-// ============================================================
 router.get('/analytics/overview', requireAuth, async (req, res) => {
     try {
         const [emp, tasks, projects, invoices, leaves, tickets] = await Promise.all([
@@ -723,9 +685,6 @@ router.get('/analytics/overview', requireAuth, async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
-// ============================================================
-// SYSTEM HEALTH (Developer)
-// ============================================================
 router.get('/system/health', requireRole('CEO','Developer','Technical Assistant'), async (req, res) => {
     const startTime = process.hrtime.bigint();
     try {
