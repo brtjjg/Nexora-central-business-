@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Room | Nexora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { margin: 0; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-navy">
+
+    <!-- Top bar -->
+    <div class="fixed top-0 left-0 right-0 h-14 bg-navy text-white z-50 flex items-center justify-between px-4 shadow-lg">
+        <div class="flex items-center gap-3 min-w-0">
+            <button onclick="exitRoom()" class="text-white text-xl p-2 hover:bg-white/10 rounded">←</button>
+            <div class="min-w-0">
+                <h1 class="font-bold text-sm md:text-base truncate" id="meetingTitle">Loading...</h1>
+                <p class="text-xs text-slate-400 truncate" id="meetingInfo">—</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleSidebar()" class="text-white p-2 hover:bg-white/10 rounded" title="Meeting details">ℹ️</button>
+            <button onclick="exitRoom()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-lg text-sm font-medium">Leave</button>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-14 right-0 bottom-0 w-80 bg-white shadow-2xl z-40 transform translate-x-full transition-transform overflow-y-auto">
+        <div class="p-5">
+            <h2 class="font-bold text-navy text-lg mb-3" id="sideTitle">Meeting Details</h2>
+            <div id="sideAgenda" class="text-sm text-slate-600 mb-4 whitespace-pre-wrap bg-slate-50 p-3 rounded"></div>
+
+            <h3 class="font-bold text-navy text-sm uppercase tracking-wider mb-2">Participants</h3>
+            <div id="sideParticipants" class="space-y-2 text-sm"></div>
+
+            <h3 class="font-bold text-navy text-sm uppercase tracking-wider mb-2 mt-5">Room Info</h3>
+            <div class="text-xs text-slate-500 space-y-1">
+                <p>🔒 Secure room: <code id="roomCode" class="bg-slate-100 px-1 rounded"></code></p>
+                <p class="mt-2">Video/audio is powered by Jitsi Meet. Screen sharing, chat, and participant controls are available in the call toolbar at the bottom of the video area.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Jitsi video frame -->
+    <div id="videoContainer" class="fixed top-14 left-0 right-0 bottom-0 bg-black">
+        <div id="loadingState" class="absolute inset-0 flex items-center justify-center text-white flex-col">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mb-4"></div>
+            <p>Preparing meeting room...</p>
+        </div>
+        <div id="errorState" class="hidden absolute inset-0 flex items-center justify-center text-white flex-col p-4 text-center">
+            <p class="text-xl mb-2">⚠ Could not load the meeting</p>
+            <p id="errorMessage" class="text-sm text-slate-400 mb-4"></p>
+            <button onclick="exitRoom()" class="bg-white text-navy px-4 py-2 rounded-lg font-semibold">Go Back</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        const params = new URLSearchParams(window.location.search);
+        const meetingId = params.get('id');
+        let meetingData = null;
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+        }
+
+        function exitRoom() {
+            if (confirm('Leave the meeting room?')) {
+                window.location.href = 'meetings.html';
+            }
+        }
+
+        async function loadAndJoin() {
+            if (!meetingId) {
+                showError('No meeting specified');
+                return;
+            }
+
+            try {
+                // 1. Get meeting details
+                const res = await fetch(`${API_URL}/meetings/${meetingId}`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Meeting not found');
+                const data = await res.json();
+                meetingData = data.meeting;
+
+                // Update header
+                document.getElementById('meetingTitle').textContent = meetingData.title;
+                document.getElementById('meetingInfo').textContent = `Organized by ${meetingData.creator_name}`;
+                document.getElementById('sideTitle').textContent = meetingData.title;
+                document.getElementById('sideAgenda').textContent = meetingData.agenda || meetingData.description || 'No agenda provided';
+                document.getElementById('roomCode').textContent = meetingData.room_id;
+
+                // 2. Mark join and get room URL
+                const joinRes = await fetch(`${API_URL}/meetings/${meetingId}/join`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                if (!joinRes.ok) throw new Error('Could not join meeting');
+                const joinData = await joinRes.json();
+
+                // 3. Populate participants
+                const partsBox = document.getElementById('sideParticipants');
+                const participants = data.participants || [];
+                partsBox.innerHTML = participants.length === 0
+                    ? '<p class="text-slate-400 text-xs">No participants recorded.</p>'
+                    : participants.map(p => `
+                        <div class="flex items-center gap-2 p-2 bg-slate-50 rounded">
+                            <div class="w-6 h-6 bg-blue text-white text-xs rounded-full flex items-center justify-center font-bold">${(p.employee?.full_name || '?')[0].toUpperCase()}</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-medium truncate">${p.employee?.full_name || 'Unknown'}</p>
+                                <p class="text-[10px] text-slate-400 truncate">${p.employee?.email || ''}</p>
+                            </div>
+                            ${p.status === 'attended' ? '<span class="text-green-600 text-xs">✓</span>' : ''}
+                        </div>
+                    `).join('');
+
+                // 4. Load Jitsi iframe
+                loadJitsiRoom(joinData.room_id);
+            } catch (err) {
+                console.error(err);
+                showError(err.message);
+            }
+        }
+
+        function loadJitsiRoom(roomId) {
+            const container = document.getElementById('videoContainer');
+            document.getElementById('loadingState').remove();
+
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://meet.jit.si/${roomId}#config.startWithAudioMuted=true&config.startWithVideoMuted=false&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.enableWelcomePage=false&interfaceConfig.MOBILE_APP_PROMO=false`;
+            iframe.allow = 'camera; microphone; fullscreen; display-capture; autoplay';
+            iframe.style.cssText = 'width: 100%; height: 100%; border: 0;';
+            iframe.setAttribute('allowfullscreen', 'true');
+            container.appendChild(iframe);
+        }
+
+        function showError(msg) {
+            document.getElementById('loadingState').classList.add('hidden');
+            const errBox = document.getElementById('errorState');
+            errBox.classList.remove('hidden');
+            document.getElementById('errorMessage').textContent = msg;
+        }
+
+        // Warn before leaving
+        window.addEventListener('beforeunload', (e) => {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+
+        loadAndJoin();
+    </script>
+</body>
+</html>
