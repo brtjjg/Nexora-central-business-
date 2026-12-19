@@ -1,378 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Employee Onboarding | Nexora</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: { extend: { colors: { navy: '#101E38', blue: '#153E75', green: '#16A34A', amber: '#D97706', red: '#DC2626', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
-        }
-    </script>
-    <style>
-        .step { display: none; }
-        .step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .canvas-container { position: relative; border: 2px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; cursor: crosshair; }
-        #signature-pad { width: 100%; height: 150px; touch-action: none; }
-        .pen-hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #94a3b8; pointer-events: none; font-size: 1rem; }
-
-        #camera-preview, #camera-snapshot { width: 100%; border-radius: 8px; object-fit: cover; aspect-ratio: 4/3; background: #000; }
-        #camera-snapshot { display: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Employee Onboarding | Nexora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{ink:'#071426',navy:'#0D2140',blue:'#3978F6',cyan:'#45D9E8',light:'#F4F7FC'},fontFamily:{sans:['DM Sans','sans-serif'],display:['Space Grotesk','sans-serif']}}}};
+</script>
+<style>
+:root{--ink:#071426;--blue:#3978f6;--cyan:#45d9e8}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#17243a;font-family:'DM Sans',sans-serif}
+.display{font-family:'Space Grotesk',sans-serif}
+.shell{min-height:100vh;background:radial-gradient(circle at 85% 5%,rgba(57,120,246,.12),transparent 27%),#f4f7fc}
+.topbar{background:linear-gradient(115deg,#071426,#102b50 70%,#143c68);color:#fff}
+.brand-mark{width:38px;height:38px;border:1px solid rgba(69,217,232,.45);border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(69,217,232,.2),rgba(57,120,246,.16));box-shadow:0 0 24px rgba(69,217,232,.12)}
+.step{display:none}.step.active{display:block;animation:stepIn .42s cubic-bezier(.2,.75,.25,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.progress-track{height:6px;background:#e8edf5;border-radius:99px;overflow:hidden}
+#progressBar{height:100%;width:12.5%;border-radius:99px;background:linear-gradient(90deg,#3978f6,#45d9e8);transition:width .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 16px rgba(57,120,246,.35)}
+.step-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#edf1f7;color:#8290a5;transition:.3s;flex:none}
+.step-dot.current{background:#102b50;color:#fff;box-shadow:0 0 0 5px rgba(57,120,246,.12)}
+.step-dot.done{background:#dff8f5;color:#078b83}
+.panel{background:rgba(255,255,255,.94);border:1px solid #e4eaf3;border-radius:24px;box-shadow:0 18px 55px rgba(20,43,76,.07),0 2px 8px rgba(20,43,76,.03);backdrop-filter:blur(16px)}
+.field{width:100%;border:1px solid #dce4ef;background:#fbfcff;border-radius:12px;padding:12px 14px;color:#14243b;outline:none;transition:.2s;font:inherit}
+.field:focus{border-color:#3978f6;background:#fff;box-shadow:0 0 0 4px rgba(57,120,246,.11)}
+label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7px;letter-spacing:.015em}
+.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#3978f6;font-weight:700}
+.primary{background:linear-gradient(105deg,#245fe0,#3978f6 60%,#2f9fe8);color:white;border:0;box-shadow:0 8px 22px rgba(57,120,246,.24);transition:transform .2s,box-shadow .2s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(57,120,246,.32)}
+.primary:disabled{opacity:.65;cursor:wait;transform:none}
+.secondary{background:#eef2f8;color:#34445d;border:1px solid #e1e7f0}
+.nav-btn{min-height:48px;padding:0 22px;border-radius:13px;font-weight:700;font-size:13px}
+#signature-pad{width:100%;height:160px;display:block;touch-action:none}
+.canvas-container{position:relative;border:1.5px dashed #b9c8dc;border-radius:16px;background:linear-gradient(135deg,#fbfdff,#f2f7ff);overflow:hidden;cursor:crosshair}
+.pen-hint{position:absolute;inset:0;display:grid;place-items:center;color:#91a0b4;pointer-events:none;font-size:14px}
+#camera-preview,#camera-snapshot{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3;background:#071426}
+#camera-snapshot{display:none}
+.loader{width:17px;height:17px;border:2px solid rgba(255,255,255,.35);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.transition-screen{position:fixed;inset:0;z-index:100;background:rgba(5,16,33,.72);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px}
+.transition-screen.show{display:flex}
+.transition-card{width:min(360px,100%);padding:30px;border-radius:24px;background:#0d2140;color:white;text-align:center;border:1px solid rgba(112,171,255,.25);box-shadow:0 25px 80px rgba(0,0,0,.3)}
+.orbit{width:54px;height:54px;border:2px solid rgba(69,217,232,.2);border-top-color:#45d9e8;border-right-color:#3978f6;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px}
+@media(max-width:640px){.panel{border-radius:19px}.step-label{display:none}.nav-btn{padding:0 17px}.page-wrap{padding-left:14px;padding-right:14px}}
+</style>
 </head>
-<body class="bg-light font-sans text-slate-800 min-h-screen pb-20">
+<body>
+<div class="shell">
+<header class="topbar sticky top-0 z-40">
+ <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+   <div class="brand-mark"><span class="display text-cyan-300 font-bold">N</span></div>
+   <div><div class="display font-bold tracking-[.2em] text-sm">NEXORA</div><div class="text-[10px] tracking-[.16em] text-blue-200 uppercase">Central Business</div></div>
+  </div>
+  <div class="text-right"><div class="text-xs font-semibold text-white">Employee onboarding</div><div class="text-[10px] text-blue-200 mt-1">Secure registration portal</div></div>
+ </div>
+</header>
 
-    <header class="bg-navy text-white py-4 shadow-md sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
-            <h1 class="text-xl font-bold tracking-widest">NEXORA</h1>
-            <span class="text-sm text-slate-300">Employee Onboarding</span>
-        </div>
-    </header>
+<main class="page-wrap max-w-5xl mx-auto px-5 py-8 md:py-12">
+ <div class="mb-7">
+  <div class="flex items-end justify-between gap-4 mb-5">
+   <div><div class="section-kicker mb-2">Welcome to Nexora</div><h1 class="display text-2xl md:text-3xl font-bold text-[#0b1d37]">Let's get you onboard.</h1><p class="text-sm text-slate-500 mt-2">Complete each stage to activate your employee profile.</p></div>
+   <div class="hidden sm:block text-right"><div class="text-xs text-slate-400">ONBOARDING PROGRESS</div><div class="display text-xl font-bold text-[#102b50]" id="progressPercent">13%</div></div>
+  </div>
+  <div class="flex items-center justify-between gap-2 mb-3" id="stepIndicators">
+   <div class="flex flex-col items-center gap-2"><span class="step-dot current" data-dot="1">01</span><span class="step-label text-[10px] font-semibold text-slate-500">Personal</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="2">02</span><span class="step-label text-[10px] font-semibold text-slate-500">Education</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="3">03</span><span class="step-label text-[10px] font-semibold text-slate-500">Experience</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="4">04</span><span class="step-label text-[10px] font-semibold text-slate-500">Role</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="5">05</span><span class="step-label text-[10px] font-semibold text-slate-500">Payroll</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="6">06</span><span class="step-label text-[10px] font-semibold text-slate-500">Files</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="7">07</span><span class="step-label text-[10px] font-semibold text-slate-500">Sign</span></div>
+   <div class="flex-1 h-px bg-slate-200 mb-5"></div>
+   <div class="flex flex-col items-center gap-2"><span class="step-dot" data-dot="8">08</span><span class="step-label text-[10px] font-semibold text-slate-500">Verify</span></div>
+  </div>
+  <div class="progress-track"><div id="progressBar"></div></div>
+ </div>
 
-    <main class="max-w-4xl mx-auto px-4 py-8">
-        <!-- Progress Bar -->
-        <div class="mb-8 overflow-x-auto">
-            <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2 min-w-[600px]">
-                <span>Personal</span><span>Education</span><span>Employment</span><span>Department</span><span>Financial</span><span>Documents</span><span>Signature</span><span>Camera</span>
-            </div>
-            <div class="w-full bg-slate-200 rounded-full h-2 min-w-[600px]">
-                <div id="progressBar" class="bg-blue h-2 rounded-full transition-all duration-300" style="width: 12.5%;"></div>
-            </div>
-        </div>
+ <div class="panel p-5 sm:p-8 md:p-10">
+ <form id="onboardingForm">
+  <div id="step-1" class="step active">
+   <div class="section-kicker mb-2">Stage 01 / Identity</div><h2 class="display text-2xl font-bold text-[#102b50]">Personal information</h2><p class="text-sm text-slate-500 mt-2 mb-7">Tell us the essential details HR needs to create your employee record.</p>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div><label>Full legal name</label><input type="text" id="fullName" class="field" autocomplete="name"></div>
+    <div><label>Phone number</label><input type="tel" id="phone" class="field" autocomplete="tel"></div>
+    <div><label>Date of birth</label><input type="date" id="dob" max="2026-12-31" class="field"></div>
+    <div><label>Nationality</label><input type="text" id="nationality" class="field"></div>
+    <div><label>National ID / Passport</label><input type="text" id="nationalId" class="field"></div>
+    <div><label>Physical address</label><input type="text" id="address" class="field" autocomplete="street-address"></div>
+   </div>
+   <div class="border-t border-slate-100 mt-8 pt-6"><div class="section-kicker mb-2">Emergency contact</div><h3 class="font-bold text-[#102b50] mb-4">Next of kin details</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+     <div><label>Next of kin</label><input type="text" id="kinName" class="field"></div>
+     <div><label>Relationship</label><input type="text" id="kinRelationship" class="field"></div>
+     <div><label>Kin phone</label><input type="tel" id="kinPhone" class="field"></div>
+    </div>
+   </div>
+  </div>
 
-        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-            <form id="onboardingForm">
-                
-                <!-- STEP 1: PERSONAL -->
-                <div id="step-1" class="step active">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Personal Information</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Full Legal Name</label><input type="text" id="fullName" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Phone Number</label><input type="tel" id="phone" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Date of Birth</label><input type="date" id="dob" max="2026-12-31" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Nationality</label><input type="text" id="nationality" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">National ID / Passport</label><input type="text" id="nationalId" class="w-full border rounded-lg p-2"></div>
-                        <div class="md:col-span-2"><label class="block text-sm font-medium mb-1">Physical Address</label><input type="text" id="address" class="w-full border rounded-lg p-2"></div>
-                    </div>
-                    <h3 class="text-lg font-bold text-navy mt-6 mb-2">Emergency Contact</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Next of Kin</label><input type="text" id="kinName" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Relationship</label><input type="text" id="kinRelationship" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Kin Phone</label><input type="tel" id="kinPhone" class="w-full border rounded-lg p-2"></div>
-                    </div>
-                </div>
+  <div id="step-2" class="step">
+   <div class="section-kicker mb-2">Stage 02 / Qualifications</div><h2 class="display text-2xl font-bold text-[#102b50]">Education & training</h2><p class="text-sm text-slate-500 mt-2 mb-7">Add your academic background and professional development.</p>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div><label>High school name</label><input list="schools" id="highSchool" class="field"><datalist id="schools"><option value="Alliance High School"><option value="Kenya High School"><option value="Starehe Boys Centre"></datalist></div>
+    <div><label>University / College</label><input list="universities" id="university" class="field"><datalist id="universities"><option value="University of Nairobi"><option value="Kenyatta University"><option value="JKUAT"></datalist></div>
+    <div class="md:col-span-2"><label>Professional certifications</label><input type="text" id="otherEducation" class="field" placeholder="Add relevant certifications or training"></div>
+   </div>
+   <label class="mt-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4 cursor-pointer"><input type="checkbox" id="institutionRequest" class="mt-1 accent-blue-600"><span><strong class="block text-sm text-blue-900">My institution is not listed</strong><span class="text-xs text-blue-700 font-normal">HR will review and verify the institution details.</span></span></label>
+  </div>
 
-                <!-- STEP 2: EDUCATION -->
-                <div id="step-2" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Education & Training</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                        <div><label class="block text-sm font-medium mb-1">High School Name</label><input list="schools" id="highSchool" class="w-full border rounded-lg p-2"><datalist id="schools"><option value="Alliance High School"><option value="Kenya High School"><option value="Starehe Boys Centre"></datalist></div>
-                        <div><label class="block text-sm font-medium mb-1">University / College</label><input list="universities" id="university" class="w-full border rounded-lg p-2"><datalist id="universities"><option value="University of Nairobi"><option value="Kenyatta University"><option value="JKUAT"></datalist></div>
-                    </div>
-                    <div class="mb-4"><label class="block text-sm font-medium mb-1">Professional Certifications</label><input type="text" id="otherEducation" class="w-full border rounded-lg p-2"></div>
-                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start gap-3">
-                        <input type="checkbox" id="institutionRequest" class="mt-1 w-4 h-4 text-blue-600 rounded">
-                        <label for="institutionRequest" class="font-semibold text-blue-900 text-sm">My institution is not listed (HR will review)</label>
-                    </div>
-                </div>
+  <div id="step-3" class="step">
+   <div class="section-kicker mb-2">Stage 03 / Experience</div><h2 class="display text-2xl font-bold text-[#102b50]">Employment history</h2><p class="text-sm text-slate-500 mt-2 mb-7">Share your most recent work experience. If this is your first role, you can leave these fields blank.</p>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div><label>Previous employer</label><input type="text" id="prevEmployer" class="field"></div>
+    <div><label>Previous job title</label><input type="text" id="prevRole" class="field"></div>
+   </div>
+  </div>
 
-                <!-- STEP 3: EMPLOYMENT HISTORY -->
-                <div id="step-3" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Employment History</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Previous Employer</label><input type="text" id="prevEmployer" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Previous Job Title</label><input type="text" id="prevRole" class="w-full border rounded-lg p-2"></div>
-                    </div>
-                </div>
+  <div id="step-4" class="step">
+   <div class="section-kicker mb-2">Stage 04 / Placement</div><h2 class="display text-2xl font-bold text-[#102b50]">Department & role</h2><p class="text-sm text-slate-500 mt-2 mb-7">Your placement is assigned by Nexora Management. Review the details and confirm your employment category.</p>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div><label>Department · assigned</label><input type="text" id="department" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed"></div>
+    <div><label>Job title · assigned</label><input type="text" id="jobTitle" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed"></div>
+    <div><label>Employee category</label><select id="employeeCategory" class="field"><option>Full-Time</option><option>Part-Time</option><option>Contractor</option></select></div>
+   </div>
+   <div class="mt-6 rounded-xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-500">If your assigned department or title appears incorrect, contact HR before submitting your onboarding.</div>
+  </div>
 
-                <!-- STEP 4: DEPARTMENT DETAILS (PRE-FILLED) -->
-                <div id="step-4" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Department & Role</h2>
-                    <p class="text-sm text-slate-500 mb-4">These details have been assigned by Nexora Management. Please confirm they are correct.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Department</label><input type="text" id="department" readonly class="w-full border rounded-lg p-2 bg-slate-100 cursor-not-allowed"></div>
-                        <div><label class="block text-sm font-medium mb-1">Job Title</label><input type="text" id="jobTitle" readonly class="w-full border rounded-lg p-2 bg-slate-100 cursor-not-allowed"></div>
-                        <div><label class="block text-sm font-medium mb-1">Employee Category</label><select id="employeeCategory" class="w-full border rounded-lg p-2"><option>Full-Time</option><option>Part-Time</option><option>Contractor</option></select></div>
-                    </div>
-                </div>
+  <div id="step-5" class="step">
+   <div class="section-kicker mb-2">Stage 05 / Payroll</div><h2 class="display text-2xl font-bold text-[#102b50]">Financial & payroll details</h2><p class="text-sm text-slate-500 mt-2 mb-7">Choose the payment method you want Nexora to use for payroll.</p>
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+    <label class="!mb-0 flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-white cursor-pointer"><input type="radio" name="paymentMethod" value="bank" onchange="togglePayment('bank')" checked class="accent-blue-600"><span><strong class="block text-sm text-slate-800">Bank transfer</strong><span class="text-xs font-normal text-slate-500">Receive salary through your bank.</span></span></label>
+    <label class="!mb-0 flex items-center gap-3 p-4 rounded-xl border border-slate-200 bg-white cursor-pointer"><input type="radio" name="paymentMethod" value="mpesa" onchange="togglePayment('mpesa')" class="accent-blue-600"><span><strong class="block text-sm text-slate-800">M-Pesa</strong><span class="text-xs font-normal text-slate-500">Receive salary through mobile money.</span></span></label>
+   </div>
+   <div id="bankFields" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div><label>Bank name</label><input type="text" id="bankName" class="field"></div>
+    <div><label>Account name</label><input type="text" id="bankAccountName" class="field"></div>
+    <div><label>Account number</label><input type="text" id="bankAccountNumber" class="field"></div>
+   </div>
+   <div id="mpesaFields" class="hidden grid-cols-1 gap-5"><div><label>M-Pesa number</label><input type="tel" id="mpesaNumber" class="field"></div></div>
+   <div class="mt-5"><label>KRA PIN</label><input type="text" id="kraPin" class="field"></div>
+   <p class="text-[11px] text-slate-400 mt-4">Payroll information is intended for authorised Finance and HR processing.</p>
+  </div>
 
-                <!-- STEP 5: FINANCIAL -->
-                <div id="step-5" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Financial & Payroll</h2>
-                    <div class="mb-6 flex gap-4">
-                        <label class="flex items-center gap-2"><input type="radio" name="paymentMethod" value="bank" onchange="togglePayment('bank')" checked> Bank Transfer</label>
-                        <label class="flex items-center gap-2"><input type="radio" name="paymentMethod" value="mpesa" onchange="togglePayment('mpesa')"> M-Pesa</label>
-                    </div>
-                    <div id="bankFields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">Bank Name</label><input type="text" id="bankName" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Account Name</label><input type="text" id="bankAccountName" class="w-full border rounded-lg p-2"></div>
-                        <div><label class="block text-sm font-medium mb-1">Account Number</label><input type="text" id="bankAccountNumber" class="w-full border rounded-lg p-2"></div>
-                    </div>
-                    <div id="mpesaFields" class="hidden grid-cols-1 gap-4">
-                        <div><label class="block text-sm font-medium mb-1">M-Pesa Number</label><input type="tel" id="mpesaNumber" class="w-full border rounded-lg p-2"></div>
-                    </div>
-                    <div class="mt-4"><label class="block text-sm font-medium mb-1">KRA PIN</label><input type="text" id="kraPin" class="w-full border rounded-lg p-2"></div>
-                </div>
+  <div id="step-6" class="step">
+   <div class="section-kicker mb-2">Stage 06 / Documents</div><h2 class="display text-2xl font-bold text-[#102b50]">Document uploads</h2><p class="text-sm text-slate-500 mt-2 mb-7">Upload clear, readable copies of the requested documents.</p>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="rounded-2xl border border-dashed border-blue-200 bg-blue-50/40 p-6">
+     <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 grid place-items-center mb-4">ID</div><h3 class="font-bold text-sm text-[#102b50]">National ID / Passport</h3><p class="text-xs text-slate-500 mt-1 mb-4">Upload a clear image or PDF of your identity document.</p><input type="file" id="docId" accept="image/*,.pdf" class="text-xs w-full">
+    </div>
+    <div class="rounded-2xl border border-dashed border-cyan-200 bg-cyan-50/40 p-6">
+     <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 grid place-items-center mb-4">CV</div><h3 class="font-bold text-sm text-[#102b50]">CV / Resume</h3><p class="text-xs text-slate-500 mt-1 mb-4">Upload your latest professional CV.</p><input type="file" id="docCv" accept=".pdf,.doc,.docx" class="text-xs w-full">
+    </div>
+   </div>
+   <div class="mt-5 text-xs text-slate-400">Your existing submission endpoint currently sends the form fields, signature and camera image. File upload handling must be added to the backend before these selected files are transmitted.</div>
+  </div>
 
-                <!-- STEP 6: DOCUMENTS -->
-                <div id="step-6" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Document Uploads</h2>
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50 mb-4">
-                        <p class="text-slate-500 mb-2">Upload National ID / Passport</p>
-                        <input type="file" id="docId" class="text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                    </div>
-                    <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50">
-                        <p class="text-slate-500 mb-2">Upload CV / Resume</p>
-                        <input type="file" id="docCv" class="text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                    </div>
-                </div>
+  <div id="step-7" class="step">
+   <div class="section-kicker mb-2">Stage 07 / Declaration</div><h2 class="display text-2xl font-bold text-[#102b50]">Declaration & signature</h2><p class="text-sm text-slate-500 mt-2 mb-6">Review the declaration and sign in the box using your finger, stylus or mouse.</p>
+   <div class="rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm leading-6 text-slate-600 mb-5">I hereby declare that the information I have provided during this onboarding process is true and accurate to the best of my knowledge. I understand that the information will be reviewed by Nexora Management.</div>
+   <div class="canvas-container" id="canvasContainer"><div class="pen-hint" id="penHint">✍ Sign inside this area</div><canvas id="signature-pad"></canvas></div>
+   <div class="flex items-center justify-between mt-3"><span class="text-[11px] text-slate-400">Your digital signature is required.</span><button type="button" onclick="clearSignature()" class="text-xs font-bold text-blue-600 hover:text-blue-800">Clear signature</button></div>
+  </div>
 
-                <!-- STEP 7: SIGNATURE -->
-                <div id="step-7" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Declaration & Signature</h2>
-                    <p class="text-sm text-slate-600 mb-4">I hereby declare that all information provided is true and accurate.</p>
-                    <div class="canvas-container" id="canvasContainer">
-                        <div class="pen-hint" id="penHint">✒️ Sign here</div>
-                        <canvas id="signature-pad"></canvas>
-                    </div>
-                    <div class="mt-2 text-right"><button type="button" onclick="clearSignature()" class="text-sm text-slate-500">Clear</button></div>
-                </div>
+  <div id="step-8" class="step">
+   <div class="section-kicker mb-2">Stage 08 / Verification</div><h2 class="display text-2xl font-bold text-[#102b50]">Identity verification</h2><p class="text-sm text-slate-500 mt-2 mb-7">Capture a live photo to support identity verification. Please allow camera access and ensure your face is clearly visible.</p>
+   <div class="relative w-full max-w-md mx-auto">
+    <video id="camera-preview" autoplay playsinline class="hidden"></video><canvas id="camera-snapshot" class="hidden"></canvas>
+    <div id="camera-placeholder" class="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl aspect-[4/3] flex items-center justify-center flex-col"><div class="w-16 h-16 rounded-2xl bg-blue-50 text-3xl grid place-items-center mb-3">📷</div><span class="font-bold text-sm text-[#102b50]">Camera verification</span><span class="text-xs text-slate-400 mt-1">Camera permission is required</span><button type="button" onclick="startCamera()" class="primary rounded-xl px-5 py-3 mt-5 text-xs font-bold">Enable camera</button></div>
+   </div>
+   <div class="mt-5 flex justify-center gap-3"><button type="button" id="btnCapture" onclick="capturePhoto()" class="hidden primary nav-btn">Capture photo</button><button type="button" id="btnRetake" onclick="retakePhoto()" class="hidden secondary nav-btn">Retake photo</button></div>
+   <div class="text-center text-xs text-slate-400 mt-4" id="cameraStatus">Your photo will be included with your onboarding submission.</div>
+  </div>
 
-                <!-- STEP 8: CAMERA VERIFICATION -->
-                <div id="step-8" class="step">
-                    <h2 class="text-2xl font-bold text-navy mb-4">Identity Verification</h2>
-                    <p class="text-sm text-slate-600 mb-4">Please capture a live photo for identity verification. Ensure you are in a well-lit area.</p>
-                    
-                    <div class="relative w-full max-w-md mx-auto">
-                        <video id="camera-preview" autoplay playsinline class="hidden"></video>
-                        <canvas id="camera-snapshot" class="hidden"></canvas>
-                        
-                        <div id="camera-placeholder" class="bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl aspect-[4/3] flex items-center justify-center flex-col">
-                            <span class="text-4xl mb-2">📷</span>
-                            <button type="button" onclick="startCamera()" class="mt-2 bg-blue text-white px-4 py-2 rounded-lg font-medium">Open Camera</button>
-                        </div>
-                    </div>
+  <div class="mt-9 pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+   <button type="button" id="btnPrev" onclick="changeStep(-1)" class="secondary nav-btn hidden">← Back</button>
+   <div class="ml-auto flex items-center gap-3"><span class="hidden sm:inline text-[11px] text-slate-400" id="stepCounter">Step 1 of 8</span><button type="button" id="btnNext" onclick="changeStep(1)" class="primary nav-btn min-w-32">Continue <span class="ml-2">→</span></button><button type="submit" id="btnSubmit" class="primary nav-btn hidden">Submit onboarding <span class="ml-2">✓</span></button></div>
+  </div>
+ </form>
+ </div>
+ <div class="text-center mt-6 text-[10px] tracking-wide text-slate-400">NEXORA CENTRAL BUSINESS · EMPLOYEE REGISTRATION</div>
+</main>
+</div>
 
-                    <div class="mt-4 flex justify-center gap-4">
-                        <button type="button" id="btnCapture" onclick="capturePhoto()" class="hidden bg-green text-white px-6 py-2 rounded-lg font-bold">Capture Photo</button>
-                        <button type="button" id="btnRetake" onclick="retakePhoto()" class="hidden bg-slate-200 text-slate-700 px-6 py-2 rounded-lg font-bold">Retake</button>
-                    </div>
-                </div>
+<div class="transition-screen" id="transitionScreen" aria-live="polite">
+ <div class="transition-card"><div class="orbit"></div><div class="display text-lg font-bold" id="loadingTitle">Saving this stage</div><p class="text-xs text-blue-100/70 mt-2" id="loadingText">Preparing your next onboarding step…</p><div class="mt-5 h-1 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-2/3 rounded-full bg-gradient-to-r from-blue-500 to-cyan-300 animate-pulse"></div></div></div>
+</div>
 
-                <!-- Navigation Buttons -->
-                <div class="flex justify-between mt-8 pt-4 border-t border-slate-200">
-                    <button type="button" id="btnPrev" onclick="changeStep(-1)" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg hidden">Back</button>
-                    <button type="button" id="btnNext" onclick="changeStep(1)" class="px-6 py-2 bg-blue text-white rounded-lg hover:bg-blue-700 ml-auto">Next</button>
-                    <button type="submit" id="btnSubmit" class="px-6 py-2 bg-green text-white rounded-lg hover:bg-green-700 ml-auto hidden">Submit Application</button>
-                </div>
-            </form>
-        </div>
-    </main>
+<script>
+const API_URL='https://nexora-central-business.onrender.com/api';
+let currentStep=1;const totalSteps=8;
+const urlParams=new URLSearchParams(window.location.search);const employeeEmail=urlParams.get('email');
+if(!employeeEmail){alert('No email provided.');window.location.href='index.html';}
+document.getElementById('department').value='Technology';
+document.getElementById('jobTitle').value='Developer';
 
-    <script>
-        const API_URL = 'https://nexora-central-business.onrender.com/api';
-        let currentStep = 1;
-        const totalSteps = 8;
-        const urlParams = new URLSearchParams(window.location.search);
-        const employeeEmail = urlParams.get('email');
+const stepNames=['Personal information','Education & training','Employment history','Department & role','Financial & payroll','Document uploads','Declaration & signature','Identity verification'];
+function updateProgress(){
+ const pct=(currentStep/totalSteps)*100;
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressPercent').textContent=Math.round(pct)+'%';
+ document.getElementById('stepCounter').textContent=`Step ${currentStep} of ${totalSteps}`;
+ document.querySelectorAll('[data-dot]').forEach(dot=>{const n=Number(dot.dataset.dot);dot.classList.toggle('current',n===currentStep);dot.classList.toggle('done',n<currentStep);dot.textContent=n<currentStep?'✓':String(n).padStart(2,'0');});
+ document.getElementById('btnPrev').classList.toggle('hidden',currentStep===1);
+ document.getElementById('btnNext').classList.toggle('hidden',currentStep===totalSteps);
+ document.getElementById('btnSubmit').classList.toggle('hidden',currentStep!==totalSteps);
+}
+function showTransition(title,subtitle){
+ const overlay=document.getElementById('transitionScreen');
+ document.getElementById('loadingTitle').textContent=title;
+ document.getElementById('loadingText').textContent=subtitle;
+ overlay.classList.add('show');
+}
+function hideTransition(){document.getElementById('transitionScreen').classList.remove('show');}
+function changeStep(direction){
+ const next=currentStep+direction;if(next<1||next>totalSteps)return;
+ const nextBtn=document.getElementById('btnNext');
+ if(direction>0){nextBtn.disabled=true;nextBtn.innerHTML='<span class="inline-flex items-center gap-2"><span class="loader"></span> Loading</span>';showTransition('Preparing next stage',`Opening ${stepNames[next-1]}…`);}
+ setTimeout(()=>{
+  document.getElementById(`step-${currentStep}`).classList.remove('active');
+  currentStep=next;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+  if(currentStep===7)setTimeout(resizeCanvas,120);
+  hideTransition();
+  nextBtn.disabled=false;nextBtn.innerHTML='Continue <span class="ml-2">→</span>';
+ },direction>0?650:180);
+}
+function togglePayment(method){
+ const bank=document.getElementById('bankFields'),mpesa=document.getElementById('mpesaFields');
+ if(method==='bank'){bank.classList.remove('hidden');bank.classList.add('grid');mpesa.classList.add('hidden');mpesa.classList.remove('grid');}
+ else{bank.classList.add('hidden');bank.classList.remove('grid');mpesa.classList.remove('hidden');mpesa.classList.add('grid');}
+}
+const canvas=document.getElementById('signature-pad'),ctx=canvas.getContext('2d'),penHint=document.getElementById('penHint');
+let isDrawing=false,hasSigned=false,canvasReady=false;
+function resizeCanvas(){
+ const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+ const ratio=Math.max(window.devicePixelRatio||1,1);
+ const previous=hasSigned?canvas.toDataURL():null;
+ canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(160*ratio);
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#102b50';
+ if(previous){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,160);img.src=previous;}
+ canvasReady=true;
+}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+function startDrawing(e){e.preventDefault();isDrawing=true;hasSigned=true;penHint.style.display='none';const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);}
+function draw(e){if(!isDrawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();}
+function stopDrawing(){isDrawing=false;ctx.beginPath();}
+function clearSignature(){ctx.clearRect(0,0,canvas.width,canvas.height);hasSigned=false;penHint.style.display='grid';}
+canvas.addEventListener('pointerdown',startDrawing);canvas.addEventListener('pointermove',draw);canvas.addEventListener('pointerup',stopDrawing);canvas.addEventListener('pointercancel',stopDrawing);canvas.addEventListener('pointerleave',stopDrawing);
+let videoStream=null,capturedImageBase64=null;
+async function startCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera is not available. Open this page over HTTPS.');
+  videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  const video=document.getElementById('camera-preview');video.srcObject=videoStream;await video.play();
+  video.classList.remove('hidden');document.getElementById('camera-placeholder').classList.add('hidden');
+  document.getElementById('btnCapture').classList.remove('hidden');document.getElementById('btnRetake').classList.add('hidden');
+  document.getElementById('cameraStatus').textContent='Camera ready. Position yourself and capture a photo.';
+ }catch(err){alert(err.message||'Camera access denied or unavailable. Please enable camera permissions.');}
+}
+function stopCamera(){if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null;}}
+function capturePhoto(){
+ const video=document.getElementById('camera-preview'),shot=document.getElementById('camera-snapshot');
+ if(!video.videoWidth)return alert('Please wait for the camera to start.');
+ shot.width=video.videoWidth;shot.height=video.videoHeight;shot.getContext('2d').drawImage(video,0,0);
+ capturedImageBase64=shot.toDataURL('image/jpeg',.85);video.classList.add('hidden');shot.classList.remove('hidden');
+ document.getElementById('btnCapture').classList.add('hidden');document.getElementById('btnRetake').classList.remove('hidden');
+ document.getElementById('cameraStatus').textContent='Photo captured. You can retake it if needed.';stopCamera();
+}
+function retakePhoto(){capturedImageBase64=null;document.getElementById('camera-snapshot').classList.add('hidden');document.getElementById('btnRetake').classList.add('hidden');startCamera();}
+window.addEventListener('resize',()=>{if(currentStep===7)resizeCanvas();});
+updateProgress();
 
-        if (!employeeEmail) { alert("No email provided."); window.location.href = 'index.html'; }
-
-        // Pre-fill Department Details (Simulated from invitation)
-        document.getElementById('department').value = "Technology"; // In production, fetch from backend
-        document.getElementById('jobTitle').value = "Developer"; // In production, fetch from backend
-
-        // --- Step Navigation ---
-        function changeStep(direction) {
-            document.getElementById(`step-${currentStep}`).classList.remove('active');
-            currentStep += direction;
-            document.getElementById(`step-${currentStep}`).classList.add('active');
-
-            document.getElementById('progressBar').style.width = `${(currentStep / totalSteps) * 100}%`;
-            document.getElementById('btnPrev').classList.toggle('hidden', currentStep === 1);
-            
-            if (currentStep === totalSteps) {
-                document.getElementById('btnNext').classList.add('hidden');
-                document.getElementById('btnSubmit').classList.remove('hidden');
-            } else {
-                document.getElementById('btnNext').classList.remove('hidden');
-                document.getElementById('btnSubmit').classList.add('hidden');
-            }
-            window.scrollTo(0,0);
-            if(currentStep === 7) setTimeout(resizeCanvas, 100);
-        }
-
-        // --- Payment Toggle ---
-        function togglePayment(method) {
-            if (method === 'bank') {
-                document.getElementById('bankFields').classList.remove('hidden');
-                document.getElementById('bankFields').classList.add('grid');
-                document.getElementById('mpesaFields').classList.add('hidden');
-            } else {
-                document.getElementById('bankFields').classList.add('hidden');
-                document.getElementById('mpesaFields').classList.remove('hidden');
-                document.getElementById('mpesaFields').classList.add('grid');
-            }
-        }
-
-        // --- Signature Pad Logic ---
-        const canvas = document.getElementById('signature-pad');
-        const ctx = canvas.getContext('2d');
-        const penHint = document.getElementById('penHint');
-        let isDrawing = false;
-        let hasSigned = false;
-
-        function resizeCanvas() {
-            const ratio = Math.max(window.devicePixelRatio || 1, 1);
-            const rect = canvas.getBoundingClientRect();
-            canvas.width = rect.width * ratio;
-            canvas.height = rect.height * ratio;
-            ctx.scale(ratio, ratio);
-            ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#101E38';
-        }
-
-        function getCoordinates(e) {
-            const rect = canvas.getBoundingClientRect();
-            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
-            let clientY = e.clientY || (e.touches && e.touches[0].clientY);
-            return { x: clientX - rect.left, y: clientY - rect.top };
-        }
-
-        function startDrawing(e) {
-            e.preventDefault(); isDrawing = true; hasSigned = true;
-            penHint.style.display = 'none';
-            const { x, y } = getCoordinates(e); ctx.beginPath(); ctx.moveTo(x, y);
-        }
-        function draw(e) {
-            if (!isDrawing) return; e.preventDefault();
-            const { x, y } = getCoordinates(e); ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y);
-        }
-        function stopDrawing(e) { if (e) e.preventDefault(); isDrawing = false; ctx.beginPath(); }
-        function clearSignature() { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSigned = false; penHint.style.display = 'block'; }
-
-        canvas.addEventListener('mousedown', startDrawing); canvas.addEventListener('mousemove', draw);
-        canvas.addEventListener('mouseup', stopDrawing); canvas.addEventListener('mouseout', stopDrawing);
-        canvas.addEventListener('touchstart', startDrawing, { passive: false }); canvas.addEventListener('touchmove', draw, { passive: false }); canvas.addEventListener('touchend', stopDrawing, { passive: false });
-
-        // --- Camera Logic ---
-        let videoStream = null;
-        let capturedImageBase64 = null;
-
-        async function startCamera() {
-            try {
-                videoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-                const video = document.getElementById('camera-preview');
-                video.srcObject = videoStream;
-                video.classList.remove('hidden');
-                document.getElementById('camera-placeholder').classList.add('hidden');
-                document.getElementById('btnCapture').classList.remove('hidden');
-            } catch (err) {
-                alert("Camera access denied or unavailable. Please enable camera permissions.");
-            }
-        }
-
-        function capturePhoto() {
-            const video = document.getElementById('camera-preview');
-            const canvas = document.getElementById('camera-snapshot');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            
-            capturedImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
-            
-            video.classList.add('hidden');
-            canvas.classList.remove('hidden');
-            document.getElementById('btnCapture').classList.add('hidden');
-            document.getElementById('btnRetake').classList.remove('hidden');
-            
-            if (videoStream) videoStream.getTracks().forEach(track => track.stop());
-        }
-
-        function retakePhoto() {
-            document.getElementById('camera-snapshot').classList.add('hidden');
-            document.getElementById('btnRetake').classList.add('hidden');
-            startCamera();
-        }
-
-        // --- Submit Form ---
-        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            if (!hasSigned) return alert("Please provide your digital signature.");
-            if (!capturedImageBase64) return alert("Please capture a live photo for identity verification.");
-
-            const btn = document.getElementById('btnSubmit');
-            btn.textContent = 'Submitting...'; btn.disabled = true;
-
-            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-
-            // For files, we'll convert to base64 for this demo. In production, use FormData.
-            const formData = {
-                fullName: document.getElementById('fullName').value,
-                phone: document.getElementById('phone').value,
-                dob: document.getElementById('dob').value,
-                nationality: document.getElementById('nationality').value,
-                nationalId: document.getElementById('nationalId').value,
-                address: document.getElementById('address').value,
-                kinName: document.getElementById('kinName').value,
-                kinRelationship: document.getElementById('kinRelationship').value,
-                kinPhone: document.getElementById('kinPhone').value,
-                highSchool: document.getElementById('highSchool').value,
-                university: document.getElementById('university').value,
-                otherEducation: document.getElementById('otherEducation').value,
-                institutionRequest: document.getElementById('institutionRequest').checked,
-                prevEmployer: document.getElementById('prevEmployer').value,
-                prevRole: document.getElementById('prevRole').value,
-                department: document.getElementById('department').value,
-                jobTitle: document.getElementById('jobTitle').value,
-                employeeCategory: document.getElementById('employeeCategory').value,
-                paymentMethod: paymentMethod,
-                mpesaNumber: paymentMethod === 'mpesa' ? document.getElementById('mpesaNumber').value : null,
-                bankName: paymentMethod === 'bank' ? document.getElementById('bankName').value : null,
-                bankAccountName: paymentMethod === 'bank' ? document.getElementById('bankAccountName').value : null,
-                bankAccountNumber: paymentMethod === 'bank' ? document.getElementById('bankAccountNumber').value : null,
-                kraPin: document.getElementById('kraPin').value
-            };
-
-            const signatureDataUrl = canvas.toDataURL('image/png');
-
-            try {
-                const res = await fetch(`${API_URL}/employees/onboarding`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: employeeEmail,
-                        formData: formData,
-                        signatureDataUrl: signatureDataUrl,
-                        cameraPhotoUrl: capturedImageBase64 // Sending base64 for demo
-                    })
-                });
-
-                if (res.ok) {
-                    document.querySelector('main').innerHTML = `
-                        <div class="bg-white p-8 rounded-2xl shadow-sm text-center max-w-lg mx-auto mt-20">
-                            <div class="text-green-500 text-6xl mb-4">✓</div>
-                            <h1 class="text-2xl font-bold text-navy mb-2">Application Submitted!</h1>
-                            <p class="text-slate-600 mb-6">Your onboarding information and identity verification have been securely submitted.</p>
-                            <div class="bg-amber-50 text-amber-700 p-4 rounded-lg mb-6 text-sm">
-                                <strong>Next Steps:</strong> Check your email! We have sent you your Employment Contract. Your profile is now under review by HR.
-                            </div>
-                            <a href="index.html" class="text-blue font-semibold hover:underline">Return to Login</a>
-                        </div>
-                    `;
-                } else {
-                    const err = await res.json();
-                    alert("Error: " + (err.error || "Failed to submit"));
-                    btn.textContent = 'Submit Application'; btn.disabled = false;
-                }
-            } catch (err) {
-                alert("Network error."); btn.textContent = 'Submit Application'; btn.disabled = false;
-            }
-        });
-    </script>
+document.getElementById('onboardingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!hasSigned)return alert('Please provide your digital signature.');
+ if(!capturedImageBase64)return alert('Please capture a live photo for identity verification.');
+ const btn=document.getElementById('btnSubmit');btn.disabled=true;btn.innerHTML='<span class="inline-flex items-center gap-2"><span class="loader"></span> Submitting securely</span>';
+ const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
+ const formData={
+  fullName:document.getElementById('fullName').value,phone:document.getElementById('phone').value,dob:document.getElementById('dob').value,
+  nationality:document.getElementById('nationality').value,nationalId:document.getElementById('nationalId').value,address:document.getElementById('address').value,
+  kinName:document.getElementById('kinName').value,kinRelationship:document.getElementById('kinRelationship').value,kinPhone:document.getElementById('kinPhone').value,
+  highSchool:document.getElementById('highSchool').value,university:document.getElementById('university').value,otherEducation:document.getElementById('otherEducation').value,
+  institutionRequest:document.getElementById('institutionRequest').checked,prevEmployer:document.getElementById('prevEmployer').value,prevRole:document.getElementById('prevRole').value,
+  department:document.getElementById('department').value,jobTitle:document.getElementById('jobTitle').value,employeeCategory:document.getElementById('employeeCategory').value,
+  paymentMethod,mpesaNumber:paymentMethod==='mpesa'?document.getElementById('mpesaNumber').value:null,
+  bankName:paymentMethod==='bank'?document.getElementById('bankName').value:null,
+  bankAccountName:paymentMethod==='bank'?document.getElementById('bankAccountName').value:null,
+  bankAccountNumber:paymentMethod==='bank'?document.getElementById('bankAccountNumber').value:null,kraPin:document.getElementById('kraPin').value
+ };
+ showTransition('Submitting onboarding','Sending your details for HR review…');
+ try{
+  const res=await fetch(`${API_URL}/employees/onboarding`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   email:employeeEmail,formData,signatureDataUrl:canvas.toDataURL('image/png'),cameraPhotoUrl:capturedImageBase64
+  })});
+  if(res.ok){
+   stopCamera();
+   document.querySelector('main').innerHTML=`<div class="panel p-8 md:p-12 text-center max-w-xl mx-auto mt-10"><div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 grid place-items-center text-3xl mb-6">✓</div><div class="section-kicker mb-2">Submission received</div><h1 class="display text-3xl font-bold text-[#102b50] mb-3">You're one step closer.</h1><p class="text-sm leading-6 text-slate-500 mb-6">Your onboarding information and identity verification have been submitted successfully.</p><div class="rounded-xl bg-amber-50 border border-amber-100 p-4 text-left text-sm text-amber-800 mb-7"><strong>What happens next?</strong><p class="mt-1 text-xs leading-5">Your profile is now awaiting HR review. Please check your email for your employment contract and any further instructions.</p></div><a href="index.html" class="primary inline-flex items-center justify-center rounded-xl px-6 py-3 text-sm font-bold">Return to login →</a></div>`;
+  }else{let err={};try{err=await res.json()}catch{}hideTransition();alert('Error: '+(err.error||'Failed to submit'));btn.disabled=false;btn.innerHTML='Submit onboarding <span class="ml-2">✓</span>';}
+ }catch(err){hideTransition();alert('Network error. Please check your connection and try again.');btn.disabled=false;btn.innerHTML='Submit onboarding <span class="ml-2">✓</span>';}
+});
+</script>
 </body>
 </html>
