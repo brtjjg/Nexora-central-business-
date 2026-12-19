@@ -1555,16 +1555,31 @@
             <div class="hero-bg" aria-hidden="true">
                 <svg class="hero-svg" viewBox="0 0 900 520" preserveAspectRatio="xMaxYMid slice">
                     <defs>
+                        <!-- Animated sky gradient: dawn → midday → dusk → night → dawn -->
                         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#040a18"/>
-                            <stop offset="0.55" stop-color="#071a3a"/>
-                            <stop offset="1" stop-color="#0a2550"/>
+                            <stop offset="0" stop-color="#040a18">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#16305c;#0a2a55;#1a1f47;#040a18;#16305c"
+                                         keyTimes="0;0.25;0.5;0.75;1"/>
+                            </stop>
+                            <stop offset="0.55" stop-color="#071a3a">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#23406e;#164a86;#3a2a5c;#071a3a;#23406e"
+                                         keyTimes="0;0.25;0.5;0.75;1"/>
+                            </stop>
+                            <stop offset="1" stop-color="#0a2550">
+                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                         values="#5a3a52;#1a5088;#7a3f4f;#0a2550;#5a3a52"
+                                         keyTimes="0;0.25;0.5;0.75;1"/>
+                            </stop>
                         </linearGradient>
+
                         <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
                             <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/>
                             <stop offset="0.45" stop-color="#2563eb" stop-opacity="0.22"/>
                             <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
                         </radialGradient>
+
                         <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stop-color="#0e2a55"/>
                             <stop offset="1" stop-color="#06142c"/>
@@ -1577,16 +1592,45 @@
                             <stop offset="0" stop-color="#67e8f9"/>
                             <stop offset="1" stop-color="#2563eb"/>
                         </linearGradient>
+
                         <pattern id="winDim" width="12" height="14" patternUnits="userSpaceOnUse">
                             <rect x="3" y="3" width="4" height="4" fill="#38bdf8" opacity="0.16"/>
                         </pattern>
+                        <pattern id="winBright" width="12" height="14" patternUnits="userSpaceOnUse">
+                            <rect x="3" y="3" width="4" height="4" fill="#bae6fd" opacity="0.55"/>
+                        </pattern>
+
                         <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%">
                             <feGaussianBlur stdDeviation="8"/>
                         </filter>
+
                         <radialGradient id="logoGlow" cx="0.5" cy="0.5" r="0.5">
                             <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.85"/>
                             <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
                         </radialGradient>
+
+                        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#fff7d6" stop-opacity="0.85"/>
+                            <stop offset="0.4" stop-color="#fde68a" stop-opacity="0.4"/>
+                            <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="sunCore" cx="0.4" cy="0.38" r="0.7">
+                            <stop offset="0" stop-color="#fffbeb"/>
+                            <stop offset="0.55" stop-color="#fde047"/>
+                            <stop offset="1" stop-color="#f59e0b"/>
+                        </radialGradient>
+
+                        <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.7"/>
+                            <stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.28"/>
+                            <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="moonCore" cx="0.38" cy="0.34" r="0.75">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.6" stop-color="#dbeafe"/>
+                            <stop offset="1" stop-color="#93c5fd"/>
+                        </radialGradient>
+
                         <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
                             <stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.3"/>
@@ -1594,10 +1638,41 @@
                         </linearGradient>
                     </defs>
 
+                    <!-- Sky (animates through the day/night cycle) -->
                     <rect width="900" height="520" fill="url(#sky)"/>
 
-                    <!-- Twinkling stars -->
+                    <!-- SUN: rises left → right during the first half of the cycle -->
+                    <g>
+                        <animateMotion dur="24s" repeatCount="indefinite"
+                                       keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"
+                                       path="M 20,480 Q 450,-80 880,480"/>
+                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                   values="0;1;1;0;0" keyTimes="0;0.04;0.44;0.5;1"/>
+                        <circle r="150" fill="url(#sunGlow)" opacity="0.6"/>
+                        <circle r="28" fill="url(#sunCore)"/>
+                    </g>
+
+                    <!-- MOON: rises left → right during the second half of the cycle -->
+                    <g>
+                        <animateMotion dur="24s" repeatCount="indefinite"
+                                       keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear"
+                                       path="M 40,480 Q 450,-40 860,480"/>
+                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                   values="0;0;1;1;0" keyTimes="0;0.5;0.56;0.94;1"/>
+                        <circle r="120" fill="url(#moonGlow)" opacity="0.55"/>
+                        <circle r="22" fill="url(#moonCore)"/>
+                        <g fill="#93c5fd" opacity="0.55">
+                            <circle cx="-6" cy="-4" r="3.5"/>
+                            <circle cx="7" cy="6" r="4.5"/>
+                            <circle cx="2" cy="-10" r="2.5"/>
+                            <circle cx="-9" cy="8" r="2.2"/>
+                        </g>
+                    </g>
+
+                    <!-- Stars: fade in at night, fade out during the day -->
                     <g fill="#bae6fd" opacity="0.45">
+                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                   values="0.06;0.06;0.35;0.95;0.06" keyTimes="0;0.25;0.5;0.75;1"/>
                         <circle cx="620" cy="40" r="1.2">
                             <animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.2s" repeatCount="indefinite"/>
                         </circle>
@@ -1657,6 +1732,21 @@
                         <rect x="700" y="240" width="58" height="190" fill="url(#winDim)"/>
                         <rect x="768" y="290" width="56" height="140" fill="url(#winDim)"/>
                         <rect x="834" y="310" width="50" height="120" fill="url(#winDim)"/>
+                    </g>
+
+                    <!-- Bright windows: grow stronger at night -->
+                    <g opacity="0">
+                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                   values="0;0;0.15;1;0" keyTimes="0;0.25;0.5;0.75;1"/>
+                        <rect x="300" y="300" width="58" height="130" fill="url(#winBright)"/>
+                        <rect x="366" y="270" width="52" height="160" fill="url(#winBright)"/>
+                        <rect x="426" y="230" width="62" height="200" fill="url(#winBright)"/>
+                        <rect x="496" y="200" width="50" height="230" fill="url(#winBright)"/>
+                        <rect x="556" y="230" width="58" height="200" fill="url(#winBright)"/>
+                        <rect x="624" y="280" width="66" height="150" fill="url(#winBright)"/>
+                        <rect x="700" y="240" width="58" height="190" fill="url(#winBright)"/>
+                        <rect x="768" y="290" width="56" height="140" fill="url(#winBright)"/>
+                        <rect x="834" y="310" width="50" height="120" fill="url(#winBright)"/>
                     </g>
 
                     <!-- Nexora HQ with pulsing glowing logo -->
@@ -2669,18 +2759,92 @@
         window.handleCredentialResponse = handleCredentialResponse;
 
         /* =====================================================
+           REAL-TIME 24-HOUR DAY/NIGHT CYCLE
+           ===================================================== */
+        const DAY_CYCLE = {
+            enabled: true,
+
+            // 1    = real 24 hours (sun/moon track the visitor's actual clock)
+            // 60   = full day in 24 minutes  (visible motion, still slow)
+            // 360  = full day in 4 minutes
+            // 1440 = full day in 60 seconds  (fast demo)
+            timeScale: 1,
+
+            get duration() {
+                return 86400 / this.timeScale;
+            }
+        };
+
+        function initDayCycle() {
+            const svg = document.querySelector('.hero-svg');
+            if (!svg || !DAY_CYCLE.enabled) return;
+
+            const dur = DAY_CYCLE.duration;
+
+            // Pause while retiming so SMIL doesn't restart mid-change
+            if (typeof svg.pauseAnimations === 'function') {
+                svg.pauseAnimations();
+            }
+
+            // All day-cycle animations were authored with dur="24s".
+            // Retime only those (globe 110s, pulses 4.6s, particles 9.5–14s,
+            // light sweep 11s, logo glow 4s keep their own durations).
+            svg.querySelectorAll('[dur="24s"]').forEach((el) => {
+                el.setAttribute('dur', dur + 's');
+            });
+
+            const seekToLocalTime = () => {
+                const now = new Date();
+                const h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+
+                // Phase mapping used by the animation's keyTimes:
+                // 0    = 06:00 (dawn)
+                // 0.25 = 12:00 (midday)
+                // 0.5  = 18:00 (dusk)
+                // 0.75 = 00:00 (midnight)
+                const phase = ((((h - 6) % 24) + 24) % 24) / 24;
+
+                if (typeof svg.setCurrentTime === 'function') {
+                    svg.setCurrentTime(phase * dur);
+                }
+            };
+
+            seekToLocalTime();
+
+            const reduceMotion =
+                window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (reduceMotion) {
+                // Keep sun/moon frozen at the correct real-world position
+                if (typeof svg.pauseAnimations === 'function') {
+                    svg.pauseAnimations();
+                }
+            } else {
+                if (typeof svg.unpauseAnimations === 'function') {
+                    svg.unpauseAnimations();
+                }
+            }
+
+            // Background tabs throttle timers; re-sync when the visitor returns
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    const wasPaused = reduceMotion;
+                    seekToLocalTime();
+                    if (wasPaused && typeof svg.pauseAnimations === 'function') {
+                        svg.pauseAnimations();
+                    }
+                }
+            });
+        }
+
+        /* =====================================================
            UI BEHAVIOUR (does not affect authentication)
            ===================================================== */
         document.addEventListener('DOMContentLoaded', () => {
 
-            /* ---------- Reduced motion: pause SVG SMIL animations ---------- */
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelectorAll('.hero-svg').forEach((svg) => {
-                    if (typeof svg.pauseAnimations === 'function') {
-                        svg.pauseAnimations();
-                    }
-                });
-            }
+            /* ---------- Real-time 24h day/night cycle ---------- */
+            initDayCycle();
 
             /* ---------- Return-to-meeting notice ---------- */
             const returnUrl = sessionStorage.getItem('returnAfterLogin');
@@ -2746,7 +2910,7 @@
                 link.addEventListener('click', closeMobileNav);
             });
 
-            /* ---------- Hero description rotation (after intro sequence) ---------- */
+            /* ---------- Hero description rotation ---------- */
             const hero = document.getElementById('home');
             const heroDesc = document.getElementById('heroDesc');
             const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
@@ -2800,7 +2964,6 @@
                 hero.addEventListener('mouseleave', startHero);
             }
 
-            // First rotation at 6.5s — after the intro sequence completes (~5.2s)
             startHero();
 
             /* ---------- Scroll spy ---------- */
