@@ -95,6 +95,9 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div><label>Full legal name</label><input type="text" id="fullName" class="field" autocomplete="name"></div>
     <div><label>Phone number</label><input type="tel" id="phone" class="field" autocomplete="tel"></div>
+    <div><label>Personal email address</label><input type="email" id="personalEmail" class="field" autocomplete="email" placeholder="name@example.com"></div>
+    <div><label>Gender (optional)</label><select id="gender" class="field"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+    <div><label>County</label><input type="text" id="county" class="field" placeholder="e.g. Nairobi"></div>
     <div><label>Date of birth</label><input type="date" id="dob" max="2026-12-31" class="field"></div>
     <div><label>Nationality</label><input type="text" id="nationality" class="field"></div>
     <div><label>National ID / Passport</label><input type="text" id="nationalId" class="field"></div>
@@ -106,6 +109,13 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
      <div><label>Relationship</label><input type="text" id="kinRelationship" class="field"></div>
      <div><label>Kin phone</label><input type="tel" id="kinPhone" class="field"></div>
     </div>
+    <div class="mt-5 border-t border-slate-100 pt-5"><h3 class="font-bold text-sm text-[#102b50] mb-3">Alternative emergency contact (optional)</h3>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div><label>Contact name</label><input type="text" id="altKinName" class="field"></div>
+      <div><label>Relationship</label><input type="text" id="altKinRelationship" class="field"></div>
+      <div><label>Phone number</label><input type="tel" id="altKinPhone" class="field"></div>
+     </div>
+    </div>
    </div>
   </div>
 
@@ -114,7 +124,10 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div><label>High school name</label><input list="schools" id="highSchool" class="field"><datalist id="schools"><option value="Alliance High School"><option value="Kenya High School"><option value="Starehe Boys Centre"></datalist></div>
     <div><label>University / College</label><input list="universities" id="university" class="field"><datalist id="universities"><option value="University of Nairobi"><option value="Kenyatta University"><option value="JKUAT"></datalist></div>
-    <div class="md:col-span-2"><label>Professional certifications</label><input type="text" id="otherEducation" class="field" placeholder="Add relevant certifications or training"></div>
+    <div><label>Course / field of study</label><input type="text" id="courseOfStudy" class="field" placeholder="e.g. Education, Computer Science"></div>
+    <div><label>Highest qualification</label><select id="qualification" class="field"><option value="">Select qualification</option><option>KCSE</option><option>Certificate</option><option>Diploma</option><option>Bachelor's degree</option><option>Postgraduate diploma</option><option>Master's degree</option><option>Doctorate</option><option>Other</option></select></div>
+    <div><label>Graduation / completion year</label><input type="number" id="graduationYear" class="field" min="1950" max="2035" placeholder="YYYY"></div>
+    <div class="md:col-span-2"><label>Professional certifications / training</label><input type="text" id="otherEducation" class="field" placeholder="Add relevant certifications or training"></div>
    </div>
    <label class="mt-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4 cursor-pointer"><input type="checkbox" id="institutionRequest" class="mt-1 accent-blue-600"><span><strong class="block text-sm text-blue-900">My institution is not listed</strong><span class="text-xs text-blue-700 font-normal">HR will review and verify the institution details.</span></span></label>
   </div>
@@ -124,6 +137,8 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div><label>Previous employer</label><input type="text" id="prevEmployer" class="field"></div>
     <div><label>Previous job title</label><input type="text" id="prevRole" class="field"></div>
+    <div><label>Total years of work experience</label><input type="number" id="yearsExperience" class="field" min="0" max="60" step="0.5" placeholder="e.g. 2"></div>
+    <div class="md:col-span-2"><label>Main responsibilities / relevant achievements</label><textarea id="responsibilities" class="field min-h-28" rows="4" placeholder="Briefly describe your responsibilities, systems used and achievements."></textarea></div>
    </div>
   </div>
 
@@ -132,6 +147,10 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div><label>Department · assigned</label><input type="text" id="department" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed"></div>
     <div><label>Job title · assigned</label><input type="text" id="jobTitle" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed"></div>
+    <div><label>Employee ID · assigned by HR</label><input type="text" id="employeeId" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed" placeholder="Loaded from approved invitation"></div>
+    <div><label>Reporting manager · assigned by HR</label><input type="text" id="reportingManager" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed" placeholder="Loaded from approved invitation"></div>
+    <div><label>Work location · assigned by HR</label><input type="text" id="workLocation" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed" placeholder="Loaded from approved invitation"></div>
+    <div><label>Employment start date · assigned by HR</label><input type="date" id="employmentStartDate" readonly class="field bg-slate-100 text-slate-500 cursor-not-allowed"></div>
     <div><label>Employee category</label><select id="employeeCategory" class="field"><option>Full-Time</option><option>Part-Time</option><option>Contractor</option></select></div>
    </div>
    <div class="mt-6 rounded-xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-500">If your assigned department or title appears incorrect, contact HR before submitting your onboarding.</div>
@@ -150,7 +169,11 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
    </div>
    <div id="mpesaFields" class="hidden grid-cols-1 gap-5"><div><label>M-Pesa number</label><input type="tel" id="mpesaNumber" class="field"></div></div>
    <div class="mt-5"><label>KRA PIN</label><input type="text" id="kraPin" class="field"></div>
-   <p class="text-[11px] text-slate-400 mt-4">Payroll information is intended for authorised Finance and HR processing.</p>
+   <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <label class="!mb-2">Statutory / tax declaration</label>
+    <label class="flex items-start gap-3 !font-normal"><input type="checkbox" id="taxDeclaration" class="mt-1 accent-blue-600"><span class="text-xs text-slate-600">I confirm that the tax and payroll details I have provided are accurate, and I will notify Nexora HR/Finance if they change.</span></label>
+   </div>
+   <p class="text-[11px] text-slate-400 mt-4">Payroll information is intended for authorised Finance and HR processing. Only collect and retain details required for payroll administration.</p>
   </div>
 
   <div id="step-6" class="step">
@@ -163,7 +186,10 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
      <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 grid place-items-center mb-4">CV</div><h3 class="font-bold text-sm text-[#102b50]">CV / Resume</h3><p class="text-xs text-slate-500 mt-1 mb-4">Upload your latest professional CV.</p><input type="file" id="docCv" accept=".pdf,.doc,.docx" class="text-xs w-full">
     </div>
    </div>
-   <div class="mt-5 text-xs text-slate-400">Your existing submission endpoint currently sends the form fields, signature and camera image. File upload handling must be added to the backend before these selected files are transmitted.</div>
+   <div class="mt-5 text-xs text-slate-400">Your existing submission endpoint currently sends the form fields, signature and camera image. File upload handling must be added to the backend before these selected files are transmitted. Please upload only documents requested by HR.</div>
+   <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <label class="flex items-start gap-3 !font-normal"><input type="checkbox" id="privacyConsent" class="mt-1 accent-blue-600"><span class="text-xs leading-5 text-slate-600">I acknowledge Nexora's employee privacy notice and consent to the processing of the information submitted here for recruitment, onboarding, employment administration and lawful payroll purposes. I understand that access should be limited to authorised personnel.</span></label>
+   </div>
   </div>
 
   <div id="step-7" class="step">
@@ -286,20 +312,29 @@ updateProgress();
 document.getElementById('onboardingForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!hasSigned)return alert('Please provide your digital signature.');
+ if(!document.getElementById('taxDeclaration').checked)return alert('Please confirm your payroll and tax declaration.');
  if(!capturedImageBase64)return alert('Please capture a live photo for identity verification.');
+ if(!document.getElementById('privacyConsent').checked)return alert('Please acknowledge the employee privacy notice before submitting.');
  const btn=document.getElementById('btnSubmit');btn.disabled=true;btn.innerHTML='<span class="inline-flex items-center gap-2"><span class="loader"></span> Submitting securely</span>';
  const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
  const formData={
-  fullName:document.getElementById('fullName').value,phone:document.getElementById('phone').value,dob:document.getElementById('dob').value,
+  fullName:document.getElementById('fullName').value,phone:document.getElementById('phone').value,personalEmail:document.getElementById('personalEmail').value,
+  gender:document.getElementById('gender').value,county:document.getElementById('county').value,dob:document.getElementById('dob').value,
   nationality:document.getElementById('nationality').value,nationalId:document.getElementById('nationalId').value,address:document.getElementById('address').value,
   kinName:document.getElementById('kinName').value,kinRelationship:document.getElementById('kinRelationship').value,kinPhone:document.getElementById('kinPhone').value,
-  highSchool:document.getElementById('highSchool').value,university:document.getElementById('university').value,otherEducation:document.getElementById('otherEducation').value,
+  altKinName:document.getElementById('altKinName').value,altKinRelationship:document.getElementById('altKinRelationship').value,altKinPhone:document.getElementById('altKinPhone').value,
+  highSchool:document.getElementById('highSchool').value,university:document.getElementById('university').value,courseOfStudy:document.getElementById('courseOfStudy').value,
+  qualification:document.getElementById('qualification').value,graduationYear:document.getElementById('graduationYear').value,otherEducation:document.getElementById('otherEducation').value,
   institutionRequest:document.getElementById('institutionRequest').checked,prevEmployer:document.getElementById('prevEmployer').value,prevRole:document.getElementById('prevRole').value,
-  department:document.getElementById('department').value,jobTitle:document.getElementById('jobTitle').value,employeeCategory:document.getElementById('employeeCategory').value,
+  yearsExperience:document.getElementById('yearsExperience').value,responsibilities:document.getElementById('responsibilities').value,
+  department:document.getElementById('department').value,jobTitle:document.getElementById('jobTitle').value,employeeId:document.getElementById('employeeId').value,
+  reportingManager:document.getElementById('reportingManager').value,workLocation:document.getElementById('workLocation').value,
+  employmentStartDate:document.getElementById('employmentStartDate').value,employeeCategory:document.getElementById('employeeCategory').value,
   paymentMethod,mpesaNumber:paymentMethod==='mpesa'?document.getElementById('mpesaNumber').value:null,
   bankName:paymentMethod==='bank'?document.getElementById('bankName').value:null,
   bankAccountName:paymentMethod==='bank'?document.getElementById('bankAccountName').value:null,
-  bankAccountNumber:paymentMethod==='bank'?document.getElementById('bankAccountNumber').value:null,kraPin:document.getElementById('kraPin').value
+  bankAccountNumber:paymentMethod==='bank'?document.getElementById('bankAccountNumber').value:null,kraPin:document.getElementById('kraPin').value,
+  taxDeclaration:document.getElementById('taxDeclaration').checked,privacyConsent:document.getElementById('privacyConsent').checked
  };
  showTransition('Submitting onboarding','Sending your details for HR review…');
  try{
