@@ -18,8 +18,8 @@
         <div class="flex items-center gap-3 min-w-0">
             <button onclick="exitRoom()" class="text-white text-xl p-2 hover:bg-white/10 rounded">←</button>
             <div class="min-w-0">
-                <h1 class="font-bold text-sm md:text-base truncate" id="meetingTitle">Loading...</h1>
-                <p class="text-xs text-slate-400 truncate" id="meetingInfo">—</p>
+                <h1 class="font-bold text-sm md:text-base truncate" id="meetingTitle">Verifying...</h1>
+                <p class="text-xs text-slate-400 truncate" id="meetingInfo">Please wait</p>
             </div>
         </div>
         <div class="flex items-center gap-2">
@@ -35,26 +35,32 @@
             <div id="sideAgenda" class="text-sm text-slate-600 mb-4 whitespace-pre-wrap bg-slate-50 p-3 rounded"></div>
 
             <h3 class="font-bold text-navy text-sm uppercase tracking-wider mb-2">Participants</h3>
-            <div id="sideParticipants" class="space-y-2 text-sm"></div>
+            <div id="sideParticipants" class="space-y-2 text-sm">
+                <p class="text-xs text-slate-400">Not loaded yet</p>
+            </div>
 
             <h3 class="font-bold text-navy text-sm uppercase tracking-wider mb-2 mt-5">Room Info</h3>
             <div class="text-xs text-slate-500 space-y-1">
-                <p>🔒 Secure room: <code id="roomCode" class="bg-slate-100 px-1 rounded"></code></p>
-                <p class="mt-2">Video/audio is powered by Jitsi Meet. Screen sharing, chat, and participant controls are available in the call toolbar at the bottom of the video area.</p>
+                <p>🔒 Secure room: <code id="roomCode" class="bg-slate-100 px-1 rounded">—</code></p>
+                <p class="mt-2">Video/audio powered by Jitsi Meet. Screen share, chat, and participant controls are available in the call toolbar at the bottom.</p>
             </div>
         </div>
     </aside>
 
-    <!-- Jitsi video frame -->
+    <!-- Video container -->
     <div id="videoContainer" class="fixed top-14 left-0 right-0 bottom-0 bg-black">
         <div id="loadingState" class="absolute inset-0 flex items-center justify-center text-white flex-col">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mb-4"></div>
-            <p>Preparing meeting room...</p>
+            <p id="loadingText">Verifying meeting access...</p>
         </div>
         <div id="errorState" class="hidden absolute inset-0 flex items-center justify-center text-white flex-col p-4 text-center">
-            <p class="text-xl mb-2">⚠ Could not load the meeting</p>
-            <p id="errorMessage" class="text-sm text-slate-400 mb-4"></p>
-            <button onclick="exitRoom()" class="bg-white text-navy px-4 py-2 rounded-lg font-semibold">Go Back</button>
+            <div class="text-5xl mb-3" id="errorIcon">⚠</div>
+            <p class="text-xl mb-2 font-semibold" id="errorTitle">Could not join meeting</p>
+            <p id="errorMessage" class="text-sm text-slate-400 mb-6 max-w-md"></p>
+            <div class="flex gap-3 flex-wrap justify-center">
+                <button onclick="tryAgain()" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg font-semibold">Try Again</button>
+                <button onclick="goHome()" class="bg-white text-navy px-4 py-2 rounded-lg font-semibold">Back to Dashboard</button>
+            </div>
         </div>
     </div>
 
@@ -70,60 +76,125 @@
 
         function exitRoom() {
             if (confirm('Leave the meeting room?')) {
-                window.location.href = 'meetings.html';
+                window.location.href = 'index.html';
             }
         }
 
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+
+        function tryAgain() {
+            location.reload();
+        }
+
+        function showError(title, message, icon = '⚠') {
+            document.getElementById('loadingState').classList.add('hidden');
+            const errBox = document.getElementById('errorState');
+            errBox.classList.remove('hidden');
+            document.getElementById('errorTitle').textContent = title;
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorIcon').textContent = icon;
+        }
+
+        function updateLoadingText(text) {
+            document.getElementById('loadingText').textContent = text;
+        }
+
+        // ============================================================
+        // FULL VERIFICATION FLOW
+        // ============================================================
         async function loadAndJoin() {
+            // 1. Meeting ID present?
             if (!meetingId) {
-                showError('No meeting specified');
+                showError('No meeting specified', 'This link is incomplete. Please click the meeting link from your email again.');
                 return;
             }
 
+            // 2. Is user logged in?
+            updateLoadingText('Checking authentication...');
             try {
-                // 1. Get meeting details
-                const res = await fetch(`${API_URL}/meetings/${meetingId}`, { credentials: 'include' });
-                if (!res.ok) throw new Error('Meeting not found');
-                const data = await res.json();
-                meetingData = data.meeting;
+                const authRes = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+                if (!authRes.ok) {
+                    // Not logged in — remember where they wanted to go, then redirect to login
+                    sessionStorage.setItem('returnAfterLogin', window.location.href);
+                    window.location.href = 'index.html';
+                    return;
+                }
+            } catch (e) {
+                showError('Network error', 'Could not verify your session. Please check your connection and try again.');
+                return;
+            }
 
-                // Update header
-                document.getElementById('meetingTitle').textContent = meetingData.title;
-                document.getElementById('meetingInfo').textContent = `Organized by ${meetingData.creator_name}`;
-                document.getElementById('sideTitle').textContent = meetingData.title;
-                document.getElementById('sideAgenda').textContent = meetingData.agenda || meetingData.description || 'No agenda provided';
-                document.getElementById('roomCode').textContent = meetingData.room_id;
-
-                // 2. Mark join and get room URL
-                const joinRes = await fetch(`${API_URL}/meetings/${meetingId}/join`, {
+            // 3. Verify meeting exists + user is invited (this is the core verification step)
+            updateLoadingText('Verifying meeting access...');
+            let joinRes, joinData;
+            try {
+                joinRes = await fetch(`${API_URL}/meetings/${meetingId}/join`, {
                     method: 'POST',
                     credentials: 'include'
                 });
-                if (!joinRes.ok) throw new Error('Could not join meeting');
-                const joinData = await joinRes.json();
-
-                // 3. Populate participants
-                const partsBox = document.getElementById('sideParticipants');
-                const participants = data.participants || [];
-                partsBox.innerHTML = participants.length === 0
-                    ? '<p class="text-slate-400 text-xs">No participants recorded.</p>'
-                    : participants.map(p => `
-                        <div class="flex items-center gap-2 p-2 bg-slate-50 rounded">
-                            <div class="w-6 h-6 bg-blue text-white text-xs rounded-full flex items-center justify-center font-bold">${(p.employee?.full_name || '?')[0].toUpperCase()}</div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-xs font-medium truncate">${p.employee?.full_name || 'Unknown'}</p>
-                                <p class="text-[10px] text-slate-400 truncate">${p.employee?.email || ''}</p>
-                            </div>
-                            ${p.status === 'attended' ? '<span class="text-green-600 text-xs">✓</span>' : ''}
-                        </div>
-                    `).join('');
-
-                // 4. Load Jitsi iframe
-                loadJitsiRoom(joinData.room_id);
-            } catch (err) {
-                console.error(err);
-                showError(err.message);
+                joinData = await joinRes.json();
+            } catch (e) {
+                showError('Network error', 'Could not reach the Nexora server. Please try again in a moment.');
+                return;
             }
+
+            // 4. Handle verification failures
+            if (!joinRes.ok) {
+                if (joinRes.status === 404) {
+                    showError('Meeting not found', joinData.error || 'This meeting does not exist in the platform. It may have been removed or the link is incorrect.', '🔍');
+                } else if (joinRes.status === 403) {
+                    showError('Not authorized', joinData.error || 'You are not invited to this meeting. Only invited participants can join.', '🔒');
+                } else if (joinRes.status === 410) {
+                    showError('Meeting unavailable', joinData.error || 'This meeting has ended or been cancelled.', '⏳');
+                } else if (joinRes.status === 401) {
+                    // Session expired mid-way
+                    sessionStorage.setItem('returnAfterLogin', window.location.href);
+                    window.location.href = 'index.html';
+                } else {
+                    showError('Unable to join', joinData.error || 'An unexpected error occurred.', '⚠');
+                }
+                return;
+            }
+
+            // 5. Verification passed — populate UI + load Jitsi
+            const meeting = joinData.meeting;
+            meetingData = meeting;
+
+            document.getElementById('meetingTitle').textContent = meeting.title;
+            document.getElementById('meetingInfo').textContent = `Organized by ${meeting.creator_name}${meeting.is_creator ? ' (you)' : ''}`;
+            document.getElementById('sideTitle').textContent = meeting.title;
+            document.getElementById('sideAgenda').textContent = meeting.agenda || meeting.description || 'No agenda provided';
+            document.getElementById('roomCode').textContent = joinData.room_id;
+
+            // Load participant list (best-effort, no crash if fails)
+            try {
+                const detRes = await fetch(`${API_URL}/meetings/${meetingId}`, { credentials: 'include' });
+                if (detRes.ok) {
+                    const det = await detRes.json();
+                    const participants = det.participants || [];
+                    const partsBox = document.getElementById('sideParticipants');
+                    if (participants.length === 0) {
+                        partsBox.innerHTML = '<p class="text-slate-400 text-xs">No participants recorded.</p>';
+                    } else {
+                        partsBox.innerHTML = participants.map(p => `
+                            <div class="flex items-center gap-2 p-2 bg-slate-50 rounded">
+                                <div class="w-6 h-6 bg-blue text-white text-xs rounded-full flex items-center justify-center font-bold">${(p.employee?.full_name || '?')[0].toUpperCase()}</div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-medium truncate">${p.employee?.full_name || 'Unknown'}</p>
+                                    <p class="text-[10px] text-slate-400 truncate">${p.employee?.email || ''}</p>
+                                </div>
+                                ${p.status === 'attended' ? '<span class="text-green-600 text-xs">✓</span>' : ''}
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (e) { /* silent */ }
+
+            // 6. Load the video room
+            updateLoadingText('Preparing meeting room...');
+            loadJitsiRoom(joinData.room_id);
         }
 
         function loadJitsiRoom(roomId) {
@@ -138,14 +209,7 @@
             container.appendChild(iframe);
         }
 
-        function showError(msg) {
-            document.getElementById('loadingState').classList.add('hidden');
-            const errBox = document.getElementById('errorState');
-            errBox.classList.remove('hidden');
-            document.getElementById('errorMessage').textContent = msg;
-        }
-
-        // Warn before leaving
+        // Warn before leaving mid-call
         window.addEventListener('beforeunload', (e) => {
             e.preventDefault();
             e.returnValue = '';
