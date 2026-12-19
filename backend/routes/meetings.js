@@ -31,7 +31,7 @@ const requireMeetingCreator = (req, res, next) => {
 };
 
 // ============================================================
-// BREVO EMAIL HELPER
+// BREVO EMAIL
 // ============================================================
 async function sendBrevoEmail({ to, subject, htmlContent }) {
     const apiKey = process.env.BREVO_API_KEY;
@@ -60,13 +60,18 @@ async function getEmployeeByEmail(email) {
     return data;
 }
 
+// ============================================================
+// HELPER: resolve invitees by departments
+// ============================================================
 async function getInviteesByDepartments(departments) {
     const combined = new Map();
+
     if (!departments || departments.length === 0 || departments.includes('all')) {
         const { data } = await supabase.from('employees').select('id, email, full_name').eq('status', 'active');
         (data || []).forEach(e => combined.set(e.id, e));
         return Array.from(combined.values());
     }
+
     for (const deptName of departments) {
         const { data: deptRow } = await supabase.from('departments').select('id').ilike('name', deptName).maybeSingle();
         if (deptRow?.id) {
@@ -81,19 +86,19 @@ async function getInviteesByDepartments(departments) {
             if (p.employees && p.employees.status === 'active') combined.set(p.employees.id, p.employees);
         });
     }
+
     return Array.from(combined.values());
 }
 
 // ============================================================
-// GET /api/meetings — list (creator can see all they made; employees only see theirs)
+// GET /api/meetings — list
 // ============================================================
 router.get('/', requireAuth, async (req, res) => {
     try {
         const me = await getEmployeeByEmail(req.user.email);
         if (!me) return res.status(404).json({ error: 'Employee not found' });
 
-        const { data: parts } = await supabase.from('meeting_participants')
-            .select('meeting_id').eq('employee_id', me.id);
+        const { data: parts } = await supabase.from('meeting_participants').select('meeting_id').eq('employee_id', me.id);
         const myMeetingIds = (parts || []).map(p => p.meeting_id);
 
         let meetings = [];
@@ -130,7 +135,7 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/meetings — create (CEO / Director / HR / Dept Manager)
+// POST /api/meetings — create (emails + in-app notifications)
 // ============================================================
 router.post('/', requireMeetingCreator, async (req, res) => {
     const { title, description, agenda, scheduled_at, duration_minutes, departments } = req.body;
@@ -147,57 +152,41 @@ router.post('/', requireMeetingCreator, async (req, res) => {
         const filteredInvitees = invitees.filter(e => e.id !== me.id);
 
         // 1. Insert meeting
-        const { data: meeting, error: meetingErr } = await supabase
-            .from('meetings')
-            .insert([{
-                title,
-                description: description || null,
-                agenda: agenda || null,
-                scheduled_at: scheduledIso,
-                duration_minutes: duration_minutes || 60,
-                room_id: roomId,
-                created_by: me.id,
-                department: (departments || ['all']).join(', '),
-                status: 'scheduled'
-            }]).select().single();
+        const { data: meeting, error: meetingErr } = await supabase.from('meetings').insert([{
+            title, description: description || null, agenda: agenda || null,
+            scheduled_at: scheduledIso, duration_minutes: duration_minutes || 60,
+            room_id: roomId, created_by: me.id,
+            department: (departments || ['all']).join(', '),
+            status: 'scheduled'
+        }]).select().single();
         if (meetingErr) throw meetingErr;
 
         // 2. Insert participants
         if (filteredInvitees.length > 0) {
             await supabase.from('meeting_participants').insert(
-                filteredInvitees.map(e => ({
-                    meeting_id: meeting.id,
-                    employee_id: e.id,
-                    status: 'invited'
-                }))
+                filteredInvitees.map(e => ({ meeting_id: meeting.id, employee_id: e.id, status: 'invited' }))
             );
         }
-        // Creator auto-attended
         await supabase.from('meeting_participants').upsert({
-            meeting_id: meeting.id,
-            employee_id: me.id,
-            status: 'attended',
-            joined_at: new Date().toISOString()
+            meeting_id: meeting.id, employee_id: me.id, status: 'attended', joined_at: new Date().toISOString()
         }, { onConflict: 'meeting_id,employee_id' });
 
-        // 3. Notify — in-app + email
+        // 3. Notify (email + in-app)
         const dateStr = new Date(scheduledIso).toLocaleString('en-GB', {
-            weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
-            hour: '2-digit', minute: '2-digit'
+            weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
         });
         const joinUrl = `https://nexora-central-business-frontend.vercel.app/meeting-room.html?id=${meeting.id}`;
 
-        let notificationsCreated = 0;
-        let emailsSent = 0, emailsFailed = 0;
+        let notificationsCreated = 0, emailsSent = 0, emailsFailed = 0;
 
         for (const inv of filteredInvitees) {
             // In-app notification
             try {
-                const notifMessage = `${me.full_name} invited you to "${title}" on ${dateStr}.\n\nJoin link: ${joinUrl}\n\nYou also received an email with the same link. Click to verify and join.`;
+                const msg = `${me.full_name} invited you to "${title}" on ${dateStr}.\n\nJoin link: ${joinUrl}\n\nYou also received an email with the same link.`;
                 const { error: notifErr } = await supabase.from('notifications').insert([{
                     employee_id: inv.id,
                     title: `📅 Meeting Invitation: ${title}`,
-                    message: notifMessage,
+                    message: msg,
                     type: 'meeting',
                     is_read: false
                 }]);
@@ -228,8 +217,7 @@ router.post('/', requireMeetingCreator, async (req, res) => {
                                     <div style="text-align:center; margin:30px 0;">
                                         <a href="${joinUrl}" style="background:#2563EB; color:#fff; padding:14px 28px; text-decoration:none; border-radius:6px; font-weight:bold; display:inline-block;">Join Meeting Room</a>
                                     </div>
-                                    <p style="color:#475569; font-size:13px;"><strong>Important:</strong> You must be signed in with your Nexora account (${inv.email}) to join. The system will verify you are invited before opening the room.</p>
-                                    <p style="color:#64748b; font-size:12px;">If you're not logged in, you'll be asked to sign in first.</p>
+                                    <p style="color:#475569; font-size:13px;"><strong>Important:</strong> You must be signed in with your Nexora account (${inv.email}) to join.</p>
                                 </div>
                             </div>
                         `
@@ -256,91 +244,7 @@ router.post('/', requireMeetingCreator, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/meetings/:id/join — STRICT VERIFICATION before joining
-//   1. Meeting must exist in platform
-//   2. Meeting must not be cancelled/ended
-//   3. User must be invited (or be the creator)
-// ============================================================
-router.post('/:id/join', requireAuth, async (req, res) => {
-    try {
-        const me = await getEmployeeByEmail(req.user.email);
-        if (!me) return res.status(404).json({ error: 'Employee not found' });
-
-        // 1. Meeting exists?
-        const { data: meeting, error: meetingErr } = await supabase
-            .from('meetings')
-            .select('id, title, description, agenda, room_id, status, created_by, scheduled_at, duration_minutes')
-            .eq('id', req.params.id)
-            .single();
-
-        if (meetingErr || !meeting) {
-            return res.status(404).json({
-                error: 'Meeting not found. The link may be invalid, or the meeting has been removed from the platform.'
-            });
-        }
-
-        // 2. Status check
-        if (meeting.status === 'cancelled') {
-            return res.status(410).json({ error: 'This meeting has been cancelled by the organizer.' });
-        }
-        if (meeting.status === 'ended') {
-            return res.status(410).json({ error: 'This meeting has already ended.' });
-        }
-
-        // 3. Authorization — invited or creator
-        const isCreator = meeting.created_by === me.id;
-        const { data: participant } = await supabase
-            .from('meeting_participants')
-            .select('status')
-            .eq('meeting_id', req.params.id)
-            .eq('employee_id', me.id)
-            .maybeSingle();
-
-        if (!isCreator && !participant) {
-            return res.status(403).json({
-                error: 'You are not invited to this meeting. Only invited participants can join. Contact the organizer if you believe this is a mistake.'
-            });
-        }
-
-        // 4. Mark attended + start live
-        await supabase.from('meeting_participants').upsert({
-            meeting_id: req.params.id,
-            employee_id: me.id,
-            joined_at: new Date().toISOString(),
-            status: 'attended'
-        }, { onConflict: 'meeting_id,employee_id' });
-
-        if (isCreator && meeting.status === 'scheduled') {
-            await supabase.from('meetings').update({ status: 'live' }).eq('id', req.params.id);
-        }
-
-        const { data: creator } = await supabase.from('employees')
-            .select('full_name').eq('id', meeting.created_by).single();
-
-        res.json({
-            success: true,
-            room_url: `https://meet.jit.si/${meeting.room_id}`,
-            room_id: meeting.room_id,
-            meeting: {
-                id: meeting.id,
-                title: meeting.title,
-                description: meeting.description,
-                agenda: meeting.agenda,
-                scheduled_at: meeting.scheduled_at,
-                duration_minutes: meeting.duration_minutes,
-                status: meeting.status,
-                creator_name: creator?.full_name || 'Organizer',
-                is_creator: isCreator
-            }
-        });
-    } catch (e) {
-        console.error('Join error:', e);
-        res.status(500).json({ error: e.message });
-    }
-});
-
-// ============================================================
-// GET /api/meetings/:id — detail (auth required)
+// GET /api/meetings/:id
 // ============================================================
 router.get('/:id', requireAuth, async (req, res) => {
     try {
@@ -356,7 +260,69 @@ router.get('/:id', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// PATCH / DELETE (creator only)
+// POST /api/meetings/:id/join — strict verification
+// ============================================================
+router.post('/:id/join', requireAuth, async (req, res) => {
+    try {
+        const me = await getEmployeeByEmail(req.user.email);
+        if (!me) return res.status(404).json({ error: 'Employee not found' });
+
+        // 1. Meeting exists?
+        const { data: meeting, error: meetingErr } = await supabase
+            .from('meetings')
+            .select('id, title, description, agenda, room_id, status, created_by, scheduled_at, duration_minutes')
+            .eq('id', req.params.id).single();
+
+        if (meetingErr || !meeting) {
+            return res.status(404).json({ error: 'Meeting not found. The link may be invalid or the meeting has been removed.' });
+        }
+
+        // 2. Status check
+        if (meeting.status === 'cancelled') return res.status(410).json({ error: 'This meeting has been cancelled.' });
+        if (meeting.status === 'ended') return res.status(410).json({ error: 'This meeting has already ended.' });
+
+        // 3. Authorization — invited or creator
+        const isCreator = meeting.created_by === me.id;
+        const { data: participant } = await supabase
+            .from('meeting_participants')
+            .select('status')
+            .eq('meeting_id', req.params.id).eq('employee_id', me.id).maybeSingle();
+
+        if (!isCreator && !participant) {
+            return res.status(403).json({ error: 'You are not invited to this meeting.' });
+        }
+
+        // 4. Mark attended + go live
+        await supabase.from('meeting_participants').upsert({
+            meeting_id: req.params.id, employee_id: me.id,
+            joined_at: new Date().toISOString(), status: 'attended'
+        }, { onConflict: 'meeting_id,employee_id' });
+
+        if (isCreator && meeting.status === 'scheduled') {
+            await supabase.from('meetings').update({ status: 'live' }).eq('id', req.params.id);
+        }
+
+        const { data: creator } = await supabase.from('employees').select('full_name').eq('id', meeting.created_by).single();
+
+        res.json({
+            success: true,
+            room_url: `https://meet.jit.si/${meeting.room_id}`,
+            room_id: meeting.room_id,
+            meeting: {
+                id: meeting.id, title: meeting.title, description: meeting.description,
+                agenda: meeting.agenda, scheduled_at: meeting.scheduled_at,
+                duration_minutes: meeting.duration_minutes, status: meeting.status,
+                creator_name: creator?.full_name || 'Organizer', is_creator: isCreator
+            }
+        });
+    } catch (e) {
+        console.error('Join error:', e);
+        res.status(500).json({ error: e.message });
+    }
+});
+
+// ============================================================
+// PATCH /api/meetings/:id
 // ============================================================
 router.patch('/:id', requireAuth, async (req, res) => {
     try {
@@ -370,6 +336,9 @@ router.patch('/:id', requireAuth, async (req, res) => {
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ============================================================
+// DELETE /api/meetings/:id — cancel
+// ============================================================
 router.delete('/:id', requireAuth, async (req, res) => {
     try {
         const me = await getEmployeeByEmail(req.user.email);
