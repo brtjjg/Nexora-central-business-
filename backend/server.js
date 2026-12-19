@@ -3,16 +3,14 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 
-// Import Routes
 const authRoutes = require('./routes/auth');
 const dashboardRoutes = require('./routes/dashboard');
 const employeeRoutes = require('./routes/employees');
 const contractRoutes = require('./routes/contracts');
-const employeePortalRoutes = require('./routes/employee'); // <-- NEW: Regular employee portal
+const employeePortalRoutes = require('./routes/employee'); // ← must match file name
 
 const app = express();
 
-// CORS configuration
 app.use(cors({
     origin: [
         'https://nexora-central-business-frontend.vercel.app',
@@ -23,20 +21,16 @@ app.use(cors({
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }));
 
-// Large payload limit for Base64 images (signature & camera)
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
-
 app.use(cookieParser());
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/employees', employeeRoutes);
 app.use('/api/contracts', contractRoutes);
-app.use('/api/employee', employeePortalRoutes); // <-- NEW
+app.use('/api/employee', employeePortalRoutes);
 
-// Health check
 app.get('/', (req, res) => res.send('Nexora Central Business API is Live'));
 
 const PORT = process.env.PORT || 10000;
