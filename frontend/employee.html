@@ -290,7 +290,7 @@
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Message</h3>
             <form onsubmit="sendMessage(event)" class="space-y-3">
-                <div><label class="block text-sm font-medium mb-1">Recipient Email</label><input type="email" id="msgRecipient" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Recipient Email</label><input type="email" id="msgRecipient" required class="w-full border rounded-lg p-2" placeholder="colleague@nexora.com"></div>
                 <div><label class="block text-sm font-medium mb-1">Subject</label><input id="msgSubject" required class="w-full border rounded-lg p-2"></div>
                 <div><label class="block text-sm font-medium mb-1">Message</label><textarea id="msgBody" rows="4" required class="w-full border rounded-lg p-2"></textarea></div>
                 <div class="flex justify-end gap-3">
@@ -318,7 +318,6 @@
             document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
             if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
             if (window.innerWidth < 768) toggleSidebar();
-            // Auto-load additional data for certain sections
             if (viewId === 'projects') loadMyProjects();
             if (viewId === 'communication') loadMessages();
         }
@@ -340,7 +339,6 @@
                 document.getElementById('empMeta').textContent = `${emp.job_title} · ${emp.department}`;
                 document.getElementById('empStatusBadge').textContent = (emp.status || 'active').toUpperCase();
 
-                // KPIs
                 const kpis = [
                     { label: 'Assigned Tasks', value: stats.assignedTasks, color: 'border-blue' },
                     { label: 'Completed Tasks', value: stats.completedTasks, color: 'border-green' },
@@ -354,13 +352,11 @@
                     </div>
                 `).join('');
 
-                // Attendance today
                 const att = data.todayAttendance;
                 const attText = att ? `Checked in: <strong>${fmtTime(att.clock_in)}</strong> | Checked out: <strong>${fmtTime(att.clock_out)}</strong>` : 'Not clocked in yet today.';
                 document.getElementById('todayAttendanceSummary').innerHTML = attText;
                 document.getElementById('attendanceDetailsBox').innerHTML = attText;
 
-                // Profile
                 document.getElementById('profileDetails').innerHTML = `
                     <div><p class="text-slate-400">Full Name</p><p class="font-semibold">${emp.full_name}</p></div>
                     <div><p class="text-slate-400">Email</p><p class="font-semibold">${emp.email}</p></div>
@@ -374,14 +370,12 @@
                     <div><p class="text-slate-400">Employment Start</p><p class="font-semibold">${emp.start_date ? new Date(emp.start_date).toLocaleDateString() : '—'}</p></div>
                 `;
 
-                // Payroll
                 document.getElementById('payrollDetails').innerHTML = `
                     <p><strong>Gross Monthly Salary:</strong> KES ${Number(emp.approved_salary || 0).toLocaleString()}</p>
                     <p><strong>Payment Method:</strong> ${emp.payment_method}</p>
                     <p><strong>Role:</strong> ${emp.role}</p>
                 `;
 
-                // Tasks
                 const tasksBox = document.getElementById('tasksList');
                 if ((data.tasks || []).length === 0) {
                     tasksBox.innerHTML = `<div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No tasks assigned yet.</div>`;
@@ -401,7 +395,6 @@
                     `).join('');
                 }
 
-                // Leaves
                 const leaveBox = document.getElementById('leaveHistoryList');
                 leaveBox.innerHTML = (data.leaves || []).length === 0 ? 'No leave requests yet.' : data.leaves.map(l => `
                     <div class="p-3 bg-light rounded-lg flex justify-between">
@@ -410,7 +403,6 @@
                     </div>
                 `).join('');
 
-                // Support Tickets
                 const supBox = document.getElementById('supportTicketsList');
                 supBox.innerHTML = (data.tickets || []).length === 0 ? 'No support tickets submitted.' : data.tickets.map(tk => `
                     <div class="p-3 bg-light rounded-lg flex justify-between">
@@ -419,7 +411,6 @@
                     </div>
                 `).join('');
 
-                // Documents
                 const docBox = document.getElementById('documentsList');
                 if ((data.documents || []).length === 0) {
                     docBox.innerHTML = `<div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No documents available yet.</div>`;
@@ -435,7 +426,6 @@
                     `).join('');
                 }
 
-                // Announcements
                 const annBox = document.getElementById('dashboardAnnouncements');
                 const allAnnBox = document.getElementById('allAnnouncementsList');
                 if ((data.announcements || []).length === 0) {
@@ -458,7 +448,7 @@
             }
         }
 
-        // ============ PROJECTS (real data) ============
+        // ============ PROJECTS ============
         async function loadMyProjects() {
             const box = document.getElementById('projectsList');
             try {
@@ -484,7 +474,7 @@
             } catch (e) { box.innerHTML = '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-2">Unable to load projects.</div>'; }
         }
 
-        // ============ MESSAGES (real data) ============
+        // ============ MESSAGES ============
         async function loadMessages() {
             const box = document.getElementById('messagesList');
             try {
@@ -506,14 +496,18 @@
             } catch (e) { box.innerHTML = '<div class="bg-white p-4 rounded-xl border text-sm text-slate-500">Unable to load messages.</div>'; }
         }
 
+        // ============ SEND MESSAGE (FIXED — sends email, shows real error) ============
         async function sendMessage(e) {
             e.preventDefault();
             try {
                 const res = await fetch(`${API_URL}/admin/messages`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
                     body: JSON.stringify({
-                        recipient_id: msgRecipient.value, // for now we send email as id, backend should look up
-                        subject: msgSubject.value, body: msgBody.value
+                        recipient_email: msgRecipient.value.trim(),
+                        subject: msgSubject.value,
+                        body: msgBody.value
                     })
                 });
                 if (res.ok) {
@@ -521,11 +515,16 @@
                     closeModal('messageModal');
                     e.target.reset();
                     loadMessages();
-                } else { alert('Failed to send message.'); }
-            } catch (err) { alert('Network error.'); }
+                } else {
+                    const err = await res.json().catch(() => ({}));
+                    alert('Failed to send message: ' + (err.error || `HTTP ${res.status}`));
+                }
+            } catch (err) {
+                alert('Network error: ' + err.message);
+            }
         }
 
-        // ============ EXISTING ACTIONS ============
+        // ============ CLOCK IN/OUT ============
         async function clockAttendance(action) {
             try {
                 const res = await fetch(`${API_URL}/employee/attendance/clock`, {
@@ -537,6 +536,7 @@
             } catch (e) { alert('Network error.'); }
         }
 
+        // ============ TASK STATUS ============
         async function updateTaskStatus(id, status) {
             try {
                 const res = await fetch(`${API_URL}/employee/tasks/${id}/status`, {
@@ -547,6 +547,7 @@
             } catch (e) {}
         }
 
+        // ============ LEAVE ============
         async function submitLeave(e) {
             e.preventDefault();
             try {
@@ -562,6 +563,7 @@
             } catch (err) { alert('Network error.'); }
         }
 
+        // ============ SUPPORT ============
         async function submitSupportTicket(e) {
             e.preventDefault();
             try {
