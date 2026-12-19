@@ -16,8 +16,11 @@
         aside::-webkit-scrollbar { width: 5px; }
         aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
         .view { display: none; }
-        .view.active { display: block; animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(37, 99, 235, 0.2) !important; color: #60A5FA !important; border-right: 4px solid #2563EB; font-weight: 600; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.open { display: flex; }
     </style>
 </head>
 <body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
@@ -26,23 +29,23 @@
 
     <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
-            <span class="text-xl font-bold tracking-widest text-white">NEXORA</span>
+            <span class="text-xl font-bold tracking-widest">NEXORA</span>
             <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
         </div>
         <div class="flex-1 overflow-y-auto py-4">
             <nav class="space-y-1 text-sm" id="sidebarNav">
-                <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 bg-electric/20 text-electric border-r-4 border-electric font-medium transition">Dashboard</a>
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-6 py-3 transition">Dashboard</a>
                 <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">My Tasks</a>
                 <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Businesses</a>
-                <a href="#" id="nav-employees" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
+                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
                 <a href="#" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Departments</a>
-                <a href="#" id="nav-roles" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Roles & Permissions</a>
+                <a href="#" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Roles & Permissions</a>
                 <a href="#" onclick="switchView('projects', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Projects</a>
-                <a href="#" id="nav-financials" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
+                <a href="#" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
                 <a href="#" onclick="switchView('communications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Communications</a>
                 <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports & Analytics</a>
                 <a href="#" onclick="switchView('notifications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Notifications</a>
-                <a href="#" id="nav-settings" onclick="switchView('settings', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Settings</a>
+                <a href="#" onclick="switchView('settings', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Settings</a>
             </nav>
         </div>
         <div class="p-4 border-t border-slate-700">
@@ -57,7 +60,7 @@
                 <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">CEO Control Centre</h1>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-                <button onclick="window.location.reload()" class="text-slate-400 hover:text-electric transition" title="Refresh Data">
+                <button onclick="loadAll()" class="text-slate-400 hover:text-electric transition" title="Refresh">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                 </button>
                 <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
@@ -75,68 +78,134 @@
         </header>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-8">
+
+            <!-- OVERVIEW -->
             <div id="view-overview" class="view active">
                 <div class="bg-gradient-to-r from-navy to-electric rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">User</span>!</h2>
-                    <p class="text-blue-100 text-sm md:text-base">Here is the consolidated overview of all Nexora businesses today.</p>
+                    <p class="text-blue-100 text-sm">Here is the consolidated overview of all Nexora businesses today.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-electric"><p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p><h3 class="text-3xl font-bold text-navy" id="kpiRevenue">$0.00</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-purple-500"><p class="text-sm text-slate-500 font-medium mb-1">Active Employees</p><h3 class="text-3xl font-bold text-navy" id="kpiEmployees">0</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500"><p class="text-sm text-slate-500 font-medium mb-1">Tasks Completed</p><h3 class="text-3xl font-bold text-navy" id="kpiTasks">0</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500"><p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p><h3 class="text-3xl font-bold text-navy" id="kpiApprovals">0</h3></div>
-                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Revenue Overview</h3><canvas id="revenueChart" height="120"></canvas></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Department Performance</h3><canvas id="deptChart" height="120"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Revenue by Business</h3><canvas id="revenueChart" height="120"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Task Status</h3><canvas id="deptChart" height="120"></canvas></div>
                 </div>
             </div>
 
-            <!-- EMPLOYEES with Invite Modal -->
+            <!-- TASKS -->
+            <div id="view-tasks" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">My Tasks</h2>
+                    <button onclick="openModal('taskModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Task</button>
+                </div>
+                <div id="tasksList" class="space-y-3"></div>
+            </div>
+
+            <!-- BUSINESSES -->
+            <div id="view-businesses" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Businesses</h2>
+                    <button onclick="openModal('businessModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Business</button>
+                </div>
+                <div id="businessesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- EMPLOYEES -->
             <div id="view-employees" class="view">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold text-navy">Employee Directory</h2>
-                    <button onclick="document.getElementById('addEmployeeModal').classList.remove('hidden')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition">+ Invite Employee</button>
+                    <button onclick="openModal('addEmployeeModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ Invite Employee</button>
                 </div>
-                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-x-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4 font-medium">Name</th><th class="p-4 font-medium">Email</th><th class="p-4 font-medium">Status</th></tr></thead>
-                        <tbody id="employeesTableBody"><tr><td colspan="3" class="p-4 text-center text-slate-500">Loading employees...</td></tr></tbody>
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Status</th></tr></thead>
+                        <tbody id="employeesTableBody"><tr><td colspan="3" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- PLACEHOLDERS -->
-            <div id="view-tasks" class="view"><h2 class="text-2xl font-bold text-navy">My Tasks</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-businesses" class="view"><h2 class="text-2xl font-bold text-navy">Businesses</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-departments" class="view"><h2 class="text-2xl font-bold text-navy">Departments</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-roles" class="view"><h2 class="text-2xl font-bold text-navy">Roles & Permissions</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-projects" class="view"><h2 class="text-2xl font-bold text-navy">Projects</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-financials" class="view"><h2 class="text-2xl font-bold text-navy">Financials</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-communications" class="view"><h2 class="text-2xl font-bold text-navy">Communications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Reports & Analytics</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-notifications" class="view"><h2 class="text-2xl font-bold text-navy">Notifications</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-settings" class="view"><h2 class="text-2xl font-bold text-navy">Settings</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <!-- DEPARTMENTS -->
+            <div id="view-departments" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Departments</h2>
+                    <button onclick="openModal('deptModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Department</button>
+                </div>
+                <div id="departmentsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- ROLES -->
+            <div id="view-roles" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Roles & Permissions</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4">Role</th><th class="p-4">Level</th><th class="p-4">Access</th></tr></thead>
+                        <tbody id="rolesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div id="view-projects" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Projects</h2>
+                    <button onclick="openModal('projectModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Project</button>
+                </div>
+                <div id="projectsList" class="space-y-3"></div>
+            </div>
+
+            <!-- FINANCIALS -->
+            <div id="view-financials" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Financials</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" id="finSummary"></div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b"><th class="p-3">Type</th><th class="p-3">Amount</th><th class="p-3">Category</th><th class="p-3">Business</th><th class="p-3">Status</th><th class="p-3">Date</th></tr></thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- COMMUNICATIONS -->
+            <div id="view-communications" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Communications</h2>
+                    <button onclick="openModal('announcementModal')" class="bg-electric text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Announcement</button>
+                </div>
+                <div id="announcementsList" class="space-y-3"></div>
+            </div>
+
+            <!-- REPORTS -->
+            <div id="view-reports" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Reports & Analytics</h2>
+                <div id="reportsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div id="view-notifications" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Notifications</h2>
+                <div id="notificationsList" class="space-y-3"></div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="view-settings" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Settings</h2>
+                <div id="settingsList" class="space-y-3"></div>
+            </div>
         </div>
     </main>
 
-    <!-- ADD EMPLOYEE MODAL with FULL role list -->
-    <div id="addEmployeeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <!-- ================= MODALS ================= -->
+
+    <!-- Invite Employee Modal -->
+    <div id="addEmployeeModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">Invite New Employee</h3>
-            <form id="addEmployeeForm" onsubmit="inviteEmployee(event)">
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Full Name</label>
-                    <input type="text" id="empName" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
-                </div>
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Email Address</label>
-                    <input type="email" id="empEmail" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
-                </div>
-                <div class="mb-4">
-                    <label class="block text-sm font-medium mb-1">Assign Role</label>
-                    <select id="empRole" required class="w-full px-3 py-2 border rounded-lg focus:border-electric">
-                        <option value="">Select a role...</option>
+            <form onsubmit="inviteEmployee(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Full Name</label><input type="text" id="empName" required class="w-full px-3 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-medium mb-1">Email</label><input type="email" id="empEmail" required class="w-full px-3 py-2 border rounded-lg"></div>
+                <div><label class="block text-sm font-medium mb-1">Role</label>
+                    <select id="empRole" required class="w-full px-3 py-2 border rounded-lg">
+                        <option value="">Select...</option>
                         <option value="2">Director</option>
                         <option value="3">Finance Manager</option>
                         <option value="4">HR Manager</option>
@@ -149,12 +218,91 @@
                         <option value="11">Department Assistant</option>
                         <option value="12">Technical Assistant</option>
                         <option value="13">Accounting Assistant</option>
-                        <option value="14" selected>Employee</option>
+                        <option value="14">Employee</option>
                     </select>
                 </div>
-                <div class="flex justify-end gap-3 mt-6">
-                    <button type="button" onclick="document.getElementById('addEmployeeModal').classList.add('hidden')" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
-                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg hover:bg-blue-700">Send Invitation</button>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('addEmployeeModal')" class="px-4 py-2 text-slate-600">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Send Invitation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Task</h3>
+            <form onsubmit="createTask(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Title</label><input id="tTitle" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="tDesc" rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                <div><label class="block text-sm font-medium mb-1">Priority</label>
+                    <select id="tPriority" class="w-full border rounded-lg p-2"><option>low</option><option selected>medium</option><option>high</option><option>urgent</option></select>
+                </div>
+                <div><label class="block text-sm font-medium mb-1">Deadline</label><input type="date" id="tDeadline" class="w-full border rounded-lg p-2"></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('taskModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Business Modal -->
+    <div id="businessModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Business</h3>
+            <form onsubmit="createBusiness(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Name</label><input id="bName" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="bDesc" rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('businessModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Department Modal -->
+    <div id="deptModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Department</h3>
+            <form onsubmit="createDepartment(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Name</label><input id="dName" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="dDesc" rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('deptModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Project</h3>
+            <form onsubmit="createProject(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Name</label><input id="pName" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="pDesc" rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('projectModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Announcement</h3>
+            <form onsubmit="createAnnouncement(event)" class="space-y-4">
+                <div><label class="block text-sm font-medium mb-1">Title</label><input id="aTitle" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Content</label><textarea id="aContent" rows="4" required class="w-full border rounded-lg p-2"></textarea></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('announcementModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-electric text-white rounded-lg">Publish</button>
                 </div>
             </form>
         </div>
@@ -162,127 +310,322 @@
 
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
-        let currentUser = null;
 
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            document.getElementById('mobileOverlay').classList.toggle('hidden');
-        }
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-GB') : '—'; }
+        function fmtMoney(n) { return 'KES ' + Number(n || 0).toLocaleString(); }
 
         function switchView(viewId, el) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            const target = document.getElementById('view-' + viewId);
-            if (target) target.classList.add('active');
-
-            document.querySelectorAll('#sidebarNav a').forEach(a => {
-                a.classList.remove('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
-                a.classList.add('text-slate-300');
-            });
-            if (el) {
-                el.classList.remove('text-slate-300');
-                el.classList.add('bg-electric/20', 'text-electric', 'border-electric', 'border-r-4', 'font-medium');
-                document.getElementById('pageTitle').textContent = el.innerText.trim();
-            }
+            const t = document.getElementById('view-' + viewId);
+            if (t) t.classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
+            if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
             if (window.innerWidth < 768) toggleSidebar();
+            // Auto-load data for that section
+            loadSectionData(viewId);
         }
 
-        async function initDashboard() {
+        async function loadSectionData(section) {
             try {
-                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
-                if (!res.ok) throw new Error('Not logged in');
-                const data = await res.json();
-                currentUser = data.user;
+                if (section === 'tasks') return loadTasks();
+                if (section === 'businesses') return loadBusinesses();
+                if (section === 'employees') return loadEmployees();
+                if (section === 'departments') return loadDepartments();
+                if (section === 'roles') return loadRoles();
+                if (section === 'projects') return loadProjects();
+                if (section === 'financials') return loadFinancials();
+                if (section === 'communications') return loadAnnouncements();
+                if (section === 'reports') return loadReports();
+                if (section === 'notifications') return loadNotifications();
+                if (section === 'settings') return loadSettings();
+            } catch (e) { console.error(e); }
+        }
 
-                document.getElementById('userName').textContent = currentUser.email;
-                document.getElementById('userRole').textContent = currentUser.role;
-                document.getElementById('userInitial').textContent = currentUser.email.charAt(0).toUpperCase();
-                document.getElementById('welcomeName').textContent = currentUser.email.split('@')[0];
+        async function loadAll() {
+            try {
+                const [me, analytics, tasks] = await Promise.all([
+                    fetch(`${API_URL}/auth/me`, { credentials: 'include' }).then(r => r.json()),
+                    fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(r => r.json()).catch(() => ({})),
+                    fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ tasks: [] }))
+                ]);
 
-                const statsRes = await fetch(`${API_URL}/dashboard/stats`, { credentials: 'include' });
-                if (statsRes.ok) {
-                    const stats = await statsRes.json();
-                    document.getElementById('kpiRevenue').textContent = `$${stats.revenue.toLocaleString()}`;
-                    document.getElementById('kpiEmployees').textContent = stats.activeEmployees;
-                    document.getElementById('kpiTasks').textContent = stats.completedTasks;
-                    document.getElementById('kpiApprovals').textContent = stats.pendingApprovals;
+                if (me.user) {
+                    document.getElementById('userName').textContent = me.user.email;
+                    document.getElementById('userRole').textContent = me.user.role;
+                    document.getElementById('userInitial').textContent = me.user.email[0].toUpperCase();
+                    document.getElementById('welcomeName').textContent = me.user.email.split('@')[0];
                 }
 
-                loadEmployees();
+                // KPIs
+                const kpis = [
+                    { label: 'Active Employees', value: analytics.activeEmployees || 0, color: 'border-electric' },
+                    { label: 'Active Projects', value: analytics.activeProjects || 0, color: 'border-purple-500' },
+                    { label: 'Total Revenue', value: fmtMoney(analytics.totalRevenue || 0), color: 'border-green-500' },
+                    { label: 'Pending Approvals', value: (analytics.pendingLeaves || 0) + (analytics.openTickets || 0), color: 'border-amber-500' }
+                ];
+                document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 ${k.color}">
+                        <p class="text-sm text-slate-500 font-medium mb-1">${k.label}</p>
+                        <h3 class="text-3xl font-bold text-navy">${k.value}</h3>
+                    </div>
+                `).join('');
 
+                // Charts
                 new Chart(document.getElementById('revenueChart').getContext('2d'), {
                     type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [{ label: 'Revenue', data: [12000, 19000, 15000, 22000, 24000, 24500], borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.4 }]
-                    }
+                    data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Revenue', data: [12000,19000,15000,22000,24000,24500], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.4 }] }
                 });
+                const taskStats = [
+                    (tasks.tasks || []).filter(t => t.status === 'pending').length,
+                    (tasks.tasks || []).filter(t => t.status === 'in_progress').length,
+                    (tasks.tasks || []).filter(t => ['completed','approved'].includes(t.status)).length
+                ];
                 new Chart(document.getElementById('deptChart').getContext('2d'), {
                     type: 'doughnut',
-                    data: {
-                        labels: ['Finance', 'HR', 'Tech', 'Ops'],
-                        datasets: [{ data: [25, 15, 40, 20], backgroundColor: ['#0D9488', '#DB2777', '#7C3AED', '#2563EB'], borderWidth: 0 }]
-                    },
+                    data: { labels: ['Pending','In Progress','Completed'], datasets: [{ data: taskStats, backgroundColor: ['#D97706','#2563EB','#16A34A'], borderWidth: 0 }] },
                     options: { cutout: '70%' }
                 });
-            } catch (err) {
-                window.location.href = 'index.html';
-            }
+
+            } catch (e) { console.error(e); }
         }
 
+        // ============ TASKS ============
+        async function loadTasks() {
+            const r = await fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ tasks: [] }));
+            const box = document.getElementById('tasksList');
+            box.innerHTML = (r.tasks || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No tasks yet.</div>'
+                : r.tasks.map(t => `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                        <div><h4 class="font-bold text-navy text-sm">${t.title}</h4>
+                            <p class="text-xs text-slate-500">${t.priority} · ${t.status} · ${fmtDate(t.deadline)}</p></div>
+                    </div>
+                `).join('');
+        }
+        async function createTask(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/tasks`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ title: tTitle.value, description: tDesc.value, priority: tPriority.value, deadline: tDeadline.value || null })
+            });
+            closeModal('taskModal'); e.target.reset(); loadTasks();
+        }
+
+        // ============ BUSINESSES ============
+        async function loadBusinesses() {
+            const r = await fetch(`${API_URL}/admin/businesses`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ businesses: [] }));
+            const box = document.getElementById('businessesList');
+            box.innerHTML = (r.businesses || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-3">No businesses yet.</div>'
+                : r.businesses.map(b => `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border">
+                        <h4 class="font-bold text-navy">${b.name}</h4>
+                        <p class="text-sm text-slate-500 mt-1">${b.description || ''}</p>
+                        <span class="inline-block mt-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">${b.status}</span>
+                    </div>
+                `).join('');
+        }
+        async function createBusiness(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/businesses`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ name: bName.value, description: bDesc.value })
+            });
+            closeModal('businessModal'); e.target.reset(); loadBusinesses();
+        }
+
+        // ============ EMPLOYEES ============
         async function loadEmployees() {
-            try {
-                const res = await fetch(`${API_URL}/employees`, { credentials: 'include' });
-                if (res.ok) {
-                    const data = await res.json();
-                    const tbody = document.getElementById('employeesTableBody');
-                    if (!data.employees || !data.employees.length) {
-                        tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>`;
-                        return;
-                    }
-                    tbody.innerHTML = data.employees.map(emp => `
-                        <tr class="border-b border-slate-100 hover:bg-slate-50">
-                            <td class="p-4 font-medium text-navy">${emp.full_name}</td>
-                            <td class="p-4 text-sm text-slate-600">${emp.email}</td>
-                            <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td>
-                        </tr>
-                    `).join('');
-                }
-            } catch (err) {
-                console.error(err);
-            }
+            const r = await fetch(`${API_URL}/employees`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ employees: [] }));
+            const tbody = document.getElementById('employeesTableBody');
+            tbody.innerHTML = (r.employees || []).length === 0
+                ? '<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>'
+                : r.employees.map(emp => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                        <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                        <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td>
+                    </tr>
+                `).join('');
         }
-
         async function inviteEmployee(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
-            btn.textContent = 'Sending...';
-            btn.disabled = true;
+            btn.disabled = true; btn.textContent = 'Sending...';
             try {
                 const res = await fetch(`${API_URL}/employees/invite`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({
-                        full_name: document.getElementById('empName').value,
-                        email: document.getElementById('empEmail').value,
-                        role_id: parseInt(document.getElementById('empRole').value)
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    body: JSON.stringify({ full_name: empName.value, email: empEmail.value, role_id: parseInt(empRole.value) })
                 });
-                if (res.ok) {
-                    alert('Invitation email sent successfully!');
-                    document.getElementById('addEmployeeModal').classList.add('hidden');
-                    e.target.reset();
-                    loadEmployees();
-                } else {
-                    const err = await res.json();
-                    alert('Error: ' + (err.error || 'Failed to invite.'));
+                const data = await res.json();
+                if (res.ok) { alert('Invitation sent!'); closeModal('addEmployeeModal'); e.target.reset(); loadEmployees(); }
+                else { alert('Error: ' + (data.error || 'Unknown')); }
+            } catch (err) { alert('Network error'); }
+            finally { btn.disabled = false; btn.textContent = 'Send Invitation'; }
+        }
+
+        // ============ DEPARTMENTS ============
+        async function loadDepartments() {
+            const r = await fetch(`${API_URL}/admin/departments`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ departments: [] }));
+            const box = document.getElementById('departmentsList');
+            box.innerHTML = (r.departments || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-3">No departments yet.</div>'
+                : r.departments.map(d => `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border">
+                        <h4 class="font-bold text-navy">${d.name}</h4>
+                        <p class="text-sm text-slate-500">${d.description || ''}</p>
+                    </div>
+                `).join('');
+        }
+        async function createDepartment(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/departments`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ name: dName.value, description: dDesc.value })
+            });
+            closeModal('deptModal'); e.target.reset(); loadDepartments();
+        }
+
+        // ============ ROLES ============
+        async function loadRoles() {
+            const r = await fetch(`${API_URL}/admin/roles`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ roles: [] }));
+            const tbody = document.getElementById('rolesTableBody');
+            tbody.innerHTML = (r.roles || []).map(role => `
+                <tr class="border-b hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${role.name}</td>
+                    <td class="p-4 text-sm">${role.level}</td>
+                    <td class="p-4 text-sm">${role.level === 1 ? 'Executive' : role.level === 2 ? 'Management' : 'Staff'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ============ PROJECTS ============
+        async function loadProjects() {
+            const r = await fetch(`${API_URL}/admin/projects`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ projects: [] }));
+            const box = document.getElementById('projectsList');
+            box.innerHTML = (r.projects || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No projects yet.</div>'
+                : r.projects.map(p => `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-navy">${p.name}</h4>
+                            <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">${p.status}</span>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-2">${p.description || ''}</p>
+                        <div class="bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="bg-electric h-full" style="width:${p.progress || 0}%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">${p.progress || 0}% complete</p>
+                    </div>
+                `).join('');
+        }
+        async function createProject(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/projects`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ name: pName.value, description: pDesc.value })
+            });
+            closeModal('projectModal'); e.target.reset(); loadProjects();
+        }
+
+        // ============ FINANCIALS ============
+        async function loadFinancials() {
+            const r = await fetch(`${API_URL}/admin/transactions`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ transactions: [] }));
+            const txns = r.transactions || [];
+
+            let revenue = 0, expenses = 0, pending = 0;
+            txns.forEach(t => {
+                if (t.status === 'paid' || t.status === 'approved') {
+                    if (t.type === 'revenue') revenue += Number(t.amount || 0);
+                    if (t.type === 'expense') expenses += Number(t.amount || 0);
                 }
-            } catch (err) {
-                alert('Network error.');
-            } finally {
-                btn.textContent = 'Send Invitation';
-                btn.disabled = false;
-            }
+                if (t.status === 'pending') pending++;
+            });
+
+            document.getElementById('finSummary').innerHTML = `
+                <div class="bg-white p-6 rounded-xl border border-teal-500 border-l-4"><p class="text-sm text-slate-500">Total Revenue</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue)}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-red-500 border-l-4"><p class="text-sm text-slate-500">Total Expenses</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(expenses)}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-green-500 border-l-4"><p class="text-sm text-slate-500">Net Profit</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue - expenses)}</h3></div>
+            `;
+
+            document.getElementById('transactionsTableBody').innerHTML = txns.length === 0
+                ? '<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions.</td></tr>'
+                : txns.map(t => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-3 text-sm"><span class="px-2 py-0.5 rounded text-xs font-semibold ${t.type === 'revenue' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${t.type}</span></td>
+                        <td class="p-3 text-sm font-medium">${fmtMoney(t.amount)}</td>
+                        <td class="p-3 text-sm">${t.category || '—'}</td>
+                        <td class="p-3 text-sm">${t.business_name || '—'}</td>
+                        <td class="p-3 text-sm">${t.status}</td>
+                        <td class="p-3 text-xs text-slate-400">${fmtDate(t.created_at)}</td>
+                    </tr>
+                `).join('');
+        }
+
+        // ============ COMMUNICATIONS ============
+        async function loadAnnouncements() {
+            const r = await fetch(`${API_URL}/admin/announcements`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ announcements: [] }));
+            const box = document.getElementById('announcementsList');
+            box.innerHTML = (r.announcements || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No announcements yet.</div>'
+                : r.announcements.map(a => `
+                    <div class="bg-white p-5 rounded-xl shadow-sm border">
+                        <h4 class="font-bold text-navy">${a.title}</h4>
+                        <p class="text-sm text-slate-600 mt-1">${a.content}</p>
+                        <p class="text-xs text-slate-400 mt-2">${fmtDate(a.created_at)}</p>
+                    </div>
+                `).join('');
+        }
+        async function createAnnouncement(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/announcements`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ title: aTitle.value, content: aContent.value })
+            });
+            closeModal('announcementModal'); e.target.reset(); loadAnnouncements();
+        }
+
+        // ============ REPORTS ============
+        async function loadReports() {
+            const r = await fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(x => x.json()).catch(() => ({}));
+            document.getElementById('reportsGrid').innerHTML = `
+                <div class="bg-white p-6 rounded-xl border border-blue"><p class="text-sm text-slate-500">Active Employees</p><h3 class="text-3xl font-bold text-navy">${r.activeEmployees || 0}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-purple-500"><p class="text-sm text-slate-500">Total Tasks</p><h3 class="text-3xl font-bold text-navy">${r.totalTasks || 0}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-green-500"><p class="text-sm text-slate-500">Active Projects</p><h3 class="text-3xl font-bold text-navy">${r.activeProjects || 0}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-amber-500"><p class="text-sm text-slate-500">Revenue</p><h3 class="text-3xl font-bold text-navy">${fmtMoney(r.totalRevenue || 0)}</h3></div>
+            `;
+        }
+
+        // ============ NOTIFICATIONS ============
+        async function loadNotifications() {
+            const r = await fetch(`${API_URL}/admin/notifications`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ notifications: [] }));
+            const box = document.getElementById('notificationsList');
+            box.innerHTML = (r.notifications || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No notifications.</div>'
+                : r.notifications.map(n => `
+                    <div class="bg-white p-4 rounded-xl border ${n.is_read ? '' : 'border-l-4 border-l-electric'}">
+                        <h4 class="font-bold text-navy text-sm">${n.title}</h4>
+                        <p class="text-sm text-slate-600">${n.message || ''}</p>
+                        <p class="text-xs text-slate-400 mt-1">${fmtDate(n.created_at)}</p>
+                    </div>
+                `).join('');
+        }
+
+        // ============ SETTINGS ============
+        async function loadSettings() {
+            const r = await fetch(`${API_URL}/admin/settings`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ settings: [] }));
+            const box = document.getElementById('settingsList');
+            box.innerHTML = (r.settings || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No settings configured.</div>'
+                : r.settings.map(s => `
+                    <div class="bg-white p-4 rounded-xl border flex justify-between">
+                        <div><strong>${s.key}</strong><br><span class="text-xs text-slate-500">${s.category || 'general'}</span></div>
+                        <span class="text-sm text-slate-600">${s.value || '—'}</span>
+                    </div>
+                `).join('');
         }
 
         async function logout() {
@@ -290,7 +633,7 @@
             window.location.href = 'index.html';
         }
 
-        initDashboard();
+        loadAll();
     </script>
 </body>
 </html>
