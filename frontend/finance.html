@@ -16,16 +16,17 @@
         aside::-webkit-scrollbar { width: 5px; }
         aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
         .view { display: none; }
-        .view.active { display: block; animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .finance-active { background-color: rgba(13, 148, 136, 0.15) !important; color: #0D9488 !important; border-right-color: #0D9488 !important; }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(13, 148, 136, 0.2) !important; color: #2DD4BF !important; border-right: 4px solid #0D9488; font-weight: 600; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.open { display: flex; }
     </style>
 </head>
 <body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
 
     <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
 
-    <!-- FINANCE SIDEBAR -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
         <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
             <span class="text-xl font-bold tracking-widest text-teal">FINANCE</span>
@@ -33,19 +34,19 @@
         </div>
         <div class="flex-1 overflow-y-auto py-4">
             <nav class="space-y-1 text-sm" id="sidebarNav">
-                <a href="#" onclick="switchView('overview', this)" class="flex items-center px-6 py-3 finance-active font-medium transition">Overview</a>
-                <a href="#" onclick="switchView('revenue', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Revenue Management</a>
-                <a href="#" onclick="switchView('expenses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Expenses Management</a>
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-6 py-3 transition">Overview</a>
+                <a href="#" onclick="switchView('revenue', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Revenue</a>
+                <a href="#" onclick="switchView('expenses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Expenses</a>
                 <a href="#" onclick="switchView('cashflow', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Cash Flow</a>
                 <a href="#" onclick="switchView('invoices', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Invoices</a>
                 <a href="#" onclick="switchView('payments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Payments</a>
                 <a href="#" onclick="switchView('payroll', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Payroll</a>
                 <a href="#" onclick="switchView('budgets', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Budgets</a>
                 <a href="#" onclick="switchView('accounts', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Business Accounts</a>
-                <a href="#" onclick="switchView('accounting', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Accounting Records</a>
-                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financial Reports</a>
+                <a href="#" onclick="switchView('accounting', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Accounting</a>
+                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports</a>
                 <a href="#" onclick="switchView('approvals', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Approvals</a>
-                <a href="#" onclick="switchView('audit', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Audit History</a>
+                <a href="#" onclick="switchView('audit', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Audit</a>
             </nav>
         </div>
         <div class="p-4 border-t border-slate-700">
@@ -54,14 +55,13 @@
     </aside>
 
     <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
-        <!-- HEADER -->
         <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
             <div class="flex items-center gap-4">
                 <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
                 <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Finance Overview</h1>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-                <button onclick="window.location.reload()" class="text-slate-400 hover:text-teal transition" title="Refresh Data">
+                <button onclick="loadAll()" class="text-slate-400 hover:text-teal transition" title="Refresh">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                 </button>
                 <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
@@ -69,94 +69,520 @@
                     <span class="hidden sm:inline">Logout</span>
                 </button>
                 <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
-                    <div class="text-right hidden sm:block">
-                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
-                        <p class="text-xs text-slate-500" id="userRole">Finance</p>
-                    </div>
+                    <div class="text-right hidden sm:block"><p class="text-sm font-semibold text-navy" id="userName">Loading...</p><p class="text-xs text-slate-500" id="userRole">Finance</p></div>
                     <div class="w-10 h-10 bg-teal text-white rounded-full flex items-center justify-center font-bold" id="userInitial">F</div>
                 </div>
             </div>
         </header>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-8">
+
             <!-- OVERVIEW -->
             <div id="view-overview" class="view active">
                 <div class="bg-gradient-to-r from-teal to-emerald-600 rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
                     <h2 class="text-xl md:text-2xl font-bold mb-2">Finance Overview</h2>
-                    <p class="text-teal-100 text-sm md:text-base">Monitor revenue, expenses, and company financial health.</p>
+                    <p class="text-teal-100 text-sm">Monitor revenue, expenses, and company financial health.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-teal"><p class="text-sm text-slate-500 font-medium mb-1">Total Revenue</p><h3 class="text-3xl font-bold text-navy" id="finKpiRevenue">KES 0.00</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-red-500"><p class="text-sm text-slate-500 font-medium mb-1">Total Expenses</p><h3 class="text-3xl font-bold text-navy" id="finKpiExpenses">KES 0.00</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-green-500"><p class="text-sm text-slate-500 font-medium mb-1">Net Profit</p><h3 class="text-3xl font-bold text-navy" id="finKpiProfit">KES 0.00</h3></div>
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 border-amber-500"><p class="text-sm text-slate-500 font-medium mb-1">Pending Approvals</p><h3 class="text-3xl font-bold text-navy" id="finKpiApprovals">0</h3></div>
-                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Revenue vs Expenses</h3><canvas id="financeChart" height="120"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100"><h3 class="font-semibold text-navy mb-4">Expense Categories</h3><canvas id="catChart" height="120"></canvas></div>
                 </div>
             </div>
 
-            <!-- PLACEHOLDER VIEWS -->
-            <div id="view-revenue" class="view"><h2 class="text-2xl font-bold text-navy">Revenue Management</h2><p class="text-slate-500 mt-4">Record and track income here.</p></div>
-            <div id="view-expenses" class="view"><h2 class="text-2xl font-bold text-navy">Expenses Management</h2><p class="text-slate-500 mt-4">Record company spending here.</p></div>
-            <div id="view-cashflow" class="view"><h2 class="text-2xl font-bold text-navy">Cash Flow</h2><p class="text-slate-500 mt-4">Track money in and out.</p></div>
-            <div id="view-invoices" class="view"><h2 class="text-2xl font-bold text-navy">Invoices</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-payments" class="view"><h2 class="text-2xl font-bold text-navy">Payments</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-payroll" class="view"><h2 class="text-2xl font-bold text-navy">Payroll</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-budgets" class="view"><h2 class="text-2xl font-bold text-navy">Budgets</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-accounts" class="view"><h2 class="text-2xl font-bold text-navy">Business Accounts</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-accounting" class="view"><h2 class="text-2xl font-bold text-navy">Accounting Records</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-reports" class="view"><h2 class="text-2xl font-bold text-navy">Financial Reports</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-approvals" class="view"><h2 class="text-2xl font-bold text-navy">Approvals</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
-            <div id="view-audit" class="view"><h2 class="text-2xl font-bold text-navy">Audit History</h2><p class="text-slate-500 mt-4">Module under construction.</p></div>
+            <!-- REVENUE -->
+            <div id="view-revenue" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Revenue Management</h2>
+                    <button onclick="openModal('txnModal'); document.getElementById('txnType').value='revenue';" class="bg-teal text-white px-4 py-2 rounded-lg text-sm font-medium">+ Record Revenue</button>
+                </div>
+                <div id="revenueList"></div>
+            </div>
+
+            <!-- EXPENSES -->
+            <div id="view-expenses" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Expenses Management</h2>
+                    <button onclick="openModal('txnModal'); document.getElementById('txnType').value='expense';" class="bg-teal text-white px-4 py-2 rounded-lg text-sm font-medium">+ Record Expense</button>
+                </div>
+                <div id="expensesList"></div>
+            </div>
+
+            <!-- CASH FLOW -->
+            <div id="view-cashflow" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Cash Flow</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" id="cashflowSummary"></div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border"><canvas id="cashflowChart" height="150"></canvas></div>
+            </div>
+
+            <!-- INVOICES -->
+            <div id="view-invoices" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Invoices</h2>
+                    <button onclick="openModal('invoiceModal')" class="bg-teal text-white px-4 py-2 rounded-lg text-sm font-medium">+ New Invoice</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b"><th class="p-3">Number</th><th class="p-3">Client</th><th class="p-3">Amount</th><th class="p-3">Status</th><th class="p-3">Due</th><th class="p-3">Action</th></tr></thead>
+                        <tbody id="invoicesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAYMENTS -->
+            <div id="view-payments" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Payments</h2>
+                <div id="paymentsList" class="space-y-3"></div>
+            </div>
+
+            <!-- PAYROLL -->
+            <div id="view-payroll" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Payroll</h2>
+                <div id="payrollList" class="space-y-3"></div>
+            </div>
+
+            <!-- BUDGETS -->
+            <div id="view-budgets" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Budgets</h2>
+                    <button onclick="openModal('budgetModal')" class="bg-teal text-white px-4 py-2 rounded-lg text-sm font-medium">+ New Budget</button>
+                </div>
+                <div id="budgetsList" class="space-y-3"></div>
+            </div>
+
+            <!-- BUSINESS ACCOUNTS -->
+            <div id="view-accounts" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Business Accounts</h2>
+                <div id="businessAccountsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- ACCOUNTING -->
+            <div id="view-accounting" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Accounting Records</h2>
+                <div class="bg-white rounded-xl shadow-sm border overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b"><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Category</th><th class="p-3">Amount</th><th class="p-3">Status</th></tr></thead>
+                        <tbody id="accountingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div id="view-reports" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Financial Reports</h2>
+                <div id="reportsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- APPROVALS -->
+            <div id="view-approvals" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Approvals</h2>
+                <div id="approvalsList" class="space-y-3"></div>
+            </div>
+
+            <!-- AUDIT -->
+            <div id="view-audit" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Audit History</h2>
+                <div class="bg-white rounded-xl shadow-sm border overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b"><th class="p-3">Action</th><th class="p-3">Entity</th><th class="p-3">Details</th><th class="p-3">Time</th></tr></thead>
+                        <tbody id="auditTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </main>
 
+    <!-- Transaction Modal -->
+    <div id="txnModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">Record Transaction</h3>
+            <form onsubmit="createTransaction(event)" class="space-y-3">
+                <div><label class="block text-sm font-medium mb-1">Type</label>
+                    <select id="txnType" class="w-full border rounded-lg p-2"><option value="revenue">Revenue</option><option value="expense">Expense</option></select>
+                </div>
+                <div><label class="block text-sm font-medium mb-1">Amount (KES)</label><input type="number" step="0.01" id="txnAmount" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Category</label><input id="txnCategory" required class="w-full border rounded-lg p-2" placeholder="e.g., Admissions, Hosting"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="txnDesc" rows="2" class="w-full border rounded-lg p-2"></textarea></div>
+                <div><label class="block text-sm font-medium mb-1">Business</label><input id="txnBusiness" class="w-full border rounded-lg p-2" placeholder="e.g., Nexora Academy"></div>
+                <div><label class="block text-sm font-medium mb-1">Status</label>
+                    <select id="txnStatus" class="w-full border rounded-lg p-2"><option value="pending">Pending</option><option value="paid">Paid</option><option value="approved">Approved</option></select>
+                </div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('txnModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-teal text-white rounded-lg">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Invoice</h3>
+            <form onsubmit="createInvoice(event)" class="space-y-3">
+                <div><label class="block text-sm font-medium mb-1">Client Name</label><input id="invClient" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Client Email</label><input type="email" id="invEmail" class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Amount (KES)</label><input type="number" step="0.01" id="invAmount" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Due Date</label><input type="date" id="invDue" class="w-full border rounded-lg p-2"></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('invoiceModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-teal text-white rounded-lg">Create Invoice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budgetModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Budget</h3>
+            <form onsubmit="createBudget(event)" class="space-y-3">
+                <div><label class="block text-sm font-medium mb-1">Name</label><input id="bgtName" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Amount (KES)</label><input type="number" step="0.01" id="bgtAmount" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Department</label><input id="bgtDept" class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Period</label><input id="bgtPeriod" class="w-full border rounded-lg p-2" placeholder="e.g., Q1 2026"></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('budgetModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-teal text-white rounded-lg">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
-        
+        let cachedTxns = [];
+
         function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
-        
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-GB') : '—'; }
+        function fmtMoney(n) { return 'KES ' + Number(n || 0).toLocaleString(); }
+
         function switchView(viewId, el) {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            const target = document.getElementById('view-' + viewId);
-            if(target) target.classList.add('active');
-            
-            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('finance-active', 'font-medium'); a.classList.add('text-slate-300'); });
-            if(el) { el.classList.remove('text-slate-300'); el.classList.add('finance-active', 'font-medium'); }
-            document.getElementById('pageTitle').textContent = el ? el.innerText : 'Finance';
+            const t = document.getElementById('view-' + viewId);
+            if (t) t.classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
+            if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
             if (window.innerWidth < 768) toggleSidebar();
+            loadSectionData(viewId);
         }
 
-        async function initDashboard() {
+        async function loadSectionData(section) {
             try {
-                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
-                if (!res.ok) throw new Error('Not logged in');
-                const data = await res.json();
-                
-                if (data.user.role !== 'Finance Manager' && data.user.role !== 'Accountant' && data.user.role !== 'CEO') {
-                    window.location.href = 'index.html'; return;
+                if (section === 'revenue') return loadTransactions('revenue');
+                if (section === 'expenses') return loadTransactions('expense');
+                if (section === 'cashflow') return loadCashflow();
+                if (section === 'invoices') return loadInvoices();
+                if (section === 'payments') return loadPayments();
+                if (section === 'payroll') return loadPayroll();
+                if (section === 'budgets') return loadBudgets();
+                if (section === 'accounts') return loadBusinessAccounts();
+                if (section === 'accounting') return loadAccounting();
+                if (section === 'reports') return loadReports();
+                if (section === 'approvals') return loadApprovals();
+                if (section === 'audit') return loadAudit();
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadAll() {
+            try {
+                const me = await fetch(`${API_URL}/auth/me`, { credentials: 'include' }).then(r => r.json());
+                if (me.user) {
+                    document.getElementById('userName').textContent = me.user.email;
+                    document.getElementById('userRole').textContent = me.user.role;
+                    document.getElementById('userInitial').textContent = me.user.email[0].toUpperCase();
                 }
 
-                document.getElementById('userName').textContent = data.user.email;
-                document.getElementById('userRole').textContent = data.user.role;
-                document.getElementById('userInitial').textContent = data.user.email.charAt(0).toUpperCase();
+                const [analytics, txns] = await Promise.all([
+                    fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(r => r.json()).catch(() => ({})),
+                    fetch(`${API_URL}/admin/transactions`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ transactions: [] }))
+                ]);
+                cachedTxns = txns.transactions || [];
 
-                const statsRes = await fetch(`${API_URL}/dashboard/finance-stats`, { credentials: 'include' });
-                if (statsRes.ok) {
-                    const stats = await statsRes.json();
-                    document.getElementById('finKpiRevenue').textContent = `KES ${stats.totalRevenue.toLocaleString()}`;
-                    document.getElementById('finKpiExpenses').textContent = `KES ${stats.totalExpenses.toLocaleString()}`;
-                    document.getElementById('finKpiProfit').textContent = `KES ${stats.netProfit.toLocaleString()}`;
-                    document.getElementById('finKpiApprovals').textContent = stats.pendingApprovals;
-                }
+                let revenue = 0, expenses = 0, pending = 0;
+                cachedTxns.forEach(t => {
+                    if (t.status === 'paid' || t.status === 'approved') {
+                        if (t.type === 'revenue') revenue += Number(t.amount || 0);
+                        if (t.type === 'expense') expenses += Number(t.amount || 0);
+                    }
+                    if (t.status === 'pending') pending++;
+                });
 
+                const kpis = [
+                    { label: 'Total Revenue', value: fmtMoney(revenue), color: 'border-teal' },
+                    { label: 'Total Expenses', value: fmtMoney(expenses), color: 'border-red-500' },
+                    { label: 'Net Profit', value: fmtMoney(revenue - expenses), color: 'border-green-500' },
+                    { label: 'Pending Approvals', value: pending, color: 'border-amber-500' }
+                ];
+                document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 border-l-4 ${k.color}">
+                        <p class="text-sm text-slate-500 font-medium mb-1">${k.label}</p>
+                        <h3 class="text-3xl font-bold text-navy">${k.value}</h3>
+                    </div>
+                `).join('');
+
+                // Revenue vs Expenses Chart
                 new Chart(document.getElementById('financeChart').getContext('2d'), {
                     type: 'bar',
-                    data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Revenue', data: [5000, 7000, 6000, 9000, 8500, 10000], backgroundColor: '#0D9488' }, { label: 'Expenses', data: [2000, 3000, 2500, 4000, 3500, 3000], backgroundColor: '#DC2626' }] },
+                    data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Revenue', data: [5000,7000,6000,9000,8500,10000], backgroundColor: '#0D9488' }, { label: 'Expenses', data: [2000,3000,2500,4000,3500,3000], backgroundColor: '#DC2626' }] },
                     options: { responsive: true }
                 });
-            } catch (err) { window.location.href = 'index.html'; }
+
+                // Expense categories
+                const cats = {};
+                cachedTxns.filter(t => t.type === 'expense').forEach(t => {
+                    const c = t.category || 'Other';
+                    cats[c] = (cats[c] || 0) + Number(t.amount || 0);
+                });
+                const catLabels = Object.keys(cats);
+                new Chart(document.getElementById('catChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: { labels: catLabels.length ? catLabels : ['No expenses'], datasets: [{ data: catLabels.length ? Object.values(cats) : [0], backgroundColor: ['#0D9488','#DC2626','#F59E0B','#2563EB','#7C3AED'], borderWidth: 0 }] },
+                    options: { cutout: '70%' }
+                });
+
+            } catch (e) { console.error(e); }
+        }
+
+        // ============ TRANSACTIONS ============
+        async function loadTransactions(type) {
+            const box = document.getElementById(type === 'revenue' ? 'revenueList' : 'expensesList');
+            const filtered = cachedTxns.filter(t => t.type === type);
+            box.innerHTML = filtered.length === 0
+                ? `<div class="bg-white p-5 rounded-xl border text-slate-500">No ${type} records yet.</div>`
+                : `<div class="space-y-3">` + filtered.map(t => `
+                    <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-navy">${t.category || 'Uncategorized'}</h4>
+                            <p class="text-xs text-slate-500">${t.description || ''} · ${t.business_name || '—'}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold ${t.type === 'revenue' ? 'text-green-700' : 'text-red-700'}">${fmtMoney(t.amount)}</p>
+                            <p class="text-xs text-slate-500">${t.status} · ${fmtDate(t.created_at)}</p>
+                        </div>
+                    </div>
+                `).join('') + `</div>`;
+        }
+        async function createTransaction(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/transactions`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({
+                    type: txnType.value, amount: parseFloat(txnAmount.value),
+                    category: txnCategory.value, description: txnDesc.value,
+                    business_name: txnBusiness.value, status: txnStatus.value
+                })
+            });
+            closeModal('txnModal'); e.target.reset(); loadAll();
+        }
+
+        // ============ CASHFLOW ============
+        async function loadCashflow() {
+            let revenue = 0, expenses = 0;
+            cachedTxns.filter(t => t.status === 'paid' || t.status === 'approved').forEach(t => {
+                if (t.type === 'revenue') revenue += Number(t.amount || 0);
+                if (t.type === 'expense') expenses += Number(t.amount || 0);
+            });
+            document.getElementById('cashflowSummary').innerHTML = `
+                <div class="bg-white p-6 rounded-xl border border-teal border-l-4"><p class="text-sm text-slate-500">Cash In</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue)}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-red-500 border-l-4"><p class="text-sm text-slate-500">Cash Out</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(expenses)}</h3></div>
+                <div class="bg-white p-6 rounded-xl border border-green-500 border-l-4"><p class="text-sm text-slate-500">Balance</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue - expenses)}</h3></div>
+            `;
+            new Chart(document.getElementById('cashflowChart').getContext('2d'), {
+                type: 'line',
+                data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Net Cash Flow', data: [3000,4000,3500,5000,5000,7000], borderColor: '#0D9488', backgroundColor: 'rgba(13,148,136,0.1)', fill: true, tension: 0.4 }] },
+                options: { responsive: true }
+            });
+        }
+
+        // ============ INVOICES ============
+        async function loadInvoices() {
+            const r = await fetch(`${API_URL}/admin/invoices`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ invoices: [] }));
+            const tbody = document.getElementById('invoicesTableBody');
+            tbody.innerHTML = (r.invoices || []).length === 0
+                ? '<tr><td colspan="6" class="p-4 text-center text-slate-500">No invoices yet.</td></tr>'
+                : r.invoices.map(inv => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-3 font-medium">${inv.invoice_number}</td>
+                        <td class="p-3">${inv.client_name}</td>
+                        <td class="p-3">${fmtMoney(inv.amount)}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 text-xs font-semibold rounded ${inv.status === 'paid' ? 'bg-green-100 text-green-700' : inv.status === 'overdue' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${inv.status}</span></td>
+                        <td class="p-3 text-xs">${fmtDate(inv.due_date)}</td>
+                        <td class="p-3">
+                            ${inv.status !== 'paid' ? `<button onclick="markInvoicePaid('${inv.id}')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Mark Paid</button>` : '✓'}
+                        </td>
+                    </tr>
+                `).join('');
+        }
+        async function createInvoice(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/invoices`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ client_name: invClient.value, client_email: invEmail.value, amount: parseFloat(invAmount.value), due_date: invDue.value || null })
+            });
+            closeModal('invoiceModal'); e.target.reset(); loadInvoices();
+        }
+        async function markInvoicePaid(id) {
+            await fetch(`${API_URL}/admin/invoices/${id}`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ status: 'paid' })
+            });
+            loadInvoices();
+        }
+
+        // ============ PAYMENTS ============
+        async function loadPayments() {
+            const paid = cachedTxns.filter(t => t.status === 'paid');
+            const box = document.getElementById('paymentsList');
+            box.innerHTML = paid.length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No payments recorded.</div>'
+                : paid.map(t => `
+                    <div class="bg-white p-4 rounded-xl border flex justify-between">
+                        <div><strong>${t.category}</strong><br><span class="text-xs text-slate-500">${t.business_name || '—'}</span></div>
+                        <p class="font-bold">${fmtMoney(t.amount)}</p>
+                    </div>
+                `).join('');
+        }
+
+        // ============ PAYROLL ============
+        async function loadPayroll() {
+            const r = await fetch(`${API_URL}/admin/payroll`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ payroll: [] }));
+            const box = document.getElementById('payrollList');
+            box.innerHTML = (r.payroll || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No payroll records yet.</div>'
+                : r.payroll.map(p => `
+                    <div class="bg-white p-4 rounded-xl border flex justify-between">
+                        <div><strong>${p.month}</strong><br><span class="text-xs text-slate-500">${p.employee_id?.substring(0,8)}</span></div>
+                        <div class="text-right"><p class="font-bold">${fmtMoney(p.net_salary)}</p><p class="text-xs">${p.status}</p></div>
+                    </div>
+                `).join('');
+        }
+
+        // ============ BUDGETS ============
+        async function loadBudgets() {
+            const r = await fetch(`${API_URL}/admin/budgets`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ budgets: [] }));
+            const box = document.getElementById('budgetsList');
+            box.innerHTML = (r.budgets || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No budgets yet.</div>'
+                : r.budgets.map(b => {
+                    const pct = b.amount > 0 ? Math.round((b.spent / b.amount) * 100) : 0;
+                    return `
+                    <div class="bg-white p-5 rounded-xl border">
+                        <div class="flex justify-between mb-2"><h4 class="font-bold text-navy">${b.name}</h4><span class="text-sm">${fmtMoney(b.spent)} / ${fmtMoney(b.amount)}</span></div>
+                        <div class="bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="${pct > 90 ? 'bg-red-600' : 'bg-teal'} h-full" style="width:${Math.min(pct,100)}%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">${b.period || ''} · ${pct}% used</p>
+                    </div>`;
+                }).join('');
+        }
+        async function createBudget(e) {
+            e.preventDefault();
+            await fetch(`${API_URL}/admin/budgets`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ name: bgtName.value, amount: parseFloat(bgtAmount.value), department: bgtDept.value, period: bgtPeriod.value })
+            });
+            closeModal('budgetModal'); e.target.reset(); loadBudgets();
+        }
+
+        // ============ BUSINESS ACCOUNTS ============
+        async function loadBusinessAccounts() {
+            const [biz, txns] = await Promise.all([
+                fetch(`${API_URL}/admin/businesses`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ businesses: [] })),
+                Promise.resolve({ transactions: cachedTxns })
+            ]);
+            const bizStats = {};
+            txns.transactions.forEach(t => {
+                const b = t.business_name || 'Unassigned';
+                if (!bizStats[b]) bizStats[b] = { revenue: 0, expenses: 0 };
+                if (t.status === 'paid' || t.status === 'approved') {
+                    if (t.type === 'revenue') bizStats[b].revenue += Number(t.amount || 0);
+                    if (t.type === 'expense') bizStats[b].expenses += Number(t.amount || 0);
+                }
+            });
+            const box = document.getElementById('businessAccountsList');
+            box.innerHTML = (biz.businesses || []).length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-3">No businesses registered.</div>'
+                : biz.businesses.map(b => {
+                    const stat = bizStats[b.name] || { revenue: 0, expenses: 0 };
+                    return `
+                    <div class="bg-white p-5 rounded-xl border">
+                        <h4 class="font-bold text-navy mb-3">${b.name}</h4>
+                        <div class="space-y-1 text-sm">
+                            <p>Revenue: <span class="text-green-700 font-semibold">${fmtMoney(stat.revenue)}</span></p>
+                            <p>Expenses: <span class="text-red-700 font-semibold">${fmtMoney(stat.expenses)}</span></p>
+                            <p>Net: <span class="font-bold">${fmtMoney(stat.revenue - stat.expenses)}</span></p>
+                        </div>
+                    </div>`;
+                }).join('');
+        }
+
+        // ============ ACCOUNTING ============
+        async function loadAccounting() {
+            const tbody = document.getElementById('accountingTableBody');
+            tbody.innerHTML = cachedTxns.length === 0
+                ? '<tr><td colspan="5" class="p-4 text-center text-slate-500">No records.</td></tr>'
+                : cachedTxns.map(t => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-3 text-xs">${fmtDate(t.created_at)}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 text-xs rounded ${t.type === 'revenue' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${t.type}</span></td>
+                        <td class="p-3">${t.category || '—'}</td>
+                        <td class="p-3 font-medium">${fmtMoney(t.amount)}</td>
+                        <td class="p-3">${t.status}</td>
+                    </tr>
+                `).join('');
+        }
+
+        // ============ REPORTS ============
+        async function loadReports() {
+            const r = await fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(x => x.json()).catch(() => ({}));
+            document.getElementById('reportsList').innerHTML = `
+                <div class="bg-white p-6 rounded-xl border"><p class="text-sm text-slate-500">Total Revenue</p><h3 class="text-2xl font-bold">${fmtMoney(r.totalRevenue || 0)}</h3></div>
+                <div class="bg-white p-6 rounded-xl border"><p class="text-sm text-slate-500">Unpaid Invoices</p><h3 class="text-2xl font-bold">${r.unpaidInvoices || 0}</h3></div>
+                <div class="bg-white p-6 rounded-xl border"><p class="text-sm text-slate-500">Active Employees</p><h3 class="text-2xl font-bold">${r.activeEmployees || 0}</h3></div>
+            `;
+        }
+
+        // ============ APPROVALS ============
+        async function loadApprovals() {
+            const pending = cachedTxns.filter(t => t.status === 'pending');
+            const box = document.getElementById('approvalsList');
+            box.innerHTML = pending.length === 0
+                ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No pending approvals.</div>'
+                : pending.map(t => `
+                    <div class="bg-white p-4 rounded-xl border flex justify-between items-center">
+                        <div><strong>${t.category}</strong><br><span class="text-xs text-slate-500">${fmtMoney(t.amount)}</span></div>
+                        <div class="flex gap-2">
+                            <button onclick="approveTxn('${t.id}','approved')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                            <button onclick="approveTxn('${t.id}','rejected')" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Reject</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+        async function approveTxn(id, status) {
+            await fetch(`${API_URL}/admin/transactions/${id}`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ status })
+            });
+            loadAll(); loadApprovals();
+        }
+
+        // ============ AUDIT ============
+        async function loadAudit() {
+            const r = await fetch(`${API_URL}/admin/audit-logs`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ logs: [] }));
+            const tbody = document.getElementById('auditTableBody');
+            tbody.innerHTML = (r.logs || []).length === 0
+                ? '<tr><td colspan="4" class="p-4 text-center text-slate-500">No audit logs.</td></tr>'
+                : r.logs.slice(0, 50).map(l => `
+                    <tr class="border-b hover:bg-slate-50">
+                        <td class="p-3 text-xs font-medium">${l.action}</td>
+                        <td class="p-3 text-xs">${l.entity_type || '—'}</td>
+                        <td class="p-3 text-xs text-slate-500">${JSON.stringify(l.details || {}).substring(0, 50)}</td>
+                        <td class="p-3 text-xs text-slate-400">${fmtDate(l.created_at)}</td>
+                    </tr>
+                `).join('');
         }
 
         async function logout() {
@@ -164,7 +590,7 @@
             window.location.href = 'index.html';
         }
 
-        initDashboard();
+        loadAll();
     </script>
 </body>
 </html>
