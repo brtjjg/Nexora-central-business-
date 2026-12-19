@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Department Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', blue: '#2563EB', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(37, 99, 235, 0.2) !important; color: #60A5FA !important; border-right: 4px solid #2563EB; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-5 border-b border-slate-700">
+            <div>
+                <span class="text-lg font-bold tracking-widest">NEXORA</span>
+                <span class="block text-[10px] text-blue-400 tracking-widest uppercase">Manager</span>
+            </div>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4 text-sm">
+            <nav class="space-y-1" id="sidebarNav">
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-5 py-2.5 transition"><span class="mr-3">📊</span> Overview</a>
+                <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📋</span> Team Tasks</a>
+                <a href="#" onclick="switchView('team', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">👥</span> My Team</a>
+                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📁</span> Projects</a>
+                <a href="#" onclick="switchView('approvals', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">✅</span> Approvals</a>
+                <a href="#" onclick="switchView('attendance', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⏱️</span> Team Attendance</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Manager Overview</h1>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="loadAll()" class="text-slate-400 hover:text-blue transition" title="Refresh">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                        <p class="text-xs text-slate-500" id="userRole">Manager</p>
+                    </div>
+                    <div class="w-10 h-10 bg-blue text-white rounded-full flex items-center justify-center font-bold" id="userInitial">M</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            <div id="view-overview" class="view active">
+                <div class="bg-gradient-to-r from-navy to-blue rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
+                    <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">Manager</span>!</h2>
+                    <p class="text-blue-100 text-sm">Manage your team's work and approvals.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Task Status Breakdown</h3>
+                        <canvas id="taskChart" height="150"></canvas>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Recent Team Activity</h3>
+                        <div id="activityList" class="text-sm text-slate-500">No recent activity.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-tasks" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Team Tasks</h2>
+                    <button onclick="document.getElementById('newTaskModal').classList.remove('hidden')" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ Assign Task</button>
+                </div>
+                <div id="tasksList" class="space-y-3"></div>
+            </div>
+
+            <div id="view-team" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Team</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Status</th></tr></thead>
+                        <tbody id="teamTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-projects" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Team Projects</h2>
+                <div id="projectsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div id="view-approvals" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Pending Approvals</h2>
+                <div id="approvalsList" class="space-y-3"></div>
+            </div>
+
+            <div id="view-attendance" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Team Attendance</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b border-slate-200"><th class="p-3">Employee</th><th class="p-3">Date</th><th class="p-3">Clock In</th><th class="p-3">Clock Out</th><th class="p-3">Status</th></tr></thead>
+                        <tbody id="attendanceTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- NEW TASK MODAL -->
+    <div id="newTaskModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">Assign New Task</h3>
+            <form onsubmit="createTask(event)" class="space-y-3">
+                <div><label class="block text-sm font-medium mb-1">Title</label><input id="taskTitle" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Description</label><textarea id="taskDesc" rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                <div><label class="block text-sm font-medium mb-1">Assign to</label><select id="taskAssignee" required class="w-full border rounded-lg p-2"></select></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="block text-sm font-medium mb-1">Priority</label>
+                        <select id="taskPriority" class="w-full border rounded-lg p-2"><option>low</option><option selected>medium</option><option>high</option><option>urgent</option></select>
+                    </div>
+                    <div><label class="block text-sm font-medium mb-1">Deadline</label><input type="date" id="taskDeadline" class="w-full border rounded-lg p-2"></div>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('newTaskModal').classList.add('hidden')" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue text-white rounded-lg hover:bg-blue-700">Assign Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        let allEmployees = [];
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+
+        function switchView(id, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const t = document.getElementById('view-' + id);
+            if (t) t.classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
+            if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        async function loadAll() {
+            try {
+                const [me, tasks, employees, projects, leaves, attendance] = await Promise.all([
+                    fetch(`${API_URL}/auth/me`, { credentials: 'include' }).then(r => r.json()),
+                    fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ tasks: [] })),
+                    fetch(`${API_URL}/employees`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ employees: [] })),
+                    fetch(`${API_URL}/admin/projects`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ projects: [] })),
+                    fetch(`${API_URL}/admin/leave`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ leaves: [] })),
+                    fetch(`${API_URL}/admin/attendance`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ attendance: [] }))
+                ]);
+
+                allEmployees = employees.employees || [];
+
+                if (me.user) {
+                    document.getElementById('userName').textContent = me.user.email;
+                    document.getElementById('userRole').textContent = me.user.role;
+                    document.getElementById('userInitial').textContent = me.user.email[0].toUpperCase();
+                    document.getElementById('welcomeName').textContent = me.user.email.split('@')[0];
+                }
+
+                // KPIs
+                const taskStats = {
+                    pending: (tasks.tasks || []).filter(t => t.status === 'pending').length,
+                    inProgress: (tasks.tasks || []).filter(t => t.status === 'in_progress').length,
+                    completed: (tasks.tasks || []).filter(t => ['completed', 'approved'].includes(t.status)).length
+                };
+                const kpis = [
+                    { label: 'Total Tasks', value: (tasks.tasks || []).length, color: 'border-blue' },
+                    { label: 'In Progress', value: taskStats.inProgress, color: 'border-amber-500' },
+                    { label: 'Team Members', value: allEmployees.filter(e => e.status === 'active').length, color: 'border-green-600' },
+                    { label: 'Pending Approvals', value: (leaves.leaves || []).filter(l => l.status === 'pending').length, color: 'border-red-500' }
+                ];
+                document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 ${k.color}">
+                        <p class="text-sm text-slate-500 font-medium mb-1">${k.label}</p>
+                        <h3 class="text-3xl font-bold text-navy">${k.value}</h3>
+                    </div>
+                `).join('');
+
+                // Tasks list
+                document.getElementById('tasksList').innerHTML = (tasks.tasks || []).length === 0
+                    ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No tasks yet.</div>'
+                    : tasks.tasks.map(t => `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">${t.title}</h4>
+                                <p class="text-xs text-slate-500">${t.priority} · ${t.status}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                ${t.status === 'pending' ? `<button onclick="updateTask('${t.id}','in_progress')" class="bg-amber-500 text-white px-3 py-1 rounded text-xs">Start</button>` : ''}
+                                ${t.status === 'in_progress' ? `<button onclick="updateTask('${t.id}','completed')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Complete</button>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+
+                // Team table
+                const team = allEmployees.filter(e => e.status === 'active' && e.role_name !== 'CEO');
+                document.getElementById('teamTableBody').innerHTML = team.length === 0
+                    ? '<tr><td colspan="3" class="p-4 text-center text-slate-500">No team members.</td></tr>'
+                    : team.map(t => `
+                        <tr class="border-b hover:bg-slate-50">
+                            <td class="p-4 font-medium text-navy">${t.full_name}</td>
+                            <td class="p-4 text-sm text-slate-600">${t.email}</td>
+                            <td class="p-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-700">${t.status.toUpperCase()}</span></td>
+                        </tr>
+                    `).join('');
+
+                // Projects
+                document.getElementById('projectsList').innerHTML = (projects.projects || []).length === 0
+                    ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-2">No projects.</div>'
+                    : projects.projects.map(p => `
+                        <div class="bg-white p-5 rounded-xl shadow-sm border">
+                            <div class="flex justify-between mb-2">
+                                <h4 class="font-bold text-navy">${p.name}</h4>
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">${p.status}</span>
+                            </div>
+                            <div class="bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue h-full" style="width:${p.progress || 0}%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">${p.progress || 0}%</p>
+                        </div>
+                    `).join('');
+
+                // Approvals (leaves)
+                const pendingLeaves = (leaves.leaves || []).filter(l => l.status === 'pending');
+                document.getElementById('approvalsList').innerHTML = pendingLeaves.length === 0
+                    ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No pending approvals.</div>'
+                    : pendingLeaves.map(l => `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">${l.leave_type} · ${l.start_date} → ${l.end_date}</h4>
+                                <p class="text-xs text-slate-500">${l.reason || ''}</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="reviewLeave('${l.id}','approved')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                                <button onclick="reviewLeave('${l.id}','rejected')" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Reject</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                // Attendance
+                document.getElementById('attendanceTableBody').innerHTML = (attendance.attendance || []).length === 0
+                    ? '<tr><td colspan="5" class="p-4 text-center text-slate-500">No attendance records.</td></tr>'
+                    : attendance.attendance.slice(0, 50).map(a => `
+                        <tr class="border-b hover:bg-slate-50">
+                            <td class="p-3 font-medium text-navy">${a.employee_id?.substring(0, 8) || '—'}</td>
+                            <td class="p-3 text-sm">${a.work_date}</td>
+                            <td class="p-3 text-sm">${a.clock_in ? new Date(a.clock_in).toLocaleTimeString() : '—'}</td>
+                            <td class="p-3 text-sm">${a.clock_out ? new Date(a.clock_out).toLocaleTimeString() : '—'}</td>
+                            <td class="p-3 text-sm">${a.status}</td>
+                        </tr>
+                    `).join('');
+
+                // Assignee dropdown
+                document.getElementById('taskAssignee').innerHTML = allEmployees
+                    .filter(e => e.status === 'active')
+                    .map(e => `<option value="${e.id}">${e.full_name} (${e.email})</option>`)
+                    .join('');
+
+                // Task Chart
+                new Chart(document.getElementById('taskChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Pending','In Progress','Completed'],
+                        datasets: [{ data: [taskStats.pending, taskStats.inProgress, taskStats.completed], backgroundColor: ['#D97706','#2563EB','#16A34A'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, cutout: '70%' }
+                });
+
+            } catch (e) { console.error(e); }
+        }
+
+        async function createTask(e) {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_URL}/admin/tasks`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        title: document.getElementById('taskTitle').value,
+                        description: document.getElementById('taskDesc').value,
+                        assigned_to: document.getElementById('taskAssignee').value,
+                        priority: document.getElementById('taskPriority').value,
+                        deadline: document.getElementById('taskDeadline').value || null
+                    })
+                });
+                if (res.ok) {
+                    alert('Task assigned!');
+                    document.getElementById('newTaskModal').classList.add('hidden');
+                    e.target.reset();
+                    loadAll();
+                } else { alert('Failed to create task'); }
+            } catch (err) { alert('Network error'); }
+        }
+
+        async function updateTask(id, status) {
+            try {
+                await fetch(`${API_URL}/admin/tasks/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ status })
+                });
+                loadAll();
+            } catch (e) {}
+        }
+
+        async function reviewLeave(id, status) {
+            try {
+                await fetch(`${API_URL}/admin/leave/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ status })
+                });
+                loadAll();
+            } catch (e) {}
+        }
+
+        async function logout() {
+            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
+            window.location.href = 'index.html';
+        }
+
+        loadAll();
+    </script>
+</body>
+</html>
