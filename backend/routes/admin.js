@@ -303,7 +303,7 @@ router.post('/announcements', requireRole('CEO','HR Manager','Director'), async 
 });
 
 // ============================================================
-// MESSAGES (📧 emails recipient)
+// MESSAGES (📧 emails recipient) — FIXED: accepts email OR UUID
 // ============================================================
 router.get('/messages', requireAuth, async (req, res) => {
     try {
@@ -318,17 +318,51 @@ router.get('/messages', requireAuth, async (req, res) => {
 router.post('/messages', requireAuth, async (req, res) => {
     try {
         const me = await getEmployeeByEmail(req.user.email);
-        const { recipient_id, subject, body } = req.body;
+        if (!me) return res.status(404).json({ error: 'Sender not found' });
 
+        const { recipient_id, recipient_email, subject, body } = req.body;
+
+        // Resolve recipient — accept either UUID or email
+        let resolvedId = null;
+        let recipient = null;
+
+        const emailCandidate = recipient_email
+            || (recipient_id && typeof recipient_id === 'string' && recipient_id.includes('@') ? recipient_id : null);
+
+        if (emailCandidate) {
+            const { data, error: lookupErr } = await supabase.from('employees')
+                .select('id, email, full_name')
+                .ilike('email', emailCandidate.trim())
+                .single();
+            if (lookupErr || !data) {
+                return res.status(404).json({ error: `No employee found with email: ${emailCandidate}` });
+            }
+            recipient = data;
+            resolvedId = data.id;
+        } else if (recipient_id) {
+            const { data } = await supabase.from('employees')
+                .select('id, email, full_name')
+                .eq('id', recipient_id)
+                .single();
+            if (!data) return res.status(404).json({ error: 'Recipient UUID not found' });
+            recipient = data;
+            resolvedId = data.id;
+        } else {
+            return res.status(400).json({ error: 'recipient_id or recipient_email is required' });
+        }
+
+        // Insert the message (using the resolved UUID)
         const { data: message, error } = await supabase.from('messages').insert([{
-            sender_id: me.id, recipient_id, subject, body
+            sender_id: me.id,
+            recipient_id: resolvedId,
+            subject: subject || '(no subject)',
+            body
         }]).select().single();
         if (error) throw error;
 
-        try {
-            const { data: recipient } = await supabase.from('employees')
-                .select('email, full_name').eq('id', recipient_id).single();
-            if (recipient?.email) {
+        // Email notification to recipient
+        if (recipient?.email) {
+            try {
                 await sendBrevoEmail({
                     to: { email: recipient.email, name: recipient.full_name },
                     subject: `NEXORA Message: ${subject || '(no subject)'}`,
@@ -352,15 +386,20 @@ router.post('/messages', requireAuth, async (req, res) => {
                         </div>
                     `
                 });
+            } catch (emailErr) {
+                console.error('Message email failed:', emailErr.message);
             }
-        } catch (e) { console.error('Message email failed:', e.message); }
+        }
 
         res.status(201).json({ message });
-    } catch (e) { res.status(500).json({ error: e.message }); }
+    } catch (e) {
+        console.error('Message send error:', e);
+        res.status(500).json({ error: e.message || 'Failed to send message' });
+    }
 });
 
 // ============================================================
-// TRANSACTIONS (📧 emails creator on status change)
+// TRANSACTIONS
 // ============================================================
 router.get('/transactions', requireRole('CEO','Finance Manager','Accountant'), async (req, res) => {
     try {
@@ -424,7 +463,7 @@ router.patch('/transactions/:id', requireRole('CEO','Finance Manager','Accountan
 });
 
 // ============================================================
-// BUDGETS / INVOICES (📧 invoice emails client)
+// BUDGETS / INVOICES
 // ============================================================
 router.get('/budgets', requireRole('CEO','Finance Manager'), async (req, res) => {
     try {
