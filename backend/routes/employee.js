@@ -26,48 +26,17 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
     const apiKey = process.env.BREVO_API_KEY;
     const senderEmail = process.env.BREVO_SENDER_EMAIL;
     const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
-
-    if (!apiKey) throw new Error('BREVO_API_KEY is missing');
-    if (!senderEmail) throw new Error('BREVO_SENDER_EMAIL is missing');
-
-    let recipients;
-    if (Array.isArray(to)) {
-        recipients = to.map(r => typeof r === 'string' ? { email: r } : { email: r.email, name: r.name });
-    } else if (typeof to === 'string') {
-        recipients = [{ email: to }];
-    } else if (to && to.email) {
-        recipients = [{ email: to.email, name: to.name }];
-    } else {
-        throw new Error('Invalid recipient');
-    }
-
-    for (const r of recipients) {
-        if (!r.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) {
-            throw new Error(`Invalid email: ${r.email}`);
-        }
-    }
-
+    if (!apiKey) throw new Error('BREVO_API_KEY missing');
+    if (!senderEmail) throw new Error('BREVO_SENDER_EMAIL missing');
+    let recipients = Array.isArray(to) ? to.map(r => typeof r === 'string' ? { email: r } : { email: r.email, name: r.name })
+        : typeof to === 'string' ? [{ email: to }] : [{ email: to.email, name: to.name }];
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
-        headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-            'api-key': apiKey
-        },
-        body: JSON.stringify({
-            sender: { name: senderName, email: senderEmail },
-            to: recipients,
-            subject,
-            htmlContent
-        })
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': apiKey },
+        body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: recipients, subject, htmlContent })
     });
-
-    if (!res.ok) {
-        let errBody = null;
-        try { errBody = await res.json(); } catch (e) {}
-        throw new Error(errBody?.message || `Brevo error ${res.status}`);
-    }
-    try { return await res.json(); } catch (e) { return { ok: true }; }
+    if (!res.ok) { let e = null; try { e = await res.json(); } catch (_) {} throw new Error(e?.message || `Brevo error ${res.status}`); }
+    return res.json();
 }
 
 // ============================================================
@@ -100,7 +69,6 @@ router.get('/overview', requireAuth, async (req, res) => {
 
         if (empErr || !emp) return res.status(404).json({ error: 'Employee record not found' });
 
-        // Tasks
         let tasks = [];
         try {
             const { data } = await supabase.from('tasks').select('*')
@@ -108,7 +76,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             if (data) tasks = data;
         } catch (e) {}
 
-        // Today's attendance
         const today = new Date().toISOString().split('T')[0];
         let todayAttendance = null;
         try {
@@ -117,7 +84,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             if (data) todayAttendance = data;
         } catch (e) {}
 
-        // Attendance count for month
         let attendanceCount = 0;
         try {
             const startOfMonth = new Date();
@@ -127,7 +93,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             attendanceCount = count || 0;
         } catch (e) {}
 
-        // Leave requests
         let leaves = [];
         try {
             const { data } = await supabase.from('leave_requests').select('*')
@@ -135,7 +100,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             if (data) leaves = data;
         } catch (e) {}
 
-        // Support tickets
         let tickets = [];
         try {
             const { data } = await supabase.from('support_tickets').select('*')
@@ -143,7 +107,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             if (data) tickets = data;
         } catch (e) {}
 
-        // Announcements
         let announcements = [];
         try {
             const { data } = await supabase.from('announcements').select('*')
@@ -151,7 +114,6 @@ router.get('/overview', requireAuth, async (req, res) => {
             if (data) announcements = data;
         } catch (e) {}
 
-        // Documents (contract)
         let documents = [];
         if (emp.contract_pdf_url || emp.contract_reference) {
             documents.push({
@@ -236,11 +198,10 @@ router.post('/attendance/clock', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/employee/leave (📧 Email HR on submission)
+// POST /api/employee/leave (📧 emails HR on submission)
 // ============================================================
 router.post('/leave', requireAuth, async (req, res) => {
     const { leave_type, start_date, end_date, reason } = req.body;
-
     try {
         const emp = await getEmployeeByEmail(req.user.email);
         if (!emp) return res.status(404).json({ error: 'Employee not found' });
@@ -250,7 +211,6 @@ router.post('/leave', requireAuth, async (req, res) => {
             .select().single();
         if (error) throw error;
 
-        // 📧 Notify HR team
         try {
             const hrTeam = await getHRTeam();
             for (const hr of hrTeam) {
@@ -292,11 +252,10 @@ router.post('/leave', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/employee/support (📧 Email HR on submission)
+// POST /api/employee/support (📧 emails HR on submission)
 // ============================================================
 router.post('/support', requireAuth, async (req, res) => {
     const { category, subject, description } = req.body;
-
     try {
         const emp = await getEmployeeByEmail(req.user.email);
         if (!emp) return res.status(404).json({ error: 'Employee not found' });
@@ -307,7 +266,6 @@ router.post('/support', requireAuth, async (req, res) => {
         }]).select().single();
         if (error) throw error;
 
-        // 📧 Notify HR team
         try {
             const hrTeam = await getHRTeam();
             for (const hr of hrTeam) {
@@ -348,17 +306,15 @@ router.post('/support', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/employee/tasks/:id/status (📧 Email manager on completion)
+// POST /api/employee/tasks/:id/status (📧 emails manager on update)
 // ============================================================
 router.post('/tasks/:id/status', requireAuth, async (req, res) => {
     const { id } = req.params;
     const { status } = req.body;
-
     try {
         const { data, error } = await supabase.from('tasks').update({ status }).eq('id', id).select().single();
         if (error) throw error;
 
-        // 📧 Notify task creator when submitted / completed
         if (['submitted', 'completed', 'in_review'].includes(status) && data?.assigned_by) {
             try {
                 const me = await getEmployeeByEmail(req.user.email);
