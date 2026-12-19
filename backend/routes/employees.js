@@ -14,7 +14,6 @@ const requireAdmin = (req, res, next) => {
     if (!token) return res.status(401).json({ error: 'Unauthorized' });
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        // Level 1 = CEO, Level 2 = Manager. Level 3 = Employee (no admin access)
         if (decoded.roleLevel > 2) return res.status(403).json({ error: 'Admin access required' });
         req.user = decoded;
         next();
@@ -24,7 +23,48 @@ const requireAdmin = (req, res, next) => {
 };
 
 // ============================================================
-// GET /api/employees - List all employees (Admin only)
+// BREVO EMAIL HELPER — properly surfaces errors
+// ============================================================
+async function sendBrevoEmail({ to, subject, htmlContent }) {
+    const apiKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.BREVO_SENDER_EMAIL;
+    const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
+
+    if (!apiKey) {
+        throw new Error('BREVO_API_KEY is missing on server');
+    }
+    if (!senderEmail) {
+        throw new Error('BREVO_SENDER_EMAIL is missing on server');
+    }
+
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'api-key': apiKey
+        },
+        body: JSON.stringify({
+            sender: { name: senderName, email: senderEmail },
+            to: Array.isArray(to) ? to : [{ email: to }],
+            subject,
+            htmlContent
+        })
+    });
+
+    if (!res.ok) {
+        let errBody = null;
+        try { errBody = await res.json(); } catch (e) {}
+        const msg = errBody?.message || errBody?.error || `Brevo rejected the request (HTTP ${res.status})`;
+        console.error('[Brevo Error]', errBody || msg);
+        throw new Error(msg);
+    }
+
+    try { return await res.json(); } catch (e) { return { ok: true }; }
+}
+
+// ============================================================
+// GET /api/employees - List all employees
 // ============================================================
 router.get('/', requireAdmin, async (req, res) => {
     try {
@@ -46,21 +86,17 @@ router.get('/', requireAdmin, async (req, res) => {
 // ============================================================
 router.post('/invite', requireAdmin, async (req, res) => {
     const { full_name, email, role_id } = req.body;
-
     if (!full_name || !email) {
         return res.status(400).json({ error: 'Name and email are required' });
     }
 
     try {
-        // 1. Auto-Authorize Email so they can log in
         await supabase
             .from('authorized_emails')
             .upsert({ email: email, is_active: true }, { onConflict: 'email' });
 
-        // 2. Clear old invites for this email
         await supabase.from('invitations').delete().eq('email', email);
 
-        // 3. Generate NEW Invitation Token
         const { data: invite, error: inviteError } = await supabase
             .from('invitations')
             .insert([{ email }])
@@ -69,7 +105,6 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (inviteError) throw inviteError;
 
-        // 4. Create or Update Employee Record
         const { data: employee, error: empError } = await supabase
             .from('employees')
             .upsert([{
@@ -83,15 +118,10 @@ router.post('/invite', requireAdmin, async (req, res) => {
 
         if (empError) throw empError;
 
-        // 5. Send Onboarding Invitation Email via Brevo
         const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
-        const brevoApiKey = process.env.BREVO_API_KEY;
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
 
-        const emailData = {
-            sender: { name: senderName, email: senderEmail },
-            to: [{ email: email, name: full_name }],
+        await sendBrevoEmail({
+            to: { email, name: full_name },
             subject: 'Action Required: Complete Your NEXORA Employee Onboarding',
             htmlContent: `
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
@@ -102,7 +132,7 @@ router.post('/invite', requireAdmin, async (req, res) => {
                     <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                         <h2 style="color: #101E38; margin-top: 0;">Welcome to the team, ${full_name}!</h2>
                         <p style="color: #475569; line-height: 1.6;">
-                            Your employee profile has been created in the Nexora Central Business system. To access your workspace and complete your registration, please click the secure button below.
+                            Your employee profile has been created in the Nexora Central Business system. Click the button below to complete your onboarding.
                         </p>
                         <div style="text-align: center; margin: 35px 0;">
                             <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
@@ -110,40 +140,23 @@ router.post('/invite', requireAdmin, async (req, res) => {
                             </a>
                         </div>
                         <p style="color: #64748b; font-size: 14px; line-height: 1.6;">
-                            <strong>Important:</strong> This secure link expires in 48 hours. You will be required to set up your profile, provide emergency contacts, and digitally sign the company declaration.
+                            <strong>Important:</strong> This secure link expires in 48 hours.
                         </p>
                         <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
                         <p style="color: #64748b; font-size: 13px; margin: 0; line-height: 1.5;">
                             Best regards,<br>
-                            <strong style="color: #101E38;">Nexora Human Resources</strong><br>
-                            Nexora Central Business
+                            <strong style="color: #101E38;">Nexora Human Resources</strong>
                         </p>
                     </div>
                 </div>
             `
-        };
-
-        const brevoRes = await fetch('https://api.brevo.com/v3/smtp/email', {
-            method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-                'api-key': brevoApiKey
-            },
-            body: JSON.stringify(emailData)
         });
-
-        if (!brevoRes.ok) {
-            const brevoError = await brevoRes.json();
-            console.error("Brevo API Error:", brevoError);
-            throw new Error('Brevo failed to send email');
-        }
 
         res.status(201).json({ success: true, employee });
 
     } catch (error) {
         console.error("Employee Invite Error:", error);
-        res.status(500).json({ error: 'Failed to create employee or send email.' });
+        res.status(500).json({ error: error.message || 'Failed to create employee or send email.' });
     }
 });
 
@@ -167,11 +180,7 @@ router.post('/activate', async (req, res) => {
             return res.status(400).json({ error: 'Invalid or expired invitation link.' });
         }
 
-        await supabase
-            .from('invitations')
-            .update({ used: true })
-            .eq('id', invite.id);
-
+        await supabase.from('invitations').update({ used: true }).eq('id', invite.id);
         res.json({ success: true, email: invite.email });
 
     } catch (error) {
@@ -195,7 +204,6 @@ router.post('/onboarding', async (req, res) => {
 
         if (empError || !employee) return res.status(404).json({ error: 'Employee not found' });
 
-        // 1. Save the detailed profile
         const { error: profileError } = await supabase
             .from('employee_profiles')
             .upsert({
@@ -231,19 +239,19 @@ router.post('/onboarding', async (req, res) => {
 
         if (profileError) throw profileError;
 
-        // 2. Change status to 'pending_approval'
-        await supabase
-            .from('employees')
-            .update({ status: 'pending_approval' })
-            .eq('id', employee.id);
+        await supabase.from('employees').update({ status: 'pending_approval' }).eq('id', employee.id);
 
-        // 3. Send Contract Email with Secure Token Link
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
+        // Ensure token
+        let contractToken = employee.contract_token;
+        if (!contractToken) {
+            contractToken = crypto.randomUUID();
+            await supabase.from('employees').update({ contract_token: contractToken }).eq('id', employee.id);
+        }
 
-        const emailData = {
-            sender: { name: senderName, email: senderEmail },
-            to: [{ email: email, name: formData.fullName }],
+        const contractLink = `https://nexora-central-business-frontend.vercel.app/contract.html?token=${contractToken}`;
+
+        await sendBrevoEmail({
+            to: { email, name: formData.fullName },
             subject: 'Onboarding Complete: Your Nexora Employment Contract',
             htmlContent: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -251,26 +259,20 @@ router.post('/onboarding', async (req, res) => {
                     <p>Thank you for completing your onboarding profile.</p>
                     <p>Please review and sign your official Employment Contract below.</p>
                     <div style="text-align: center; margin: 30px 0;">
-                        <a href="https://nexora-central-business-frontend.vercel.app/contract.html?token=${employee.contract_token}" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                        <a href="${contractLink}" style="background-color: #16A34A; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
                             View & Sign Contract
                         </a>
                     </div>
                     <p style="color: #64748b; font-size: 13px;">Your application is now under review by HR and Management.</p>
                 </div>
             `
-        };
-
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
-            body: JSON.stringify(emailData)
         });
 
         res.json({ success: true, message: 'Onboarding submitted successfully.' });
 
     } catch (error) {
         console.error("Onboarding Submit Error:", error);
-        res.status(500).json({ error: 'Failed to submit onboarding data' });
+        res.status(500).json({ error: error.message || 'Failed to submit onboarding data' });
     }
 });
 
@@ -291,12 +293,8 @@ router.post('/:id/approve', requireAdmin, async (req, res) => {
         if (updateError) throw updateError;
         if (!employee) return res.status(404).json({ error: 'Employee not found' });
 
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
-
-        const emailData = {
-            sender: { name: senderName, email: senderEmail },
-            to: [{ email: employee.email, name: employee.full_name }],
+        await sendBrevoEmail({
+            to: { email: employee.email, name: employee.full_name },
             subject: 'Your Nexora Account is Active!',
             htmlContent: `
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
@@ -309,35 +307,28 @@ router.post('/:id/approve', requireAdmin, async (req, res) => {
                             Congratulations! Your onboarding has been successfully reviewed and approved by Nexora HR.
                         </p>
                         <p style="color: #475569; line-height: 1.6;">
-                            Your account is now active. You can log in to access your dashboard and view your employment details.
+                            Your account is now active. You can log in to access your dashboard.
                         </p>
                         <div style="text-align: center; margin: 35px 0;">
                             <a href="https://nexora-central-business-frontend.vercel.app/" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
                                 Login to Your Dashboard
                             </a>
                         </div>
-                        <p style="color: #64748b; font-size: 14px;">If you have any questions, please contact the HR department.</p>
                     </div>
                 </div>
             `
-        };
-
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
-            body: JSON.stringify(emailData)
         });
 
         res.json({ success: true, message: 'Employee approved and activation email sent.', employee });
 
     } catch (error) {
         console.error("Approval Error:", error);
-        res.status(500).json({ error: 'Failed to approve employee' });
+        res.status(500).json({ error: error.message || 'Failed to approve employee' });
     }
 });
 
 // ============================================================
-// GET /api/employees/contract/demo - Demo mode (latest employee)
+// GET /api/employees/contract/demo - Demo contract data
 // ============================================================
 router.get('/contract/demo', async (req, res) => {
     try {
@@ -349,7 +340,6 @@ router.get('/contract/demo', async (req, res) => {
             .single();
 
         if (error || !employee) return res.status(404).json({ error: 'No employees found' });
-
         const profile = employee.employee_profiles || {};
         res.json({ success: true, contract: formatContractData(employee, profile) });
     } catch (error) {
@@ -358,11 +348,10 @@ router.get('/contract/demo', async (req, res) => {
 });
 
 // ============================================================
-// GET /api/employees/contract/:token - Fetch Contract Data (Secure)
+// GET /api/employees/contract/:token - Fetch Contract Data
 // ============================================================
 router.get('/contract/:token', async (req, res) => {
     const { token } = req.params;
-
     try {
         const { data: employee, error: empError } = await supabase
             .from('employees')
@@ -376,14 +365,13 @@ router.get('/contract/:token', async (req, res) => {
 
         const profile = employee.employee_profiles || {};
         res.json({ success: true, contract: formatContractData(employee, profile) });
-
     } catch (error) {
         res.status(500).json({ error: 'Failed to fetch contract data' });
     }
 });
 
 // ============================================================
-// POST /api/employees/resend-bulk-invites - Resend onboarding reminders
+// POST /api/employees/resend-bulk-invites
 // ============================================================
 router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
     try {
@@ -398,9 +386,7 @@ router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
         }
 
         let sentCount = 0;
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
-        const brevoApiKey = process.env.BREVO_API_KEY;
+        const errors = [];
 
         for (const emp of employees) {
             await supabase.from('invitations').delete().eq('email', emp.email);
@@ -415,12 +401,9 @@ router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
 
             const activationLink = `https://nexora-central-business-frontend.vercel.app/activate.html?token=${invite.token}`;
 
-            await fetch('https://api.brevo.com/v3/smtp/email', {
-                method: 'POST',
-                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': brevoApiKey },
-                body: JSON.stringify({
-                    sender: { name: senderName, email: senderEmail },
-                    to: [{ email: emp.email, name: emp.full_name }],
+            try {
+                await sendBrevoEmail({
+                    to: { email: emp.email, name: emp.full_name },
                     subject: 'Reminder: Complete Your NEXORA Employee Onboarding',
                     htmlContent: `
                         <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f8fafc; padding: 20px;">
@@ -430,7 +413,7 @@ router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
                             <div style="background-color: #ffffff; padding: 30px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 8px 8px;">
                                 <h2 style="color: #101E38; margin-top: 0;">Hi ${emp.full_name},</h2>
                                 <p style="color: #475569; line-height: 1.6;">
-                                    This is a reminder that your employee profile is still pending. Please complete your onboarding to activate your account.
+                                    This is a reminder that your employee profile is still pending. Please complete your onboarding.
                                 </p>
                                 <div style="text-align: center; margin: 35px 0;">
                                     <a href="${activationLink}" style="background-color: #2563EB; color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
@@ -440,22 +423,24 @@ router.post('/resend-bulk-invites', requireAdmin, async (req, res) => {
                             </div>
                         </div>
                     `
-                })
-            });
-            sentCount++;
+                });
+                sentCount++;
+            } catch (e) {
+                errors.push({ email: emp.email, error: e.message });
+            }
             await new Promise(resolve => setTimeout(resolve, 500));
         }
 
-        res.json({ success: true, message: `Sent ${sentCount} onboarding reminder emails.` });
+        res.json({ success: errors.length === 0, sent: sentCount, errors });
 
     } catch (error) {
         console.error("Bulk Invite Error:", error);
-        res.status(500).json({ error: 'Failed to process bulk invites.' });
+        res.status(500).json({ error: error.message || 'Failed to process bulk invites.' });
     }
 });
 
 // ============================================================
-// POST /api/employees/send-role-emails - Send role notification emails
+// POST /api/employees/send-role-emails
 // ============================================================
 router.post('/send-role-emails', async (req, res) => {
     try {
@@ -464,12 +449,12 @@ router.post('/send-role-emails', async (req, res) => {
             .select(`email, full_name, roles ( name )`);
 
         if (error) throw error;
-
-        const brevoApiKey = process.env.BREVO_API_KEY;
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
+        if (!employees || employees.length === 0) {
+            return res.json({ success: true, message: 'No employees found.' });
+        }
 
         let sentCount = 0;
+        const errors = [];
 
         for (const emp of employees) {
             if (!emp.email) continue;
@@ -513,7 +498,7 @@ router.post('/send-role-emails', async (req, res) => {
                     </div>
                     <div class="content">
                         <p>Hello <strong>${emp.full_name}</strong>,</p>
-                        <p>Welcome to NEXORA. We are pleased to inform you that your system account has been successfully configured and your organizational role has been assigned.</p>
+                        <p>Welcome to NEXORA. Your system account has been successfully configured and your organizational role has been assigned.</p>
                         <div class="role-box">
                             <p>Assigned Organizational Role</p>
                             <h4>${roleName}</h4>
@@ -525,34 +510,31 @@ router.post('/send-role-emails', async (req, res) => {
                             <li>Review your responsibilities and system modules</li>
                             <li>Secure, role-based access is now active</li>
                         </ul>
-                        <p style="color: #DC2626; font-size: 13px;"><strong>Security Notice:</strong> Your account access is assigned specifically to you. Do not share your login credentials or allow unauthorized individuals to access your account.</p>
-                        <p>We look forward to your contribution to NEXORA's continued growth and operations.</p>
+                        <p style="color: #DC2626; font-size: 13px;"><strong>Security Notice:</strong> Do not share your login credentials.</p>
                     </div>
                     <div class="footer">
                         <h5>NEXORA TECHNOLOGIES</h5>
                         <p>Building Systems. Creating Opportunities. Driving Innovation.</p>
-                        <p style="margin-top: 15px; font-size: 10px;">Official System Notification • NEXORA Human Resources & Administration</p>
                     </div>
                 </div>
             </body>
             </html>
             `;
 
-            await fetch('https://api.brevo.com/v3/smtp/email', {
-                method: 'POST',
-                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': brevoApiKey },
-                body: JSON.stringify({
-                    sender: { name: senderName, email: senderEmail },
-                    to: [{ email: emp.email, name: emp.full_name }],
+            try {
+                await sendBrevoEmail({
+                    to: { email: emp.email, name: emp.full_name },
                     subject: 'NEXORA Role Assignment – Account Configured',
                     htmlContent: emailHtml
-                })
-            });
-            sentCount++;
+                });
+                sentCount++;
+            } catch (e) {
+                errors.push({ email: emp.email, error: e.message });
+            }
             await new Promise(resolve => setTimeout(resolve, 500));
         }
 
-        res.json({ success: true, message: `Sent role emails to ${sentCount} users.` });
+        res.json({ success: errors.length === 0, sent: sentCount, errors });
 
     } catch (error) {
         console.error("Role Email Error:", error);
@@ -561,7 +543,7 @@ router.post('/send-role-emails', async (req, res) => {
 });
 
 // ============================================================
-// GET /api/employees/send-contract-email/:email - Send contract email
+// GET /api/employees/send-contract-email/:email
 // ============================================================
 router.get('/send-contract-email/:email', async (req, res) => {
     const { email } = req.params;
@@ -574,45 +556,38 @@ router.get('/send-contract-email/:email', async (req, res) => {
 
         if (error || !employee) return res.status(404).json({ error: 'Employee not found' });
 
-        // Generate contract token if missing
-        if (!employee.contract_token) {
-            const newToken = crypto.randomUUID();
-            await supabase.from('employees').update({ contract_token: newToken }).eq('id', employee.id);
-            employee.contract_token = newToken;
+        let contractToken = employee.contract_token;
+        if (!contractToken) {
+            contractToken = crypto.randomUUID();
+            await supabase.from('employees').update({ contract_token: contractToken }).eq('id', employee.id);
         }
 
-        const contractLink = `https://nexora-central-business-frontend.vercel.app/contract.html?token=${employee.contract_token}`;
-        const senderEmail = process.env.BREVO_SENDER_EMAIL || 'hr@nexora.com';
-        const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
+        const contractLink = `https://nexora-central-business-frontend.vercel.app/contract.html?token=${contractToken}`;
 
-        await fetch('https://api.brevo.com/v3/smtp/email', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'api-key': process.env.BREVO_API_KEY },
-            body: JSON.stringify({
-                sender: { name: senderName, email: senderEmail },
-                to: [{ email: employee.email, name: employee.full_name }],
-                subject: 'Action Required: Sign Your NEXORA Employment Contract',
-                htmlContent: `
-                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                        <h2 style="color: #101E38;">Dear ${employee.full_name},</h2>
-                        <p>Welcome to NEXORA.</p>
-                        <p>Your employment contract is ready for review and signature.</p>
-                        <div style="text-align: center; margin: 30px 0;">
-                            <a href="${contractLink}" style="background-color: #2563EB; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-                                Review & Sign Contract
-                            </a>
-                        </div>
-                        <p style="color: #64748b; font-size: 13px;">This link expires in 7 days.</p>
-                        <p>Regards,<br><strong>NEXORA Human Resources</strong></p>
+        await sendBrevoEmail({
+            to: { email: employee.email, name: employee.full_name },
+            subject: 'Action Required: Sign Your NEXORA Employment Contract',
+            htmlContent: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #101E38;">Dear ${employee.full_name},</h2>
+                    <p>Welcome to NEXORA.</p>
+                    <p>Your employment contract is ready for review and signature.</p>
+                    <div style="text-align: center; margin: 30px 0;">
+                        <a href="${contractLink}" style="background-color: #2563EB; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                            Review & Sign Contract
+                        </a>
                     </div>
-                `
-            })
+                    <p style="color: #64748b; font-size: 13px;">This link expires in 7 days.</p>
+                    <p>Regards,<br><strong>NEXORA Human Resources</strong></p>
+                </div>
+            `
         });
 
         res.json({ success: true, message: `Contract email sent to ${email}` });
+
     } catch (err) {
         console.error("Send Contract Email Error:", err);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: err.message || 'Failed to send contract email' });
     }
 });
 
