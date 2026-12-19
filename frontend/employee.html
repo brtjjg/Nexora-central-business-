@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#101E38',
+                        royal: '#153E75',
+                        light: '#F1F5F9',
+                        blue: '#2563EB',
+                        green: '#16A34A',
+                        amber: '#D97706',
+                        red: '#DC2626'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(37, 99, 235, 0.2) !important; color: #60A5FA !important; border-right: 4px solid #2563EB; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- EMPLOYEE SIDEBAR -->
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-5 border-b border-slate-700">
+            <div>
+                <span class="text-lg font-bold tracking-widest text-white">NEXORA</span>
+                <span class="block text-[10px] text-blue-400 tracking-widest uppercase">Employee Portal</span>
+            </div>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 text-sm">
+            <nav class="space-y-1" id="sidebarNav">
+                <a href="#" onclick="switchView('dashboard', this)" class="nav-active flex items-center px-5 py-2.5 transition"><span class="mr-3">🏠</span> Dashboard</a>
+                <a href="#" onclick="switchView('profile', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">👤</span> My Profile</a>
+                <a href="#" onclick="switchView('attendance', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⏱️</span> Attendance</a>
+                <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📋</span> My Tasks</a>
+                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📁</span> My Projects</a>
+                <a href="#" onclick="switchView('leave', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🌴</span> Leave & Permissions</a>
+                <a href="#" onclick="switchView('payroll', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">💰</span> My Payroll</a>
+                <a href="#" onclick="switchView('documents', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📄</span> My Documents</a>
+                <a href="#" onclick="switchView('training', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🎓</span> Training & Development</a>
+                <a href="#" onclick="switchView('performance', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📈</span> My Performance</a>
+                <a href="#" onclick="switchView('communication', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">💬</span> Communication</a>
+                <a href="#" onclick="switchView('announcements', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📢</span> Announcements</a>
+                <a href="#" onclick="switchView('support', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🛟</span> Help & Support</a>
+                <a href="#" onclick="switchView('settings', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⚙️</span> Settings</a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <!-- HEADER -->
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">My Dashboard</h1>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="loadOverview()" class="text-slate-400 hover:text-blue transition" title="Refresh">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                        <p class="text-xs text-slate-500" id="userRole">Employee</p>
+                    </div>
+                    <div class="w-10 h-10 bg-royal text-white rounded-full flex items-center justify-center font-bold" id="userInitial">E</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- WORKSPACE -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+
+            <!-- 1. DASHBOARD HOME -->
+            <div id="view-dashboard" class="view active">
+                <div class="bg-gradient-to-r from-navy to-royal rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <p class="text-blue-200 text-xs uppercase tracking-widest mb-1" id="empMeta">Employee ID · Department</p>
+                        <h2 class="text-2xl md:text-3xl font-bold mb-1">Welcome back, <span id="welcomeName">Employee</span>!</h2>
+                        <p class="text-blue-100 text-sm">Your work. Your progress. Your organization.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur px-4 py-2 rounded-xl border border-white/20 text-sm">
+                        <span class="block text-xs text-blue-200">Employment Status</span>
+                        <span class="font-bold text-green-300 uppercase" id="empStatusBadge">ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-blue">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Assigned Tasks</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiAssignedTasks">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-green">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Completed Tasks</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiCompletedTasks">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-royal">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Attendance Days (Month)</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiAttendance">0</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-amber">
+                        <p class="text-sm text-slate-500 font-medium mb-1">Announcements</p>
+                        <h3 class="text-3xl font-bold text-navy" id="kpiNotifications">0</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Today's Attendance</h3>
+                        <div id="todayAttendanceSummary" class="text-sm text-slate-600">Not clocked in yet today.</div>
+                        <div class="mt-4 flex gap-3">
+                            <button onclick="clockAttendance('in')" id="btnClockIn" class="bg-green text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700">Clock In</button>
+                            <button onclick="clockAttendance('out')" id="btnClockOut" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-300">Clock Out</button>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Latest Company Announcements</h3>
+                        <div id="dashboardAnnouncements" class="text-sm text-slate-500">No announcements yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. MY PROFILE -->
+            <div id="view-profile" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Profile</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-3xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm" id="profileDetails">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ATTENDANCE -->
+            <div id="view-attendance" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Attendance Management</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-xl">
+                    <p class="text-sm text-slate-600 mb-4">Record your daily check-in and check-out times automatically.</p>
+                    <div class="flex gap-4 mb-6">
+                        <button onclick="clockAttendance('in')" class="bg-green text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-green-700">Clock In Now</button>
+                        <button onclick="clockAttendance('out')" class="bg-royal text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-900">Clock Out Now</button>
+                    </div>
+                    <div id="attendanceDetailsBox" class="bg-light p-4 rounded-lg text-sm text-slate-700">
+                        Loading today's attendance...
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. MY TASKS -->
+            <div id="view-tasks" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Tasks</h2>
+                <div id="tasksList" class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border text-slate-500 text-sm">No tasks assigned yet.</div>
+                </div>
+            </div>
+
+            <!-- 5. MY PROJECTS -->
+            <div id="view-projects" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Projects</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-sm text-slate-500">
+                    No active project assignments linked to your profile yet.
+                </div>
+            </div>
+
+            <!-- 6. LEAVE & PERMISSIONS -->
+            <div id="view-leave" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Leave & Permissions</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Apply for Leave</h3>
+                        <form onsubmit="submitLeave(event)" class="space-y-4 text-sm">
+                            <div>
+                                <label class="block font-medium mb-1">Leave Type</label>
+                                <select id="leaveType" class="w-full border rounded-lg p-2">
+                                    <option>Annual Leave</option>
+                                    <option>Sick Leave</option>
+                                    <option>Emergency Leave</option>
+                                    <option>Compassionate Leave</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block font-medium mb-1">Start Date</label><input type="date" id="leaveStart" required class="w-full border rounded-lg p-2"></div>
+                                <div><label class="block font-medium mb-1">End Date</label><input type="date" id="leaveEnd" required class="w-full border rounded-lg p-2"></div>
+                            </div>
+                            <div><label class="block font-medium mb-1">Reason</label><textarea id="leaveReason" required rows="3" class="w-full border rounded-lg p-2"></textarea></div>
+                            <button type="submit" class="bg-blue text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-700">Submit Request</button>
+                        </form>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">My Leave History</h3>
+                        <div id="leaveHistoryList" class="space-y-3 text-sm text-slate-500">No leave requests yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. MY PAYROLL -->
+            <div id="view-payroll" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Payroll</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-xl">
+                    <h3 class="font-semibold text-navy mb-4">Compensation Summary</h3>
+                    <div id="payrollDetails" class="space-y-2 text-sm text-slate-700"></div>
+                    <p class="text-xs text-slate-400 mt-4">Official payslips are published monthly by the Finance Department.</p>
+                </div>
+            </div>
+
+            <!-- 8. MY DOCUMENTS -->
+            <div id="view-documents" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Documents</h2>
+                <div id="documentsList" class="space-y-3">
+                    <div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No documents uploaded yet.</div>
+                </div>
+            </div>
+
+            <!-- 9. TRAINING & DEVELOPMENT -->
+            <div id="view-training" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Training & Development</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-sm text-slate-500">
+                    Assigned internal training modules and professional development resources will appear here.
+                </div>
+            </div>
+
+            <!-- 10. MY PERFORMANCE -->
+            <div id="view-performance" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">My Performance</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-sm text-slate-500">
+                    Performance targets, manager reviews, and appraisal feedback will be displayed here.
+                </div>
+            </div>
+
+            <!-- 11. COMMUNICATION -->
+            <div id="view-communication" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Communication</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-sm text-slate-500">
+                    Direct messages with colleagues, HR, and Finance will appear here.
+                </div>
+            </div>
+
+            <!-- 12. ANNOUNCEMENTS -->
+            <div id="view-announcements" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Company Announcements</h2>
+                <div id="allAnnouncementsList" class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No announcements posted.</div>
+                </div>
+            </div>
+
+            <!-- 13. HELP & SUPPORT -->
+            <div id="view-support" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Help & Support Centre</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Report an Issue</h3>
+                        <form onsubmit="submitSupportTicket(event)" class="space-y-4 text-sm">
+                            <div>
+                                <label class="block font-medium mb-1">Category</label>
+                                <select id="ticketCategory" class="w-full border rounded-lg p-2">
+                                    <option>Payroll Question</option>
+                                    <option>HR Inquiry</option>
+                                    <option>Technical / Account Access</option>
+                                    <option>Equipment Request</option>
+                                    <option>General Inquiry</option>
+                                </select>
+                            </div>
+                            <div><label class="block font-medium mb-1">Subject</label><input type="text" id="ticketSubject" required class="w-full border rounded-lg p-2"></div>
+                            <div><label class="block font-medium mb-1">Description</label><textarea id="ticketDesc" required rows="4" class="w-full border rounded-lg p-2"></textarea></div>
+                            <button type="submit" class="bg-royal text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-900">Submit Ticket</button>
+                        </form>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">My Support Tickets</h3>
+                        <div id="supportTicketsList" class="space-y-3 text-sm text-slate-500">No support tickets submitted.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14. SETTINGS -->
+            <div id="view-settings" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Account Settings & Security</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-xl text-sm space-y-4">
+                    <div>
+                        <p class="font-semibold text-navy">Authentication Method</p>
+                        <p class="text-slate-500">Google Sign-In (Secure OAuth 2.0)</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-navy">Role & Permissions</p>
+                        <p class="text-slate-500">Role, department, and salary changes require HR/Management authorization.</p>
+                    </div>
+                    <button onclick="logout()" class="bg-red text-white px-5 py-2 rounded-lg font-semibold hover:bg-red-700">Sign Out Securely</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        let employeeData = null;
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('mobileOverlay').classList.toggle('hidden');
+        }
+
+        function switchView(viewId, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('#sidebarNav a').forEach(a => {
+                a.classList.remove('nav-active');
+                a.classList.add('text-slate-300');
+            });
+            if (el) {
+                el.classList.remove('text-slate-300');
+                el.classList.add('nav-active');
+                document.getElementById('pageTitle').textContent = el.innerText.trim();
+            }
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        function fmtTime(ts) {
+            if (!ts) return '—';
+            return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        async function loadOverview() {
+            try {
+                const res = await fetch(`${API_URL}/employee/overview`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Unauthorized');
+                const data = await res.json();
+                employeeData = data;
+
+                const emp = data.employee;
+                const stats = data.stats;
+
+                document.getElementById('userName').textContent = emp.full_name;
+                document.getElementById('userRole').textContent = emp.role;
+                document.getElementById('userInitial').textContent = (emp.full_name || 'E').charAt(0).toUpperCase();
+                document.getElementById('welcomeName').textContent = (emp.full_name || 'Employee').split(' ')[0];
+                document.getElementById('empMeta').textContent = `${emp.job_title} · ${emp.department}`;
+                document.getElementById('empStatusBadge').textContent = (emp.status || 'active').toUpperCase();
+
+                document.getElementById('kpiAssignedTasks').textContent = stats.assignedTasks;
+                document.getElementById('kpiCompletedTasks').textContent = stats.completedTasks;
+                document.getElementById('kpiAttendance').textContent = stats.attendanceDays;
+                document.getElementById('kpiNotifications').textContent = stats.unreadNotifications;
+
+                // Attendance today
+                const att = data.todayAttendance;
+                const attText = att ? `Checked in: <strong>${fmtTime(att.clock_in)}</strong> | Checked out: <strong>${fmtTime(att.clock_out)}</strong>` : 'Not clocked in yet today.';
+                document.getElementById('todayAttendanceSummary').innerHTML = attText;
+                document.getElementById('attendanceDetailsBox').innerHTML = attText;
+
+                // Profile
+                document.getElementById('profileDetails').innerHTML = `
+                    <div><p class="text-slate-400">Full Name</p><p class="font-semibold">${emp.full_name}</p></div>
+                    <div><p class="text-slate-400">Email</p><p class="font-semibold">${emp.email}</p></div>
+                    <div><p class="text-slate-400">Job Title</p><p class="font-semibold">${emp.job_title}</p></div>
+                    <div><p class="text-slate-400">Department</p><p class="font-semibold">${emp.department}</p></div>
+                    <div><p class="text-slate-400">Phone</p><p class="font-semibold">${emp.phone || 'Not provided'}</p></div>
+                    <div><p class="text-slate-400">National ID</p><p class="font-semibold">${emp.national_id || 'Not provided'}</p></div>
+                    <div><p class="text-slate-400">Address</p><p class="font-semibold">${emp.address || 'Not provided'}</p></div>
+                    <div><p class="text-slate-400">Emergency Contact</p><p class="font-semibold">${emp.kin_name || '—'} (${emp.kin_phone || '—'})</p></div>
+                    <div><p class="text-slate-400">Education</p><p class="font-semibold">${emp.education || 'Not provided'}</p></div>
+                    <div><p class="text-slate-400">Employment Start</p><p class="font-semibold">${emp.start_date ? new Date(emp.start_date).toLocaleDateString() : '—'}</p></div>
+                `;
+
+                // Payroll
+                document.getElementById('payrollDetails').innerHTML = `
+                    <p><strong>Gross Monthly Salary:</strong> KES ${Number(emp.approved_salary || 0).toLocaleString()}</p>
+                    <p><strong>Payment Method:</strong> ${emp.payment_method}</p>
+                    <p><strong>Employment Type:</strong> ${emp.role}</p>
+                `;
+
+                // Tasks
+                const tasksBox = document.getElementById('tasksList');
+                if (data.tasks.length === 0) {
+                    tasksBox.innerHTML = `<div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No tasks assigned yet.</div>`;
+                } else {
+                    tasksBox.innerHTML = data.tasks.map(t => `
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-navy">${t.title}</h4>
+                                <p class="text-sm text-slate-600">${t.description || ''}</p>
+                                <span class="text-xs text-slate-400">Priority: ${t.priority || 'Normal'} · Status: ${t.status}</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="updateTaskStatus('${t.id}', 'in_progress')" class="bg-blue text-white px-3 py-1 rounded text-xs">Start</button>
+                                <button onclick="updateTaskStatus('${t.id}', 'submitted')" class="bg-green text-white px-3 py-1 rounded text-xs">Submit</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // Leaves
+                const leaveBox = document.getElementById('leaveHistoryList');
+                leaveBox.innerHTML = data.leaves.length === 0 ? 'No leave requests yet.' : data.leaves.map(l => `
+                    <div class="p-3 bg-light rounded-lg flex justify-between">
+                        <div><strong>${l.leave_type}</strong> (${l.start_date} to ${l.end_date})<br><span class="text-xs text-slate-500">${l.reason}</span></div>
+                        <span class="text-xs font-bold uppercase">${l.status}</span>
+                    </div>
+                `).join('');
+
+                // Support Tickets
+                const supBox = document.getElementById('supportTicketsList');
+                supBox.innerHTML = data.tickets.length === 0 ? 'No support tickets submitted.' : data.tickets.map(tk => `
+                    <div class="p-3 bg-light rounded-lg flex justify-between">
+                        <div><strong>${tk.ticket_ref}</strong>: ${tk.subject}<br><span class="text-xs text-slate-500">${tk.category}</span></div>
+                        <span class="text-xs font-bold uppercase">${tk.status}</span>
+                    </div>
+                `).join('');
+
+                // Documents
+                const docBox = document.getElementById('documentsList');
+                if (data.documents.length === 0) {
+                    docBox.innerHTML = `<div class="bg-white p-4 rounded-xl border text-sm text-slate-500">No documents available yet.</div>`;
+                } else {
+                    docBox.innerHTML = data.documents.map(d => `
+                        <div class="bg-white p-4 rounded-xl border flex justify-between items-center text-sm">
+                            <div><strong>${d.title}</strong> (${d.ref}) · Status: ${d.status}</span></div>
+                            ${d.url ? `<a href="${d.url}" target="_blank" class="bg-royal text-white px-3 py-1 rounded">Open / Download</a>` : ''}
+                        </div>
+                    `).join('');
+                }
+
+                // Announcements
+                const annBox = document.getElementById('dashboardAnnouncements');
+                const allAnnBox = document.getElementById('allAnnouncementsList');
+                if (data.announcements.length === 0) {
+                    annBox.textContent = 'No announcements yet.';
+                } else {
+                    annBox.innerHTML = data.announcements.slice(0, 3).map(a => `<div class="mb-2"><strong>${a.title}</strong><br><span class="text-xs text-slate-500">${a.content}</span></div>`).join('');
+                    allAnnBox.innerHTML = data.announcements.map(a => `
+                        <div class="bg-white p-4 rounded-xl shadow-sm border">
+                            <h4 class="font-bold text-navy">${a.title}</h4>
+                            <p class="text-sm text-slate-600 mt-1">${a.content}</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+            }
+        }
+
+        async function clockAttendance(action) {
+            try {
+                const res = await fetch(`${API_URL}/employee/attendance/clock`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ action })
+                });
+                if (res.ok) {
+                    alert(action === 'in' ? 'Clocked in successfully!' : 'Clocked out successfully!');
+                    loadOverview();
+                } else {
+                    alert('Failed to record attendance.');
+                }
+            } catch (e) { alert('Network error.'); }
+        }
+
+        async function updateTaskStatus(id, status) {
+            try {
+                const res = await fetch(`${API_URL}/employee/tasks/${id}/status`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ status })
+                });
+                if (res.ok) loadOverview();
+            } catch (e) {}
+        }
+
+        async function submitLeave(e) {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_URL}/employee/leave`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        leave_type: document.getElementById('leaveType').value,
+                        start_date: document.getElementById('leaveStart').value,
+                        end_date: document.getElementById('leaveEnd').value,
+                        reason: document.getElementById('leaveReason').value
+                    })
+                });
+                if (res.ok) {
+                    alert('Leave request submitted!');
+                    e.target.reset();
+                    loadOverview();
+                }
+            } catch (err) { alert('Failed to submit leave.'); }
+        }
+
+        async function submitSupportTicket(e) {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_URL}/employee/support`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        category: document.getElementById('ticketCategory').value,
+                        subject: document.getElementById('ticketSubject').value,
+                        description: document.getElementById('ticketDesc').value
+                    })
+                });
+                if (res.ok) {
+                    alert('Support ticket submitted!');
+                    e.target.reset();
+                    loadOverview();
+                }
+            } catch (err) { alert('Failed to submit ticket.'); }
+        }
+
+        async function logout() {
+            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
+            window.location.href = 'index.html';
+        }
+
+        loadOverview();
+    </script>
+</body>
+</html>
