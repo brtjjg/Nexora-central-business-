@@ -34,18 +34,25 @@
         </div>
         <div class="flex-1 overflow-y-auto py-4">
             <nav class="space-y-1 text-sm" id="sidebarNav">
-                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-6 py-3 transition">Dashboard</a>
-                <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">My Tasks</a>
-                <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Businesses</a>
-                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Employees</a>
-                <a href="#" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Departments</a>
-                <a href="#" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Roles & Permissions</a>
-                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Projects</a>
-                <a href="#" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Financials</a>
-                <a href="#" onclick="switchView('communications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Communications</a>
-                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Reports & Analytics</a>
-                <a href="#" onclick="switchView('notifications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Notifications</a>
-                <a href="#" onclick="switchView('settings', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">Settings</a>
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-6 py-3 transition">📊 Dashboard</a>
+                <a href="#" onclick="switchView('tasks', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">📋 My Tasks</a>
+                <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">🏢 Businesses</a>
+                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">👥 Employees</a>
+                <a href="#" onclick="switchView('departments', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">🏛 Departments</a>
+                <a href="#" onclick="switchView('roles', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">🔑 Roles & Permissions</a>
+                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">📁 Projects</a>
+                <a href="#" onclick="switchView('financials', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">💰 Financials</a>
+                <a href="#" onclick="switchView('communications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">📢 Communications</a>
+
+                <!-- ═══ MEETINGS LINK (NEW) ═══ -->
+                <a href="meetings.html" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition border-t border-slate-700 mt-2 pt-3">
+                    🎥 Meetings
+                    <span class="ml-auto text-xs bg-blue-600 text-white px-1.5 py-0.5 rounded">NEW</span>
+                </a>
+
+                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">📈 Reports & Analytics</a>
+                <a href="#" onclick="switchView('notifications', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">🔔 Notifications</a>
+                <a href="#" onclick="switchView('settings', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition">⚙️ Settings</a>
             </nav>
         </div>
         <div class="p-4 border-t border-slate-700">
@@ -194,9 +201,7 @@
         </div>
     </main>
 
-    <!-- ================= MODALS ================= -->
-
-    <!-- Invite Employee Modal -->
+    <!-- MODALS -->
     <div id="addEmployeeModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">Invite New Employee</h3>
@@ -229,7 +234,6 @@
         </div>
     </div>
 
-    <!-- Task Modal -->
     <div id="taskModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Task</h3>
@@ -248,7 +252,6 @@
         </div>
     </div>
 
-    <!-- Business Modal -->
     <div id="businessModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Business</h3>
@@ -263,7 +266,6 @@
         </div>
     </div>
 
-    <!-- Department Modal -->
     <div id="deptModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Department</h3>
@@ -278,7 +280,6 @@
         </div>
     </div>
 
-    <!-- Project Modal -->
     <div id="projectModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Project</h3>
@@ -293,7 +294,6 @@
         </div>
     </div>
 
-    <!-- Announcement Modal -->
     <div id="announcementModal" class="modal">
         <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <h3 class="text-xl font-bold text-navy mb-4">New Announcement</h3>
@@ -324,7 +324,6 @@
             document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
             if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
             if (window.innerWidth < 768) toggleSidebar();
-            // Auto-load data for that section
             loadSectionData(viewId);
         }
 
@@ -351,15 +350,12 @@
                     fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(r => r.json()).catch(() => ({})),
                     fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ tasks: [] }))
                 ]);
-
                 if (me.user) {
                     document.getElementById('userName').textContent = me.user.email;
                     document.getElementById('userRole').textContent = me.user.role;
                     document.getElementById('userInitial').textContent = me.user.email[0].toUpperCase();
                     document.getElementById('welcomeName').textContent = me.user.email.split('@')[0];
                 }
-
-                // KPIs
                 const kpis = [
                     { label: 'Active Employees', value: analytics.activeEmployees || 0, color: 'border-electric' },
                     { label: 'Active Projects', value: analytics.activeProjects || 0, color: 'border-purple-500' },
@@ -373,10 +369,8 @@
                     </div>
                 `).join('');
 
-                // Charts
                 new Chart(document.getElementById('revenueChart').getContext('2d'), {
-                    type: 'line',
-                    data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Revenue', data: [12000,19000,15000,22000,24000,24500], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.4 }] }
+                    type: 'line', data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Revenue', data: [12000,19000,15000,22000,24000,24500], borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.4 }] }
                 });
                 const taskStats = [
                     (tasks.tasks || []).filter(t => t.status === 'pending').length,
@@ -384,82 +378,49 @@
                     (tasks.tasks || []).filter(t => ['completed','approved'].includes(t.status)).length
                 ];
                 new Chart(document.getElementById('deptChart').getContext('2d'), {
-                    type: 'doughnut',
-                    data: { labels: ['Pending','In Progress','Completed'], datasets: [{ data: taskStats, backgroundColor: ['#D97706','#2563EB','#16A34A'], borderWidth: 0 }] },
-                    options: { cutout: '70%' }
+                    type: 'doughnut', data: { labels: ['Pending','In Progress','Completed'], datasets: [{ data: taskStats, backgroundColor: ['#D97706','#2563EB','#16A34A'], borderWidth: 0 }] }, options: { cutout: '70%' }
                 });
-
             } catch (e) { console.error(e); }
         }
 
-        // ============ TASKS ============
         async function loadTasks() {
             const r = await fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ tasks: [] }));
-            const box = document.getElementById('tasksList');
-            box.innerHTML = (r.tasks || []).length === 0
+            document.getElementById('tasksList').innerHTML = (r.tasks || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No tasks yet.</div>'
-                : r.tasks.map(t => `
-                    <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
-                        <div><h4 class="font-bold text-navy text-sm">${t.title}</h4>
-                            <p class="text-xs text-slate-500">${t.priority} · ${t.status} · ${fmtDate(t.deadline)}</p></div>
-                    </div>
-                `).join('');
+                : r.tasks.map(t => `<div class="bg-white p-4 rounded-xl shadow-sm border"><h4 class="font-bold text-navy text-sm">${t.title}</h4><p class="text-xs text-slate-500">${t.priority} · ${t.status} · ${fmtDate(t.deadline)}</p></div>`).join('');
         }
         async function createTask(e) {
             e.preventDefault();
-            await fetch(`${API_URL}/admin/tasks`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ title: tTitle.value, description: tDesc.value, priority: tPriority.value, deadline: tDeadline.value || null })
-            });
+            await fetch(`${API_URL}/admin/tasks`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ title: tTitle.value, description: tDesc.value, priority: tPriority.value, deadline: tDeadline.value || null }) });
             closeModal('taskModal'); e.target.reset(); loadTasks();
         }
 
-        // ============ BUSINESSES ============
         async function loadBusinesses() {
             const r = await fetch(`${API_URL}/admin/businesses`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ businesses: [] }));
-            const box = document.getElementById('businessesList');
-            box.innerHTML = (r.businesses || []).length === 0
+            document.getElementById('businessesList').innerHTML = (r.businesses || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-3">No businesses yet.</div>'
-                : r.businesses.map(b => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border">
-                        <h4 class="font-bold text-navy">${b.name}</h4>
-                        <p class="text-sm text-slate-500 mt-1">${b.description || ''}</p>
-                        <span class="inline-block mt-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">${b.status}</span>
-                    </div>
-                `).join('');
+                : r.businesses.map(b => `<div class="bg-white p-5 rounded-xl shadow-sm border"><h4 class="font-bold text-navy">${b.name}</h4><p class="text-sm text-slate-500 mt-1">${b.description || ''}</p><span class="inline-block mt-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">${b.status}</span></div>`).join('');
         }
         async function createBusiness(e) {
             e.preventDefault();
-            await fetch(`${API_URL}/admin/businesses`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ name: bName.value, description: bDesc.value })
-            });
+            await fetch(`${API_URL}/admin/businesses`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ name: bName.value, description: bDesc.value }) });
             closeModal('businessModal'); e.target.reset(); loadBusinesses();
         }
 
-        // ============ EMPLOYEES ============
         async function loadEmployees() {
             const r = await fetch(`${API_URL}/employees`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ employees: [] }));
-            const tbody = document.getElementById('employeesTableBody');
-            tbody.innerHTML = (r.employees || []).length === 0
+            document.getElementById('employeesTableBody').innerHTML = (r.employees || []).length === 0
                 ? '<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees yet.</td></tr>'
-                : r.employees.map(emp => `
-                    <tr class="border-b hover:bg-slate-50">
-                        <td class="p-4 font-medium text-navy">${emp.full_name}</td>
-                        <td class="p-4 text-sm text-slate-600">${emp.email}</td>
-                        <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td>
-                    </tr>
-                `).join('');
+                : r.employees.map(emp => `<tr class="border-b hover:bg-slate-50"><td class="p-4 font-medium text-navy">${emp.full_name}</td><td class="p-4 text-sm text-slate-600">${emp.email}</td><td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td></tr>`).join('');
         }
         async function inviteEmployee(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
             btn.disabled = true; btn.textContent = 'Sending...';
             try {
-                const res = await fetch(`${API_URL}/employees/invite`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                    body: JSON.stringify({ full_name: empName.value, email: empEmail.value, role_id: parseInt(empRole.value) })
-                });
+                const res = await fetch(`${API_URL}/employees/invite`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    body: JSON.stringify({ full_name: empName.value, email: empEmail.value, role_id: parseInt(empRole.value) }) });
                 const data = await res.json();
                 if (res.ok) { alert('Invitation sent!'); closeModal('addEmployeeModal'); e.target.reset(); loadEmployees(); }
                 else { alert('Error: ' + (data.error || 'Unknown')); }
@@ -467,165 +428,82 @@
             finally { btn.disabled = false; btn.textContent = 'Send Invitation'; }
         }
 
-        // ============ DEPARTMENTS ============
         async function loadDepartments() {
             const r = await fetch(`${API_URL}/admin/departments`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ departments: [] }));
-            const box = document.getElementById('departmentsList');
-            box.innerHTML = (r.departments || []).length === 0
+            document.getElementById('departmentsList').innerHTML = (r.departments || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500 md:col-span-3">No departments yet.</div>'
-                : r.departments.map(d => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border">
-                        <h4 class="font-bold text-navy">${d.name}</h4>
-                        <p class="text-sm text-slate-500">${d.description || ''}</p>
-                    </div>
-                `).join('');
+                : r.departments.map(d => `<div class="bg-white p-5 rounded-xl shadow-sm border"><h4 class="font-bold text-navy">${d.name}</h4><p class="text-sm text-slate-500">${d.description || ''}</p></div>`).join('');
         }
         async function createDepartment(e) {
             e.preventDefault();
-            await fetch(`${API_URL}/admin/departments`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ name: dName.value, description: dDesc.value })
-            });
+            await fetch(`${API_URL}/admin/departments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ name: dName.value, description: dDesc.value }) });
             closeModal('deptModal'); e.target.reset(); loadDepartments();
         }
 
-        // ============ ROLES ============
         async function loadRoles() {
             const r = await fetch(`${API_URL}/admin/roles`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ roles: [] }));
-            const tbody = document.getElementById('rolesTableBody');
-            tbody.innerHTML = (r.roles || []).map(role => `
-                <tr class="border-b hover:bg-slate-50">
-                    <td class="p-4 font-medium text-navy">${role.name}</td>
-                    <td class="p-4 text-sm">${role.level}</td>
-                    <td class="p-4 text-sm">${role.level === 1 ? 'Executive' : role.level === 2 ? 'Management' : 'Staff'}</td>
-                </tr>
-            `).join('');
+            document.getElementById('rolesTableBody').innerHTML = (r.roles || []).map(role => `<tr class="border-b hover:bg-slate-50"><td class="p-4 font-medium text-navy">${role.name}</td><td class="p-4 text-sm">${role.level}</td><td class="p-4 text-sm">${role.level === 1 ? 'Executive' : role.level === 2 ? 'Management' : 'Staff'}</td></tr>`).join('');
         }
 
-        // ============ PROJECTS ============
         async function loadProjects() {
             const r = await fetch(`${API_URL}/admin/projects`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ projects: [] }));
-            const box = document.getElementById('projectsList');
-            box.innerHTML = (r.projects || []).length === 0
+            document.getElementById('projectsList').innerHTML = (r.projects || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No projects yet.</div>'
-                : r.projects.map(p => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border">
-                        <div class="flex justify-between items-start mb-2">
-                            <h4 class="font-bold text-navy">${p.name}</h4>
-                            <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">${p.status}</span>
-                        </div>
-                        <p class="text-sm text-slate-500 mb-2">${p.description || ''}</p>
-                        <div class="bg-slate-200 h-2 rounded-full overflow-hidden">
-                            <div class="bg-electric h-full" style="width:${p.progress || 0}%"></div>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-1">${p.progress || 0}% complete</p>
-                    </div>
-                `).join('');
+                : r.projects.map(p => `<div class="bg-white p-5 rounded-xl shadow-sm border"><div class="flex justify-between mb-2"><h4 class="font-bold text-navy">${p.name}</h4><span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">${p.status}</span></div><p class="text-sm text-slate-500 mb-2">${p.description || ''}</p><div class="bg-slate-200 h-2 rounded-full overflow-hidden"><div class="bg-electric h-full" style="width:${p.progress || 0}%"></div></div><p class="text-xs text-slate-400 mt-1">${p.progress || 0}% complete</p></div>`).join('');
         }
         async function createProject(e) {
             e.preventDefault();
-            await fetch(`${API_URL}/admin/projects`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ name: pName.value, description: pDesc.value })
-            });
+            await fetch(`${API_URL}/admin/projects`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ name: pName.value, description: pDesc.value }) });
             closeModal('projectModal'); e.target.reset(); loadProjects();
         }
 
-        // ============ FINANCIALS ============
         async function loadFinancials() {
             const r = await fetch(`${API_URL}/admin/transactions`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ transactions: [] }));
             const txns = r.transactions || [];
-
-            let revenue = 0, expenses = 0, pending = 0;
-            txns.forEach(t => {
-                if (t.status === 'paid' || t.status === 'approved') {
-                    if (t.type === 'revenue') revenue += Number(t.amount || 0);
-                    if (t.type === 'expense') expenses += Number(t.amount || 0);
-                }
-                if (t.status === 'pending') pending++;
-            });
-
+            let revenue = 0, expenses = 0;
+            txns.forEach(t => { if (t.status === 'paid' || t.status === 'approved') { if (t.type === 'revenue') revenue += Number(t.amount || 0); if (t.type === 'expense') expenses += Number(t.amount || 0); } });
             document.getElementById('finSummary').innerHTML = `
                 <div class="bg-white p-6 rounded-xl border border-teal-500 border-l-4"><p class="text-sm text-slate-500">Total Revenue</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue)}</h3></div>
                 <div class="bg-white p-6 rounded-xl border border-red-500 border-l-4"><p class="text-sm text-slate-500">Total Expenses</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(expenses)}</h3></div>
-                <div class="bg-white p-6 rounded-xl border border-green-500 border-l-4"><p class="text-sm text-slate-500">Net Profit</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue - expenses)}</h3></div>
-            `;
-
+                <div class="bg-white p-6 rounded-xl border border-green-500 border-l-4"><p class="text-sm text-slate-500">Net Profit</p><h3 class="text-2xl font-bold text-navy">${fmtMoney(revenue - expenses)}</h3></div>`;
             document.getElementById('transactionsTableBody').innerHTML = txns.length === 0
                 ? '<tr><td colspan="6" class="p-4 text-center text-slate-500">No transactions.</td></tr>'
-                : txns.map(t => `
-                    <tr class="border-b hover:bg-slate-50">
-                        <td class="p-3 text-sm"><span class="px-2 py-0.5 rounded text-xs font-semibold ${t.type === 'revenue' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${t.type}</span></td>
-                        <td class="p-3 text-sm font-medium">${fmtMoney(t.amount)}</td>
-                        <td class="p-3 text-sm">${t.category || '—'}</td>
-                        <td class="p-3 text-sm">${t.business_name || '—'}</td>
-                        <td class="p-3 text-sm">${t.status}</td>
-                        <td class="p-3 text-xs text-slate-400">${fmtDate(t.created_at)}</td>
-                    </tr>
-                `).join('');
+                : txns.map(t => `<tr class="border-b hover:bg-slate-50"><td class="p-3"><span class="px-2 py-0.5 rounded text-xs font-semibold ${t.type === 'revenue' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${t.type}</span></td><td class="p-3 font-medium">${fmtMoney(t.amount)}</td><td class="p-3">${t.category || '—'}</td><td class="p-3">${t.business_name || '—'}</td><td class="p-3">${t.status}</td><td class="p-3 text-xs text-slate-400">${fmtDate(t.created_at)}</td></tr>`).join('');
         }
 
-        // ============ COMMUNICATIONS ============
         async function loadAnnouncements() {
             const r = await fetch(`${API_URL}/admin/announcements`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ announcements: [] }));
-            const box = document.getElementById('announcementsList');
-            box.innerHTML = (r.announcements || []).length === 0
+            document.getElementById('announcementsList').innerHTML = (r.announcements || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No announcements yet.</div>'
-                : r.announcements.map(a => `
-                    <div class="bg-white p-5 rounded-xl shadow-sm border">
-                        <h4 class="font-bold text-navy">${a.title}</h4>
-                        <p class="text-sm text-slate-600 mt-1">${a.content}</p>
-                        <p class="text-xs text-slate-400 mt-2">${fmtDate(a.created_at)}</p>
-                    </div>
-                `).join('');
+                : r.announcements.map(a => `<div class="bg-white p-5 rounded-xl shadow-sm border"><h4 class="font-bold text-navy">${a.title}</h4><p class="text-sm text-slate-600 mt-1">${a.content}</p><p class="text-xs text-slate-400 mt-2">${fmtDate(a.created_at)}</p></div>`).join('');
         }
         async function createAnnouncement(e) {
             e.preventDefault();
-            await fetch(`${API_URL}/admin/announcements`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
-                body: JSON.stringify({ title: aTitle.value, content: aContent.value })
-            });
+            await fetch(`${API_URL}/admin/announcements`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ title: aTitle.value, content: aContent.value }) });
             closeModal('announcementModal'); e.target.reset(); loadAnnouncements();
         }
 
-        // ============ REPORTS ============
         async function loadReports() {
             const r = await fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(x => x.json()).catch(() => ({}));
             document.getElementById('reportsGrid').innerHTML = `
                 <div class="bg-white p-6 rounded-xl border border-blue"><p class="text-sm text-slate-500">Active Employees</p><h3 class="text-3xl font-bold text-navy">${r.activeEmployees || 0}</h3></div>
                 <div class="bg-white p-6 rounded-xl border border-purple-500"><p class="text-sm text-slate-500">Total Tasks</p><h3 class="text-3xl font-bold text-navy">${r.totalTasks || 0}</h3></div>
                 <div class="bg-white p-6 rounded-xl border border-green-500"><p class="text-sm text-slate-500">Active Projects</p><h3 class="text-3xl font-bold text-navy">${r.activeProjects || 0}</h3></div>
-                <div class="bg-white p-6 rounded-xl border border-amber-500"><p class="text-sm text-slate-500">Revenue</p><h3 class="text-3xl font-bold text-navy">${fmtMoney(r.totalRevenue || 0)}</h3></div>
-            `;
+                <div class="bg-white p-6 rounded-xl border border-amber-500"><p class="text-sm text-slate-500">Revenue</p><h3 class="text-3xl font-bold text-navy">${fmtMoney(r.totalRevenue || 0)}</h3></div>`;
         }
 
-        // ============ NOTIFICATIONS ============
         async function loadNotifications() {
             const r = await fetch(`${API_URL}/admin/notifications`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ notifications: [] }));
-            const box = document.getElementById('notificationsList');
-            box.innerHTML = (r.notifications || []).length === 0
+            document.getElementById('notificationsList').innerHTML = (r.notifications || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No notifications.</div>'
-                : r.notifications.map(n => `
-                    <div class="bg-white p-4 rounded-xl border ${n.is_read ? '' : 'border-l-4 border-l-electric'}">
-                        <h4 class="font-bold text-navy text-sm">${n.title}</h4>
-                        <p class="text-sm text-slate-600">${n.message || ''}</p>
-                        <p class="text-xs text-slate-400 mt-1">${fmtDate(n.created_at)}</p>
-                    </div>
-                `).join('');
+                : r.notifications.map(n => `<div class="bg-white p-4 rounded-xl border ${n.is_read ? '' : 'border-l-4 border-l-electric'}"><h4 class="font-bold text-navy text-sm">${n.title}</h4><p class="text-sm text-slate-600">${n.message || ''}</p><p class="text-xs text-slate-400 mt-1">${fmtDate(n.created_at)}</p></div>`).join('');
         }
 
-        // ============ SETTINGS ============
         async function loadSettings() {
             const r = await fetch(`${API_URL}/admin/settings`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ settings: [] }));
-            const box = document.getElementById('settingsList');
-            box.innerHTML = (r.settings || []).length === 0
+            document.getElementById('settingsList').innerHTML = (r.settings || []).length === 0
                 ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No settings configured.</div>'
-                : r.settings.map(s => `
-                    <div class="bg-white p-4 rounded-xl border flex justify-between">
-                        <div><strong>${s.key}</strong><br><span class="text-xs text-slate-500">${s.category || 'general'}</span></div>
-                        <span class="text-sm text-slate-600">${s.value || '—'}</span>
-                    </div>
-                `).join('');
+                : r.settings.map(s => `<div class="bg-white p-4 rounded-xl border flex justify-between"><div><strong>${s.key}</strong><br><span class="text-xs text-slate-500">${s.category || 'general'}</span></div><span class="text-sm text-slate-600">${s.value || '—'}</span></div>`).join('');
         }
 
         async function logout() {
