@@ -127,13 +127,13 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
     <div><label>Course / field of study</label><input type="text" id="courseOfStudy" class="field" placeholder="e.g. Education, Computer Science"></div>
     <div><label>Highest qualification</label><select id="qualification" class="field"><option value="">Select qualification</option><option>KCSE</option><option>Certificate</option><option>Diploma</option><option>Bachelor's degree</option><option>Postgraduate diploma</option><option>Master's degree</option><option>Doctorate</option><option>Other</option></select></div>
     <div><label>Graduation / completion year</label><input type="number" id="graduationYear" class="field" min="1950" max="2035" placeholder="YYYY"></div>
-    <div class="md:col-span-2"><label>Professional certifications / training</label><input type="text" id="otherEducation" class="field" placeholder="Add relevant certifications or training"></div>
+    <div class="md:col-span-2"><label>Professional certifications / training (optional)</label><input type="text" id="otherEducation" class="field" placeholder="Add relevant certifications or training"></div>
    </div>
    <label class="mt-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-4 cursor-pointer"><input type="checkbox" id="institutionRequest" class="mt-1 accent-blue-600"><span><strong class="block text-sm text-blue-900">My institution is not listed</strong><span class="text-xs text-blue-700 font-normal">HR will review and verify the institution details.</span></span></label>
   </div>
 
   <div id="step-3" class="step">
-   <div class="section-kicker mb-2">Stage 03 / Experience</div><h2 class="display text-2xl font-bold text-[#102b50]">Employment history</h2><p class="text-sm text-slate-500 mt-2 mb-7">Share your most recent work experience. If this is your first role, you can leave these fields blank.</p>
+   <div class="section-kicker mb-2">Stage 03 / Experience</div><h2 class="display text-2xl font-bold text-[#102b50]">Employment history</h2><p class="text-sm text-slate-500 mt-2 mb-7">Enter 0 years if this is your first role. If you have previous experience, complete the employer, job title and responsibilities fields.</p>
    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
     <div><label>Previous employer</label><input type="text" id="prevEmployer" class="field"></div>
     <div><label>Previous job title</label><input type="text" id="prevRole" class="field"></div>
@@ -211,7 +211,7 @@ label{display:block;font-size:12px;font-weight:700;color:#52627a;margin-bottom:7
 
   <div class="mt-9 pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
    <button type="button" id="btnPrev" onclick="changeStep(-1)" class="secondary nav-btn hidden">← Back</button>
-   <div class="ml-auto flex items-center gap-3"><span class="hidden sm:inline text-[11px] text-slate-400" id="stepCounter">Step 1 of 8</span><button type="button" id="btnNext" onclick="changeStep(1)" class="primary nav-btn min-w-32">Continue <span class="ml-2">→</span></button><button type="submit" id="btnSubmit" class="primary nav-btn hidden">Submit onboarding <span class="ml-2">✓</span></button></div>
+   <div class="ml-auto flex items-center gap-3"><span class="hidden sm:inline text-[11px] text-slate-400" id="stepCounter">Step 1 of 8</span><button type="button" id="btnNext" onclick="changeStep(1)" class="primary nav-btn min-w-32">Continue <span class="ml-2">→</span></button><button type="submit" id="btnSubmit" class="primary nav-btn hidden" aria-label="Submit completed employee onboarding">Submit onboarding <span class="ml-2">✓</span></button></div>
   </div>
  </form>
  </div>
@@ -249,8 +249,71 @@ function showTransition(title,subtitle){
  overlay.classList.add('show');
 }
 function hideTransition(){document.getElementById('transitionScreen').classList.remove('show');}
+// Validate each stage before allowing the employee to continue.
+function validateStep(step){
+ const root=document.getElementById(`step-${step}`);
+ const errors=[];
+ const value=id=>(document.getElementById(id)?.value||'').trim();
+ const requireFields=(ids)=>{
+  ids.forEach(id=>{
+   const el=document.getElementById(id);
+   if(el && !String(el.value||'').trim()) errors.push(el);
+  });
+ };
+ const requireChecked=id=>{
+  const el=document.getElementById(id);
+  if(el && !el.checked) errors.push(el);
+ };
+
+ if(step===1){
+  requireFields(['fullName','phone','personalEmail','county','dob','nationality','nationalId','address','kinName','kinRelationship','kinPhone']);
+  const email=document.getElementById('personalEmail');
+  if(email && email.value.trim() && !email.checkValidity()) errors.push(email);
+ }else if(step===2){
+  requireFields(['courseOfStudy','qualification','graduationYear']);
+  if(!value('highSchool') && !value('university')) errors.push(document.getElementById('highSchool'));
+  const year=Number(value('graduationYear'));
+  if(value('graduationYear') && (year<1950 || year>2035)) errors.push(document.getElementById('graduationYear'));
+ }else if(step===3){
+  if(value('yearsExperience')==='') errors.push(document.getElementById('yearsExperience'));
+  const years=Number(value('yearsExperience'));
+  if(years>0) requireFields(['prevEmployer','prevRole','responsibilities']);
+ }else if(step===4){
+  requireFields(['department','jobTitle']);
+  requireFields(['employeeCategory']);
+  // Employee ID, manager, work location and start date are HR-controlled.
+  // They are validated only when the invitation service has supplied them.
+ }else if(step===5){
+  const method=document.querySelector('input[name="paymentMethod"]:checked')?.value;
+  if(method==='bank') requireFields(['bankName','bankAccountName','bankAccountNumber']);
+  else if(method==='mpesa') requireFields(['mpesaNumber']);
+  else errors.push(document.querySelector('input[name="paymentMethod"]'));
+  requireFields(['kraPin']);
+  requireChecked('taxDeclaration');
+ }else if(step===6){
+  requireChecked('privacyConsent');
+  // File upload is not enforced until the API supports receiving and storing files.
+ }else if(step===7){
+  if(!hasSigned) errors.push(document.getElementById('signature-pad'));
+ }else if(step===8){
+  if(!capturedImageBase64) errors.push(document.getElementById('camera-placeholder'));
+ }
+ if(errors.length){
+  const first=errors[0];
+  first?.scrollIntoView?.({behavior:'smooth',block:'center'});
+  if(first && first.focus) first.focus({preventScroll:true});
+  alert(step===8 && !capturedImageBase64
+   ? 'Please enable the camera and capture your verification photo before continuing.'
+   : step===7 && !hasSigned
+    ? 'Please add your digital signature before continuing.'
+    : 'Please complete all required fields on this page before continuing. Fields marked optional do not need to be completed.');
+  return false;
+ }
+ return true;
+}
 function changeStep(direction){
  const next=currentStep+direction;if(next<1||next>totalSteps)return;
+ if(direction>0 && !validateStep(currentStep))return;
  const nextBtn=document.getElementById('btnNext');
  if(direction>0){nextBtn.disabled=true;nextBtn.innerHTML='<span class="inline-flex items-center gap-2"><span class="loader"></span> Loading</span>';showTransition('Preparing next stage',`Opening ${stepNames[next-1]}…`);}
  setTimeout(()=>{
@@ -311,10 +374,16 @@ updateProgress();
 
 document.getElementById('onboardingForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!hasSigned)return alert('Please provide your digital signature.');
- if(!document.getElementById('taxDeclaration').checked)return alert('Please confirm your payroll and tax declaration.');
- if(!capturedImageBase64)return alert('Please capture a live photo for identity verification.');
- if(!document.getElementById('privacyConsent').checked)return alert('Please acknowledge the employee privacy notice before submitting.');
+ if(currentStep!==totalSteps){alert('Please complete each onboarding stage in order.');return;}
+ for(let step=1;step<=totalSteps;step++){
+  if(!validateStep(step)){
+   document.getElementById(`step-${currentStep}`).classList.remove('active');
+   currentStep=step;
+   document.getElementById(`step-${currentStep}`).classList.add('active');
+   updateProgress();
+   return;
+  }
+ }
  const btn=document.getElementById('btnSubmit');btn.disabled=true;btn.innerHTML='<span class="inline-flex items-center gap-2"><span class="loader"></span> Submitting securely</span>';
  const paymentMethod=document.querySelector('input[name="paymentMethod"]:checked').value;
  const formData={
