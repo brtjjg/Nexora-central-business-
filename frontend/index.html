@@ -46,64 +46,35 @@
             height: 4px;
             background: linear-gradient(90deg, var(--blue), var(--purple));
         }
-        .brand-title {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 0.25rem;
-        }
-        .brand-subtitle {
-            font-size: 0.85rem;
-            color: var(--purple);
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-weight: 600;
-            margin-bottom: 2.5rem;
-        }
+        .brand-title { font-size: 2rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 0.25rem; }
+        .brand-subtitle { font-size: 0.85rem; color: var(--purple); text-transform: uppercase; letter-spacing: 4px; font-weight: 600; margin-bottom: 2.5rem; }
         h1 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 600; }
-        p.desc {
-            color: #94a3b8;
-            font-size: 0.95rem;
-            margin-bottom: 2.5rem;
-            line-height: 1.5;
-        }
-        .google-btn-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-        .footer-text {
-            font-size: 0.7rem;
-            color: var(--slate);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-top: 2rem;
-        }
+        p.desc { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2.5rem; line-height: 1.5; }
+        .google-btn-container { display: flex; justify-content: center; margin-bottom: 2rem; }
+        .footer-text { font-size: 0.7rem; color: var(--slate); letter-spacing: 1px; text-transform: uppercase; margin-top: 2rem; }
         .footer-text span { color: var(--blue); font-weight: 600; }
         #loadingOverlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(11, 17, 32, 0.9);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            color: white;
+            display: none; position: fixed; inset: 0;
+            background: rgba(11, 17, 32, 0.9); z-index: 9999;
+            align-items: center; justify-content: center; flex-direction: column; color: white;
         }
         .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border-left-color: var(--blue);
-            animation: spin 1s linear infinite;
-            margin-bottom: 1rem;
+            border: 4px solid rgba(255, 255, 255, 0.1); width: 40px; height: 40px;
+            border-radius: 50%; border-left-color: var(--blue);
+            animation: spin 1s linear infinite; margin-bottom: 1rem;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .return-notice {
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            color: #93C5FD;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            display: none;
         }
+        .return-notice.visible { display: block; }
     </style>
 </head>
 <body>
@@ -115,7 +86,10 @@
         <h1>Welcome back</h1>
         <p class="desc">Your organization. Your responsibilities.<br>One central platform.</p>
 
-        <!-- Google Login Button -->
+        <div id="returnNotice" class="return-notice">
+            🔗 You'll be redirected back after signing in.
+        </div>
+
         <div id="g_id_onload"
              data-client_id="243689444748-tm3cu1e9jg9j3tf8i2h2f0cgnpgsr239.apps.googleusercontent.com"
              data-context="signin"
@@ -139,7 +113,6 @@
         </div>
     </div>
 
-    <!-- Loading Overlay -->
     <div id="loadingOverlay">
         <div class="spinner"></div>
         <p>Verifying corporate access...</p>
@@ -148,9 +121,6 @@
     <script>
         const API_URL = 'https://nexora-central-business.onrender.com/api';
 
-        // ============================================================
-        // ROLE → DASHBOARD ROUTING
-        // ============================================================
         const ROLE_ROUTES = {
             'CEO': 'ceo.html',
             'Director': 'director.html',
@@ -169,6 +139,20 @@
             'Employee Support Assistant': 'employee.html'
         };
 
+        // On page load, check if user came from a meeting link and show a notice
+        document.addEventListener('DOMContentLoaded', () => {
+            const returnUrl = sessionStorage.getItem('returnAfterLogin');
+            if (returnUrl) {
+                const notice = document.getElementById('returnNotice');
+                notice.classList.add('visible');
+                if (returnUrl.includes('meeting-room')) {
+                    notice.innerHTML = '🎥 Sign in to join your meeting room. You\'ll be redirected automatically.';
+                } else {
+                    notice.innerHTML = '🔗 You\'ll be redirected after signing in.';
+                }
+            }
+        });
+
         async function handleCredentialResponse(response) {
             document.getElementById('loadingOverlay').style.display = 'flex';
 
@@ -184,14 +168,21 @@
 
                 if (res.ok) {
                     const role = data.user.role;
-                    const destination = ROLE_ROUTES[role] || 'employee.html';
-
-                    console.log(`[Login] Role: ${role} → ${destination}`);
-
-                    setTimeout(() => {
-                        window.location.href = destination;
-                    }, 800);
-
+                    const defaultDestination = ROLE_ROUTES[role] || 'employee.html';
+                    
+                    // Check for stored return URL (e.g., from meeting invite click)
+                    const returnUrl = sessionStorage.getItem('returnAfterLogin');
+                    
+                    if (returnUrl) {
+                        sessionStorage.removeItem('returnAfterLogin');
+                        setTimeout(() => {
+                            window.location.href = returnUrl;
+                        }, 800);
+                    } else {
+                        setTimeout(() => {
+                            window.location.href = defaultDestination;
+                        }, 800);
+                    }
                 } else {
                     document.getElementById('loadingOverlay').style.display = 'none';
                     alert(`Access: ${data.error || data.message}`);
@@ -199,7 +190,7 @@
             } catch (err) {
                 document.getElementById('loadingOverlay').style.display = 'none';
                 console.error(err);
-                alert('Network error. Could not connect to the Nexora API. Please try again.');
+                alert('Network error. Could not connect to the Nexora API.');
             }
         }
     </script>
