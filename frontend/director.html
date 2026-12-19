@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Director Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', steel: '#475569', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(71, 85, 105, 0.3) !important; color: #CBD5E1 !important; border-right: 4px solid #64748B; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-5 border-b border-slate-700">
+            <div>
+                <span class="text-lg font-bold tracking-widest">NEXORA</span>
+                <span class="block text-[10px] text-slate-400 tracking-widest uppercase">Director</span>
+            </div>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4 text-sm">
+            <nav class="space-y-1" id="sidebarNav">
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-5 py-2.5 transition"><span class="mr-3">📊</span> Overview</a>
+                <a href="#" onclick="switchView('businesses', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🏢</span> Businesses</a>
+                <a href="#" onclick="switchView('managers', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">👥</span> Managers</a>
+                <a href="#" onclick="switchView('projects', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📁</span> Projects</a>
+                <a href="#" onclick="switchView('reports', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📈</span> Reports</a>
+                <a href="#" onclick="switchView('audit', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📋</span> Audit Logs</a>
+                <a href="#" onclick="switchView('settings', this)" class="flex items-center px-5 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⚙️</span> Settings</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">Director Overview</h1>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="loadAll()" class="text-slate-400 hover:text-navy transition" title="Refresh">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-navy" id="userName">Loading...</p>
+                        <p class="text-xs text-slate-500" id="userRole">Director</p>
+                    </div>
+                    <div class="w-10 h-10 bg-steel text-white rounded-full flex items-center justify-center font-bold" id="userInitial">D</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            <div id="view-overview" class="view active">
+                <div class="bg-gradient-to-r from-navy to-steel rounded-2xl p-6 md:p-8 text-white mb-8 shadow-md">
+                    <h2 class="text-xl md:text-2xl font-bold mb-2">Welcome back, <span id="welcomeName">Director</span>!</h2>
+                    <p class="text-slate-200 text-sm">Strategic oversight across all Nexora businesses.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Revenue by Business</h3>
+                        <canvas id="businessChart" height="150"></canvas>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="font-semibold text-navy mb-4">Task Distribution</h3>
+                        <canvas id="taskChart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-businesses" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Businesses</h2>
+                </div>
+                <div id="businessesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <div id="view-managers" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Managers</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4">Name</th><th class="p-4">Email</th><th class="p-4">Role</th><th class="p-4">Status</th></tr></thead>
+                        <tbody id="managersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-projects" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Projects</h2>
+                <div id="projectsList" class="space-y-3"></div>
+            </div>
+
+            <div id="view-reports" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Reports & Analytics</h2>
+                <div id="reportsList" class="space-y-4"></div>
+            </div>
+
+            <div id="view-audit" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Audit Logs</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b border-slate-200"><th class="p-3">Action</th><th class="p-3">Entity</th><th class="p-3">Details</th><th class="p-3">Time</th></tr></thead>
+                        <tbody id="auditTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-settings" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Settings</h2>
+                <div id="settingsList" class="space-y-3"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+
+        function switchView(id, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const t = document.getElementById('view-' + id);
+            if (t) t.classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
+            if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        async function loadAll() {
+            try {
+                const [me, analytics, businesses, employees, projects, audits, settings, transactions] = await Promise.all([
+                    fetch(`${API_URL}/auth/me`, { credentials: 'include' }).then(r => r.json()),
+                    fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(r => r.json()).catch(() => ({})),
+                    fetch(`${API_URL}/admin/businesses`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ businesses: [] })),
+                    fetch(`${API_URL}/employees`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ employees: [] })),
+                    fetch(`${API_URL}/admin/projects`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ projects: [] })),
+                    fetch(`${API_URL}/admin/audit-logs`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ logs: [] })),
+                    fetch(`${API_URL}/admin/settings`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ settings: [] })),
+                    fetch(`${API_URL}/admin/transactions`, { credentials: 'include' }).then(r => r.json()).catch(() => ({ transactions: [] }))
+                ]);
+
+                if (me.user) {
+                    document.getElementById('userName').textContent = me.user.email;
+                    document.getElementById('userRole').textContent = me.user.role;
+                    document.getElementById('userInitial').textContent = me.user.email[0].toUpperCase();
+                    document.getElementById('welcomeName').textContent = me.user.email.split('@')[0];
+                }
+
+                // KPIs
+                const kpis = [
+                    { label: 'Active Employees', value: analytics.activeEmployees || 0, color: 'border-steel' },
+                    { label: 'Active Projects', value: analytics.activeProjects || 0, color: 'border-blue-600' },
+                    { label: 'Total Revenue', value: 'KES ' + Number(analytics.totalRevenue || 0).toLocaleString(), color: 'border-green-600' },
+                    { label: 'Pending Leaves', value: analytics.pendingLeaves || 0, color: 'border-amber-500' }
+                ];
+                document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 ${k.color}">
+                        <p class="text-sm text-slate-500 font-medium mb-1">${k.label}</p>
+                        <h3 class="text-3xl font-bold text-navy">${k.value}</h3>
+                    </div>
+                `).join('');
+
+                // Businesses list
+                document.getElementById('businessesList').innerHTML = (businesses.businesses || []).length === 0
+                    ? '<div class="bg-white p-6 rounded-xl border text-slate-500">No businesses yet.</div>'
+                    : businesses.businesses.map(b => `
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                            <h4 class="font-bold text-navy">${b.name}</h4>
+                            <p class="text-sm text-slate-500 mt-1">${b.description || ''}</p>
+                            <span class="inline-block mt-2 px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">${b.status}</span>
+                        </div>
+                    `).join('');
+
+                // Managers table (filter Director + Manager roles)
+                const managers = (employees.employees || []).filter(e => ['Director','Department Manager','HR Manager','Finance Manager'].includes(e.role_name || ''));
+                document.getElementById('managersTableBody').innerHTML = managers.length === 0
+                    ? '<tr><td colspan="4" class="p-4 text-center text-slate-500">No managers found.</td></tr>'
+                    : managers.map(m => `
+                        <tr class="border-b hover:bg-slate-50">
+                            <td class="p-4 font-medium text-navy">${m.full_name}</td>
+                            <td class="p-4 text-sm text-slate-600">${m.email}</td>
+                            <td class="p-4 text-sm">${m.role_name || '—'}</td>
+                            <td class="p-4"><span class="px-2 py-0.5 rounded text-xs font-semibold ${m.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(m.status || '').toUpperCase()}</span></td>
+                        </tr>
+                    `).join('');
+
+                // Projects
+                document.getElementById('projectsList').innerHTML = (projects.projects || []).length === 0
+                    ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No projects yet.</div>'
+                    : projects.projects.map(p => `
+                        <div class="bg-white p-5 rounded-xl shadow-sm border">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-navy">${p.name}</h4>
+                                    <p class="text-sm text-slate-500 mt-1">${p.description || ''}</p>
+                                </div>
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">${p.status}</span>
+                            </div>
+                            <div class="mt-3 bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width:${p.progress || 0}%"></div>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">${p.progress || 0}% complete</p>
+                        </div>
+                    `).join('');
+
+                // Audit logs
+                document.getElementById('auditTableBody').innerHTML = (audits.logs || []).length === 0
+                    ? '<tr><td colspan="4" class="p-4 text-center text-slate-500">No audit logs.</td></tr>'
+                    : audits.logs.slice(0, 50).map(l => `
+                        <tr class="border-b hover:bg-slate-50">
+                            <td class="p-3 font-medium text-navy">${l.action}</td>
+                            <td class="p-3 text-sm">${l.entity_type || '—'}</td>
+                            <td class="p-3 text-xs text-slate-500">${JSON.stringify(l.details || {}).substring(0, 60)}</td>
+                            <td class="p-3 text-xs text-slate-400">${new Date(l.created_at).toLocaleString()}</td>
+                        </tr>
+                    `).join('');
+
+                // Settings
+                document.getElementById('settingsList').innerHTML = (settings.settings || []).length === 0
+                    ? '<div class="bg-white p-5 rounded-xl border text-slate-500">No settings configured.</div>'
+                    : settings.settings.map(s => `
+                        <div class="bg-white p-4 rounded-xl border flex justify-between">
+                            <div><strong>${s.key}</strong><br><span class="text-xs text-slate-500">${s.category || 'general'}</span></div>
+                            <span class="text-sm text-slate-600">${s.value || '—'}</span>
+                        </div>
+                    `).join('');
+
+                // Revenue by business chart
+                const bizRevenue = {};
+                (transactions.transactions || []).filter(t => t.status === 'paid').forEach(t => {
+                    const name = t.business_name || 'Unassigned';
+                    bizRevenue[name] = (bizRevenue[name] || 0) + Number(t.amount || 0);
+                });
+                const labels = Object.keys(bizRevenue);
+                new Chart(document.getElementById('businessChart').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels.length ? labels : ['No data'],
+                        datasets: [{ label: 'Revenue', data: labels.length ? Object.values(bizRevenue) : [0], backgroundColor: '#475569' }]
+                    },
+                    options: { responsive: true, plugins: { legend: { display: false } } }
+                });
+
+                // Task distribution
+                new Chart(document.getElementById('taskChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Pending','In Progress','Completed'],
+                        datasets: [{ data: [analytics.totalTasks || 0, 0, 0], backgroundColor: ['#D97706','#2563EB','#16A34A'], borderWidth: 0 }]
+                    },
+                    options: { responsive: true, cutout: '70%' }
+                });
+
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function logout() {
+            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
+            window.location.href = 'index.html';
+        }
+
+        loadAll();
+    </script>
+</body>
+</html>
