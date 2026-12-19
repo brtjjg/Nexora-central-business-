@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | Meetings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', light: '#F1F5F9', blue: '#2563EB' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.open { display: flex; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 min-h-screen">
+
+    <!-- Top bar -->
+    <header class="bg-navy text-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md sticky top-0 z-40">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="text-white text-2xl">←</a>
+            <span class="text-xl font-bold tracking-widest">NEXORA <span class="text-xs font-normal text-slate-400 ml-1">Meetings</span></span>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="loadMeetings()" class="text-slate-400 hover:text-white" title="Refresh">🔄</button>
+            <div class="text-right hidden sm:block">
+                <p class="text-sm font-semibold" id="userName">Loading...</p>
+                <p class="text-xs text-slate-400" id="userRole"></p>
+            </div>
+            <div class="w-9 h-9 bg-blue text-white rounded-full flex items-center justify-center font-bold text-sm" id="userInitial">N</div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <div class="flex justify-between items-center mb-6 flex-wrap gap-3">
+            <h1 class="text-2xl font-bold text-navy">Meetings</h1>
+            <button id="newMeetingBtn" onclick="openModal('createModal')" class="hidden bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Meeting</button>
+        </div>
+
+        <div id="meetingsList" class="space-y-4">
+            <div class="bg-white p-6 rounded-xl border text-slate-500">Loading meetings...</div>
+        </div>
+
+    </main>
+
+    <!-- Create Meeting Modal -->
+    <div id="createModal" class="modal">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-xl font-bold text-navy mb-4">Create Meeting</h3>
+            <form onsubmit="createMeeting(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Title *</label>
+                    <input id="mTitle" required class="w-full border rounded-lg p-2" placeholder="e.g., Q1 Planning Meeting">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Description</label>
+                    <textarea id="mDesc" rows="2" class="w-full border rounded-lg p-2" placeholder="Short description"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Agenda</label>
+                    <textarea id="mAgenda" rows="3" class="w-full border rounded-lg p-2" placeholder="1. Item one&#10;2. Item two"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Date & Time *</label>
+                        <input type="datetime-local" id="mWhen" required class="w-full border rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Duration (minutes)</label>
+                        <input type="number" id="mDuration" value="60" min="15" step="15" class="w-full border rounded-lg p-2">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Invite Department</label>
+                    <select id="mDepartment" class="w-full border rounded-lg p-2">
+                        <option value="All">All Active Employees</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Finance">Finance</option>
+                        <option value="HR">HR</option>
+                        <option value="Operations">Operations</option>
+                        <option value="General">General</option>
+                    </select>
+                    <p class="text-xs text-slate-500 mt-1">All selected department employees receive an email invite.</p>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('createModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue text-white rounded-lg font-medium">Create & Invite</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        const CREATOR_ROLES = ['CEO','Director','HR Manager','Department Manager'];
+
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) : '—'; }
+        function fmtTime(d) { return d ? new Date(d).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '—'; }
+
+        async function loadMeetings() {
+            try {
+                const res = await fetch(`${API_URL}/meetings`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Not logged in');
+                const data = await res.json();
+
+                const meRes = await fetch(`${API_URL}/auth/me`, { credentials: 'include' }).then(r => r.json());
+                if (meRes.user) {
+                    document.getElementById('userName').textContent = meRes.user.email;
+                    document.getElementById('userRole').textContent = meRes.user.role;
+                    document.getElementById('userInitial').textContent = meRes.user.email[0].toUpperCase();
+                    if (CREATOR_ROLES.includes(meRes.user.role) || meRes.user.roleLevel === 1) {
+                        document.getElementById('newMeetingBtn').classList.remove('hidden');
+                    }
+                }
+
+                const box = document.getElementById('meetingsList');
+                const meetings = data.meetings || [];
+
+                if (meetings.length === 0) {
+                    box.innerHTML = '<div class="bg-white p-8 rounded-xl border text-center text-slate-500">No meetings yet. ' + (document.getElementById('newMeetingBtn').classList.contains('hidden') ? 'Ask a manager to schedule one.' : 'Click "+ New Meeting" to schedule one.') + '</div>';
+                    return;
+                }
+
+                box.innerHTML = meetings.map(m => {
+                    const statusColors = {
+                        scheduled: 'bg-blue-100 text-blue-700',
+                        live: 'bg-red-100 text-red-700 animate-pulse',
+                        ended: 'bg-slate-100 text-slate-500',
+                        cancelled: 'bg-red-100 text-red-700'
+                    };
+                    const isCancelled = m.status === 'cancelled';
+                    const isEnded = m.status === 'ended';
+                    const canJoin = !isCancelled && !isEnded;
+
+                    return `
+                        <div class="bg-white rounded-xl shadow-sm border ${m.status === 'live' ? 'border-red-500 border-2' : 'border-slate-200'} p-5">
+                            <div class="flex justify-between items-start flex-wrap gap-3">
+                                <div class="flex-1 min-w-[250px]">
+                                    <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                        <h3 class="font-bold text-navy text-lg">${m.title}</h3>
+                                        <span class="px-2 py-0.5 text-xs font-semibold rounded ${statusColors[m.status] || 'bg-slate-100 text-slate-700'}">${m.status.toUpperCase()}</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 mb-2">${m.description || ''}</p>
+                                    <div class="text-xs text-slate-500 space-y-1">
+                                        <p>📅 <strong>${fmtDate(m.scheduled_at)}</strong> at <strong>${fmtTime(m.scheduled_at)}</strong> · ⏱ ${m.duration_minutes} min</p>
+                                        <p>👤 Organized by ${m.creator_name} · 👥 ${m.participants_count} invited</p>
+                                        ${m.agenda ? `<p class="mt-2 whitespace-pre-wrap bg-slate-50 p-2 rounded">${m.agenda}</p>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    ${canJoin ? `<button onclick="joinMeeting('${m.id}')" class="${m.status === 'live' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue hover:bg-blue-700'} text-white px-5 py-2 rounded-lg font-medium">${m.status === 'live' ? '🔴 Join Live' : 'Join Meeting'}</button>` : ''}
+                                    ${m.is_creator && m.status === 'scheduled' ? `<button onclick="endMeeting('${m.id}')" class="bg-slate-200 text-slate-700 px-4 py-1 rounded text-sm">Cancel</button>` : ''}
+                                    ${m.is_creator && m.status === 'live' ? `<button onclick="endMeeting('${m.id}')" class="bg-slate-200 text-slate-700 px-4 py-1 rounded text-sm">End Meeting</button>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                window.location.href = 'index.html';
+            }
+        }
+
+        async function createMeeting(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.textContent = 'Creating...'; btn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_URL}/meetings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        title: document.getElementById('mTitle').value,
+                        description: document.getElementById('mDesc').value,
+                        agenda: document.getElementById('mAgenda').value,
+                        scheduled_at: document.getElementById('mWhen').value,
+                        duration_minutes: parseInt(document.getElementById('mDuration').value),
+                        department: document.getElementById('mDepartment').value
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    alert(`Meeting created! ${data.invitees_count} invitees notified by email.`);
+                    closeModal('createModal');
+                    e.target.reset();
+                    loadMeetings();
+                } else {
+                    alert('Error: ' + (data.error || 'Failed to create meeting'));
+                }
+            } catch (err) {
+                alert('Network error: ' + err.message);
+            } finally {
+                btn.textContent = 'Create & Invite'; btn.disabled = false;
+            }
+        }
+
+        async function joinMeeting(id) {
+            try {
+                const res = await fetch(`${API_URL}/meetings/${id}/join`, { method: 'POST', credentials: 'include' });
+                const data = await res.json();
+                if (res.ok) {
+                    window.location.href = `meeting-room.html?id=${id}`;
+                } else {
+                    alert('Cannot join: ' + (data.error || 'Unknown error'));
+                }
+            } catch (err) { alert('Network error: ' + err.message); }
+        }
+
+        async function endMeeting(id) {
+            if (!confirm("End/cancel this meeting?")) return;
+            try {
+                await fetch(`${API_URL}/meetings/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ status: 'ended' })
+                });
+                loadMeetings();
+            } catch (err) { alert('Network error'); }
+        }
+
+        // Auto-fill datetime with "now + 30 min"
+        document.addEventListener('DOMContentLoaded', () => {
+            const d = new Date(Date.now() + 30 * 60000);
+            const pad = n => String(n).padStart(2, '0');
+            document.getElementById('mWhen').value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        });
+
+        loadMeetings();
+    </script>
+</body>
+</html>
