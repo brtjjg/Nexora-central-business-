@@ -31,7 +31,7 @@ const requireMeetingCreator = (req, res, next) => {
 };
 
 // ============================================================
-// BREVO EMAIL
+// BREVO EMAIL HELPER
 // ============================================================
 async function sendBrevoEmail({ to, subject, htmlContent }) {
     const apiKey = process.env.BREVO_API_KEY;
@@ -39,7 +39,9 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
     const senderName = process.env.BREVO_SENDER_NAME || 'NEXORA Human Resources';
     if (!apiKey || !senderEmail) throw new Error('Brevo env vars missing');
 
-    let recipients = Array.isArray(to) ? to.map(r => typeof r === 'string' ? { email: r } : r) : [{ email: to.email, name: to.name }];
+    let recipients = Array.isArray(to)
+        ? to.map(r => typeof r === 'string' ? { email: r } : r)
+        : [{ email: to.email, name: to.name }];
 
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
@@ -54,8 +56,49 @@ async function sendBrevoEmail({ to, subject, htmlContent }) {
 }
 
 async function getEmployeeByEmail(email) {
-    const { data } = await supabase.from('employees').select('id, full_name, email').eq('email', email).single();
+    const { data } = await supabase.from('employees').select('id, full_name, email, role_id').eq('email', email).single();
     return data;
+}
+
+// ============================================================
+// HELPER: resolve invitees by department list
+// ============================================================
+async function getInviteesByDepartments(departments) {
+    const combined = new Map();
+
+    // All active employees
+    if (!departments || departments.length === 0 || departments.includes('all')) {
+        const { data } = await supabase.from('employees')
+            .select('id, email, full_name').eq('status', 'active');
+        (data || []).forEach(e => combined.set(e.id, e));
+        return Array.from(combined.values());
+    }
+
+    for (const deptName of departments) {
+        // Path A: employees.department_id → departments.name
+        const { data: deptRow } = await supabase.from('departments')
+            .select('id').ilike('name', deptName).maybeSingle();
+        if (deptRow?.id) {
+            const { data: emps } = await supabase.from('employees')
+                .select('id, email, full_name')
+                .eq('department_id', deptRow.id)
+                .eq('status', 'active');
+            (emps || []).forEach(e => combined.set(e.id, e));
+        }
+
+        // Path B: employee_profiles.department text field
+        const { data: profiles } = await supabase
+            .from('employee_profiles')
+            .select('id, department, employees!inner(id, email, full_name, status)')
+            .ilike('department', deptName);
+        (profiles || []).forEach(p => {
+            if (p.employees && p.employees.status === 'active') {
+                combined.set(p.employees.id, p.employees);
+            }
+        });
+    }
+
+    return Array.from(combined.values());
 }
 
 // ============================================================
@@ -66,14 +109,13 @@ router.get('/', requireAuth, async (req, res) => {
         const me = await getEmployeeByEmail(req.user.email);
         if (!me) return res.status(404).json({ error: 'Employee not found' });
 
-        // Get my participation list
         const { data: parts } = await supabase.from('meeting_participants')
             .select('meeting_id').eq('employee_id', me.id);
         const myMeetingIds = (parts || []).map(p => p.meeting_id);
 
-        // Fetch meetings I created OR am a participant of
-        const query = supabase.from('meetings').select('*').order('scheduled_at', { ascending: false });
         let meetings = [];
+        const query = supabase.from('meetings').select('*').order('scheduled_at', { ascending: false });
+
         if (myMeetingIds.length > 0) {
             const { data } = await query.or(`created_by.eq.${me.id},id.in.(${myMeetingIds.join(',')})`);
             meetings = data || [];
@@ -82,7 +124,6 @@ router.get('/', requireAuth, async (req, res) => {
             meetings = data || [];
         }
 
-        // Enrich with participant counts & creator name
         const enriched = await Promise.all(meetings.map(async (m) => {
             const [ { count }, { data: creator }, { data: myPart } ] = await Promise.all([
                 supabase.from('meeting_participants').select('*', { count: 'exact', head: true }).eq('meeting_id', m.id),
@@ -107,18 +148,25 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/meetings — create meeting
+// POST /api/meetings — create meeting with department targeting
 // ============================================================
 router.post('/', requireMeetingCreator, async (req, res) => {
-    const { title, description, agenda, scheduled_at, duration_minutes, department, invite_emails } = req.body;
+    const { title, description, agenda, scheduled_at, duration_minutes, departments } = req.body;
     if (!title) return res.status(400).json({ error: 'Title is required' });
 
     try {
         const me = await getEmployeeByEmail(req.user.email);
+        if (!me) return res.status(404).json({ error: 'Organizer not found' });
+
         const roomId = 'nexora-' + crypto.randomBytes(6).toString('hex');
         const scheduledIso = scheduled_at ? new Date(scheduled_at).toISOString() : new Date().toISOString();
 
-        // 1. Insert meeting
+        // 1. Resolve invitees
+        const invitees = await getInviteesByDepartments(departments || ['all']);
+        // Exclude organizer from invitations (they created it, no need to spam themselves)
+        const filteredInvitees = invitees.filter(e => e.id !== me.id);
+
+        // 2. Insert meeting
         const { data: meeting, error: meetingErr } = await supabase
             .from('meetings')
             .insert([{
@@ -129,99 +177,99 @@ router.post('/', requireMeetingCreator, async (req, res) => {
                 duration_minutes: duration_minutes || 60,
                 room_id: roomId,
                 created_by: me.id,
-                department: department || 'All',
+                department: (departments || ['all']).join(', '),
                 status: 'scheduled'
             }]).select().single();
         if (meetingErr) throw meetingErr;
 
-        // 2. Determine invitees
-        let invitees = [];
-
-        if (Array.isArray(invite_emails) && invite_emails.length > 0) {
-            const { data } = await supabase.from('employees')
-                .select('id, email, full_name').in('email', invite_emails.map(e => e.trim())).eq('status', 'active');
-            invitees = data || [];
-        } else if (department && department !== 'All') {
-            // Match department via employee_profiles.department OR departments.name
-            const combined = new Map();
-
-            const { data: byProfile } = await supabase
-                .from('employee_profiles')
-                .select('id, department, employees!inner(id, email, full_name, status)')
-                .ilike('department', department);
-
-            (byProfile || []).forEach(p => {
-                if (p.employees && p.employees.status === 'active') {
-                    combined.set(p.employees.id, p.employees);
-                }
-            });
-
-            const { data: dept } = await supabase.from('departments')
-                .select('id').ilike('name', department).maybeSingle();
-            if (dept?.id) {
-                const { data: byDept } = await supabase.from('employees')
-                    .select('id, email, full_name').eq('department_id', dept.id).eq('status', 'active');
-                (byDept || []).forEach(e => combined.set(e.id, e));
-            }
-            invitees = Array.from(combined.values());
-        } else {
-            // Invite all active employees
-            const { data } = await supabase.from('employees')
-                .select('id, email, full_name').eq('status', 'active');
-            invitees = data || [];
-        }
-
-        // 3. Insert participants
-        if (invitees.length > 0) {
+        // 3. Insert participants (invitees + organizer)
+        if (filteredInvitees.length > 0) {
             await supabase.from('meeting_participants').insert(
-                invitees.map(e => ({
+                filteredInvitees.map(e => ({
                     meeting_id: meeting.id,
                     employee_id: e.id,
                     status: 'invited'
                 }))
             );
         }
+        // Organizer is auto-added as attended
+        await supabase.from('meeting_participants').upsert({
+            meeting_id: meeting.id,
+            employee_id: me.id,
+            status: 'attended',
+            joined_at: new Date().toISOString()
+        }, { onConflict: 'meeting_id,employee_id' });
 
-        // 4. Send email to each invitee
-        let sent = 0, failed = 0;
-        for (const inv of invitees) {
-            if (!inv.email) continue;
+        // 4. Send notifications (in-app + email) to each invitee
+        const dateStr = new Date(scheduledIso).toLocaleString('en-GB', {
+            weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+
+        let notificationsCreated = 0;
+        let emailsSent = 0, emailsFailed = 0;
+
+        for (const inv of filteredInvitees) {
+            // In-app notification
             try {
-                await sendBrevoEmail({
-                    to: { email: inv.email, name: inv.full_name },
-                    subject: `Meeting Invitation: ${title}`,
-                    htmlContent: `
-                        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
-                            <div style="background:#101E38; padding:20px; text-align:center;">
-                                <h1 style="color:#fff; margin:0; letter-spacing:2px;">NEXORA</h1>
-                                <p style="color:#94a3b8; margin:5px 0 0 0; font-size:11px; letter-spacing:4px;">MEETING INVITATION</p>
-                            </div>
-                            <div style="padding:30px; border:1px solid #e2e8f0; border-top:none;">
-                                <h2 style="color:#101E38; margin-top:0;">${title}</h2>
-                                <p>Hi ${inv.full_name},</p>
-                                <p><strong>${me.full_name}</strong> has invited you to a meeting.</p>
-                                <div style="background:#F1F5F9; border-left:4px solid #2563EB; padding:15px; margin:20px 0;">
-                                    <p style="margin:0 0 6px 0;"><strong>📅 When:</strong> ${new Date(scheduledIso).toLocaleString('en-GB')}</p>
-                                    <p style="margin:0 0 6px 0;"><strong>⏱ Duration:</strong> ${duration_minutes || 60} minutes</p>
-                                    ${agenda ? `<p style="margin:8px 0 0 0; font-size:13px; color:#475569;"><strong>Agenda:</strong> ${agenda}</p>` : ''}
+                const notifMessage = `${me.full_name} invited you to "${title}" on ${dateStr}.` +
+                    (agenda ? `\n\nAgenda: ${agenda}` : '') +
+                    `\n\nOpen the Meetings page to join.`;
+
+                const { error: notifErr } = await supabase.from('notifications').insert([{
+                    employee_id: inv.id,
+                    title: `📅 Meeting Invitation: ${title}`,
+                    message: notifMessage,
+                    type: 'meeting',
+                    is_read: false
+                }]);
+                if (!notifErr) notificationsCreated++;
+            } catch (e) { console.error(`Notif failed for ${inv.email}:`, e.message); }
+
+            // Email
+            if (inv.email) {
+                try {
+                    await sendBrevoEmail({
+                        to: { email: inv.email, name: inv.full_name },
+                        subject: `Meeting Invitation: ${title}`,
+                        htmlContent: `
+                            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+                                <div style="background:#101E38; padding:20px; text-align:center;">
+                                    <h1 style="color:#fff; margin:0; letter-spacing:2px;">NEXORA</h1>
+                                    <p style="color:#94a3b8; margin:5px 0 0 0; font-size:11px; letter-spacing:4px;">MEETING INVITATION</p>
                                 </div>
-                                <div style="text-align:center; margin:30px 0;">
-                                    <a href="https://nexora-central-business-frontend.vercel.app/meeting-room.html?id=${meeting.id}" style="background:#2563EB; color:#fff; padding:12px 24px; text-decoration:none; border-radius:6px; font-weight:bold;">Join Meeting Room</a>
+                                <div style="padding:30px; border:1px solid #e2e8f0; border-top:none;">
+                                    <h2 style="color:#101E38; margin-top:0;">${title}</h2>
+                                    <p>Hi ${inv.full_name},</p>
+                                    <p><strong>${me.full_name}</strong> has invited you to a meeting.</p>
+                                    <div style="background:#F1F5F9; border-left:4px solid #2563EB; padding:15px; margin:20px 0;">
+                                        <p style="margin:0 0 6px 0;"><strong>📅 When:</strong> ${dateStr}</p>
+                                        <p style="margin:0 0 6px 0;"><strong>⏱ Duration:</strong> ${duration_minutes || 60} minutes</p>
+                                        ${agenda ? `<p style="margin:8px 0 0 0; font-size:13px; color:#475569;"><strong>Agenda:</strong> ${agenda}</p>` : ''}
+                                    </div>
+                                    <div style="text-align:center; margin:30px 0;">
+                                        <a href="https://nexora-central-business-frontend.vercel.app/meeting-room.html?id=${meeting.id}" style="background:#2563EB; color:#fff; padding:12px 24px; text-decoration:none; border-radius:6px; font-weight:bold;">Join Meeting Room</a>
+                                    </div>
+                                    <p style="color:#64748b; font-size:12px;">This meeting room opens in your browser. No download required.</p>
                                 </div>
-                                <p style="color:#64748b; font-size:12px;">This meeting room opens in your browser. No download required.</p>
                             </div>
-                        </div>
-                    `
-                });
-                sent++;
-                await new Promise(r => setTimeout(r, 400));
-            } catch (e) {
-                failed++;
-                console.error(`Meeting invite email failed for ${inv.email}:`, e.message);
+                        `
+                    });
+                    emailsSent++;
+                    await new Promise(r => setTimeout(r, 400));
+                } catch (e) {
+                    emailsFailed++;
+                    console.error(`Invite email failed for ${inv.email}:`, e.message);
+                }
             }
         }
 
-        res.status(201).json({ meeting, invitees_count: invitees.length, emailSummary: { sent, failed } });
+        res.status(201).json({
+            meeting,
+            invitees_count: filteredInvitees.length,
+            notificationSummary: { created: notificationsCreated },
+            emailSummary: { sent: emailsSent, failed: emailsFailed }
+        });
     } catch (e) {
         console.error('Create meeting error:', e);
         res.status(500).json({ error: e.message });
@@ -229,7 +277,7 @@ router.post('/', requireMeetingCreator, async (req, res) => {
 });
 
 // ============================================================
-// GET /api/meetings/:id — detail + participants
+// GET /api/meetings/:id
 // ============================================================
 router.get('/:id', requireAuth, async (req, res) => {
     try {
@@ -239,7 +287,6 @@ router.get('/:id', requireAuth, async (req, res) => {
 
         const { data: creator } = await supabase.from('employees')
             .select('full_name, email').eq('id', meeting.created_by).single();
-
         const { data: participants } = await supabase.from('meeting_participants')
             .select('*, employee:employees(id, full_name, email)')
             .eq('meeting_id', req.params.id);
@@ -249,7 +296,7 @@ router.get('/:id', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// POST /api/meetings/:id/join — mark joined, return room URL
+// POST /api/meetings/:id/join
 // ============================================================
 router.post('/:id/join', requireAuth, async (req, res) => {
     try {
@@ -260,7 +307,6 @@ router.post('/:id/join', requireAuth, async (req, res) => {
             .select('room_id, status, created_by').eq('id', req.params.id).single();
         if (!meeting) return res.status(404).json({ error: 'Meeting not found' });
 
-        // Upsert my participation (marks as attended)
         await supabase.from('meeting_participants').upsert({
             meeting_id: req.params.id,
             employee_id: me.id,
@@ -268,7 +314,6 @@ router.post('/:id/join', requireAuth, async (req, res) => {
             status: 'attended'
         }, { onConflict: 'meeting_id,employee_id' });
 
-        // If creator joins for the first time, flip to live
         if (meeting.created_by === me.id && meeting.status === 'scheduled') {
             await supabase.from('meetings').update({ status: 'live' }).eq('id', req.params.id);
         }
@@ -282,18 +327,16 @@ router.post('/:id/join', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// PATCH /api/meetings/:id — update (end / cancel)
+// PATCH /api/meetings/:id
 // ============================================================
 router.patch('/:id', requireAuth, async (req, res) => {
     try {
         const me = await getEmployeeByEmail(req.user.email);
-        const { data: meeting } = await supabase.from('meetings')
-            .select('created_by').eq('id', req.params.id).single();
+        const { data: meeting } = await supabase.from('meetings').select('created_by').eq('id', req.params.id).single();
         if (!meeting) return res.status(404).json({ error: 'Meeting not found' });
         if (meeting.created_by !== me.id && req.user.roleLevel > 2) {
             return res.status(403).json({ error: 'Only the creator can update this meeting' });
         }
-
         const { data, error } = await supabase.from('meetings').update(req.body).eq('id', req.params.id).select().single();
         if (error) throw error;
         res.json({ meeting: data });
@@ -301,18 +344,16 @@ router.patch('/:id', requireAuth, async (req, res) => {
 });
 
 // ============================================================
-// DELETE /api/meetings/:id — cancel
+// DELETE /api/meetings/:id
 // ============================================================
 router.delete('/:id', requireAuth, async (req, res) => {
     try {
         const me = await getEmployeeByEmail(req.user.email);
-        const { data: meeting } = await supabase.from('meetings')
-            .select('created_by').eq('id', req.params.id).single();
+        const { data: meeting } = await supabase.from('meetings').select('created_by').eq('id', req.params.id).single();
         if (!meeting) return res.status(404).json({ error: 'Meeting not found' });
         if (meeting.created_by !== me.id && req.user.roleLevel > 2) {
             return res.status(403).json({ error: 'Only the creator can delete this meeting' });
         }
-
         await supabase.from('meetings').update({ status: 'cancelled' }).eq('id', req.params.id);
         res.json({ success: true });
     } catch (e) { res.status(500).json({ error: e.message }); }
