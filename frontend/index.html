@@ -949,6 +949,61 @@
 
         .promo-link:hover { color: #7dd3fc; }
 
+        /* ================= GOOGLE REVIEW CALLOUT ================= */
+        .review-callout { padding: 0 0 2.8rem; }
+
+        .review-card {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.5rem 1.75rem;
+            border-radius: 18px;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            background:
+                linear-gradient(135deg, rgba(10, 32, 64, 0.95), rgba(7, 19, 40, 0.95)),
+                radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.18), transparent 55%);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
+        }
+
+        .review-icon {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+        }
+
+        .review-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .review-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .review-copy h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+
+        .review-copy p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        .review-cta {
+            flex-shrink: 0;
+        }
+
         /* ================= FOOTER ================= */
         .site-footer {
             background: #040a15;
@@ -1370,6 +1425,15 @@
                 grid-template-rows: none;
                 grid-auto-flow: row;
             }
+
+            .review-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem 1.25rem;
+            }
+
+            .review-cta { width: 100%; }
+            .review-cta .btn { width: 100%; }
         }
 
         @media (max-width: 560px) {
@@ -2677,6 +2741,34 @@
                 </div>
             </div>
         </section>
+
+        <!-- ================= GOOGLE REVIEW CALLOUT ================= -->
+        <section class="review-callout" aria-label="Leave a Google review">
+            <div class="container">
+                <div class="review-card">
+                    <div class="review-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                    </div>
+                    <div class="review-copy">
+                        <h3>Nexora would love your feedback</h3>
+                        <p>Post a review to our Google profile and help us improve.</p>
+                    </div>
+                    <div class="review-cta">
+                        <a href="https://g.page/r/CVt1D3Av0--SEBI/review"
+                           target="_blank"
+                           rel="noopener"
+                           class="btn btn-primary btn-sm">
+                            Post a Review <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- ================= FOOTER ================= -->
@@ -2742,24 +2834,25 @@
                 <div class="footer-col">
                     <h4>Connect With Nexora</h4>
                     <div class="socials">
-                        <a class="social-link" href="https://github.com/brtjjg?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="GitHub">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                        </a>
-                        <a class="social-link" href="https://www.youtube.com/@nex6250?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="YouTube">
+                        <a class="social-link" href="https://www.youtube.com/@nexoracentralbusiness" target="_blank" rel="noopener" aria-label="YouTube">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
-                        </a>
-                        <a class="social-link" href="https://instagram.com/nexoraearn?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="2" width="20" height="20" rx="5"/>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                            </svg>
                         </a>
                         <a class="social-link" href="https://linkedin.com/in/brian-o-355551439?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="LinkedIn">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
                         </a>
-                        <a class="social-link" href="https://www.tiktok.com/@progra.mmer?utm_source=chatgpt.com" target="_blank" rel="noopener" aria-label="TikTok">
+                        <a class="social-link" href="https://www.tiktok.com/@nexoracentralbusiness" target="_blank" rel="noopener" aria-label="TikTok">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A5.9 5.9 0 0 0 15.5 2h-3.2v13.2a2.6 2.6 0 1 1-2.6-2.6c.28 0 .55.05.8.13V9.4a6 6 0 0 0-.8-.05 5.9 5.9 0 1 0 5.9 5.9V8.6a8.8 8.8 0 0 0 4.9 1.48V6.9a5.7 5.7 0 0 1-3.9-1.08z"/></svg>
+                        </a>
+                        <a class="social-link" href="https://facebook.com/groups/1815647206264226/" target="_blank" rel="noopener" aria-label="Facebook Group">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+                        </a>
+                        <a class="social-link" href="https://g.page/r/CVt1D3Av0--SEBI/review" target="_blank" rel="noopener" aria-label="Google Reviews">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
                         </a>
                     </div>
                 </div>
