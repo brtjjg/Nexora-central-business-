@@ -1,0 +1,414 @@
+
+const express = require('express');
+const { createClient } = require('@supabase/supabase-js');
+
+const router = express.Router();
+
+const supabase = createClient(
+    process.env.SUPABASE_URL,
+    process.env.SUPABASE_SERVICE_KEY
+);
+
+const NEWSLETTER_NAME =
+    process.env.NEWSLETTER_NAME || 'Nexora Insights';
+
+const NEWSLETTER_FREQUENCY =
+    process.env.NEWSLETTER_FREQUENCY || 'Monthly';
+
+// Escape HTML values before inserting them into email content.
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+// Validate Brevo configuration.
+function getSenderConfig() {
+    const apiKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.BREVO_SENDER_EMAIL;
+    const senderName =
+        process.env.BREVO_SENDER_NAME || 'Nexora Academy';
+
+    if (!apiKey || !senderEmail) {
+        throw new Error(
+            'Missing Brevo API key or sender email.'
+        );
+    }
+
+    return { apiKey, senderEmail, senderName };
+}
+
+// Send welcome email using Brevo.
+async function sendWelcomeEmail(recipientEmail) {
+    const {
+        apiKey,
+        senderEmail,
+        senderName
+    } = getSenderConfig();
+
+    const safeName = escapeHtml(NEWSLETTER_NAME);
+    const safeSender = escapeHtml(senderName);
+    const safeFrequency = escapeHtml(NEWSLETTER_FREQUENCY);
+
+    const response = await fetch(
+        'https://api.brevo.com/v3/smtp/email',
+        {
+            method: 'POST',
+            headers: {
+                accept: 'application/json',
+                'api-key': apiKey,
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify({
+                sender: {
+                    name: senderName,
+                    email: senderEmail
+                },
+
+                to: [{ email: recipientEmail }],
+
+                subject: `Welcome to ${NEWSLETTER_NAME}`,
+
+                htmlContent: `
+                <!DOCTYPE html>
+                <html>
+                <body style="
+                    margin:0;
+                    background:#f1f5f9;
+                    font-family:Arial,sans-serif;
+                    color:#243247;
+                ">
+                    <div style="
+                        max-width:600px;
+                        margin:24px auto;
+                        background:#ffffff;
+                        border-radius:12px;
+                        overflow:hidden;
+                    ">
+                        <div style="
+                            background:#101e38;
+                            padding:30px;
+                            text-align:center;
+                        ">
+                            <h1 style="color:white;">
+                                NEXORA
+                            </h1>
+
+                            <p style="color:#27c5e8;">
+                                NEXORA INSIGHTS
+                            </p>
+
+                            <h2 style="color:white;">
+                                Welcome aboard!
+                            </h2>
+
+                            <p style="color:#d9e6f4;">
+                                Innovation. Progress. Possibilities.
+                            </p>
+                        </div>
+
+                        <div style="padding:30px;">
+                            <h2 style="color:#101e38;">
+                                Thank you for joining ${safeName}.
+                            </h2>
+
+                            <p>
+                                We're pleased to welcome you
+                                to the Nexora community.
+                            </p>
+
+                            <p>
+                                You'll receive company news,
+                                technology updates, announcements,
+                                services and opportunities.
+                            </p>
+
+                            <p>
+                                <strong>Publication frequency:</strong>
+                                ${safeFrequency}
+                            </p>
+
+                            <p>
+                                Thank you for being part of our journey.
+                            </p>
+
+                            <p>
+                                Regards,<br>
+                                <strong>${safeSender}</strong>
+                            </p>
+                        </div>
+
+                        <div style="
+                            background:#101e38;
+                            padding:18px;
+                            text-align:center;
+                            color:#d9e6f4;
+                            font-size:12px;
+                        ">
+                            Nexora | Innovating Today.
+                            Empowering Tomorrow.
+                        </div>
+                    </div>
+                </body>
+                </html>
+                `
+            })
+        }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            result.message ||
+            result.error ||
+            `Brevo HTTP ${response.status}`
+        );
+    }
+
+    return result.messageId || null;
+}
+
+// Fetch eligible recipients from Supabase.
+async function loadRecipients() {
+    const recipients = new Map();
+
+    // Public subscribers must have consented.
+    const { data: subscribers, error: subscriberError } =
+        await supabase
+            .from('newsletter_subscribers')
+            .select('email')
+            .eq('status', 'active')
+            .eq('consent', true);
+
+    if (subscriberError) throw subscriberError;
+
+    for (const row of subscribers || []) {
+        const email = String(row.email || '')
+            .trim()
+            .toLowerCase();
+
+        if (email) {
+            recipients.set(email, 'public');
+        }
+    }
+
+    // Employees must have active accounts.
+    const { data: employees, error: employeeError } =
+        await supabase
+            .from('employees')
+            .select('email')
+            .ilike('status', 'active')
+            .not('email', 'is', null);
+
+    if (employeeError) throw employeeError;
+
+    for (const row of employees || []) {
+        const email = String(row.email || '')
+            .trim()
+            .toLowerCase();
+
+        if (email && !recipients.has(email)) {
+            recipients.set(email, 'employee');
+        }
+    }
+
+    return recipients;
+}
+
+// Save email delivery log.
+async function recordLog(
+    email,
+    audience,
+    status,
+    messageId = null,
+    errorMessage = null
+) {
+    const now = new Date().toISOString();
+
+    const { error } = await supabase
+        .from('newsletter_email_logs')
+        .upsert({
+            recipient_email: email,
+            audience,
+            email_type: 'welcome',
+            delivery_status: status,
+            brevo_message_id: messageId,
+            error_message: errorMessage,
+            sent_at: status === 'sent' ? now : null
+        }, {
+            onConflict: 'recipient_email,email_type'
+        });
+
+    if (error) throw error;
+}
+
+/*
+ POST /api/newsletter/campaign/welcome
+
+ Required header:
+ x-campaign-secret: YOUR_SECRET
+
+ Mount in server.js:
+ app.use(
+   '/api/newsletter/campaign',
+   require('./routes/newsletter-campaign')
+ );
+*/
+
+router.post('/welcome', async (req, res) => {
+    const configuredSecret =
+        process.env.NEWSLETTER_CAMPAIGN_SECRET;
+
+    const suppliedSecret =
+        req.get('x-campaign-secret');
+
+    if (!configuredSecret) {
+        return res.status(503).json({
+            success: false,
+            error: 'Campaign secret is not configured.'
+        });
+    }
+
+    if (
+        !suppliedSecret ||
+        suppliedSecret !== configuredSecret
+    ) {
+        return res.status(401).json({
+            success: false,
+            error: 'Unauthorized.'
+        });
+    }
+
+    try {
+        getSenderConfig();
+
+        const recipients = await loadRecipients();
+
+        const report = {
+            success: true,
+            eligible: recipients.size,
+            sent: 0,
+            skipped: 0,
+            failed: 0,
+            results: []
+        };
+
+        for (const [email, audience] of recipients.entries()) {
+
+            // Check whether welcome email was already sent.
+            const { data: existingLog, error: lookupError } =
+                await supabase
+                    .from('newsletter_email_logs')
+                    .select('delivery_status')
+                    .eq('recipient_email', email)
+                    .eq('email_type', 'welcome')
+                    .maybeSingle();
+
+            if (lookupError) {
+                report.failed++;
+
+                report.results.push({
+                    email,
+                    status: 'failed',
+                    reason: lookupError.message
+                });
+
+                continue;
+            }
+
+            if (
+                existingLog?.delivery_status === 'sent' ||
+                existingLog?.delivery_status === 'delivered'
+            ) {
+                report.skipped++;
+
+                report.results.push({
+                    email,
+                    status: 'skipped',
+                    reason: 'Welcome email already sent.'
+                });
+
+                continue;
+            }
+
+            try {
+                // Record attempt.
+                await recordLog(
+                    email,
+                    audience,
+                    'pending'
+                );
+
+                // Send email.
+                const messageId =
+                    await sendWelcomeEmail(email);
+
+                // Record successful Brevo acceptance.
+                await recordLog(
+                    email,
+                    audience,
+                    'sent',
+                    messageId
+                );
+
+                report.sent++;
+
+                report.results.push({
+                    email,
+                    status: 'sent',
+                    messageId
+                });
+
+            } catch (sendError) {
+                const reason =
+                    sendError.message ||
+                    'Email sending failed.';
+
+                try {
+                    await recordLog(
+                        email,
+                        audience,
+                        'failed',
+                        null,
+                        reason
+                    );
+                } catch (logError) {
+                    console.error(
+                        '[Newsletter Log Error]',
+                        logError.message
+                    );
+                }
+
+                report.failed++;
+
+                report.results.push({
+                    email,
+                    status: 'failed',
+                    reason
+                });
+            }
+        }
+
+        return res.status(200).json(report);
+
+    } catch (error) {
+        console.error(
+            '[Newsletter Campaign]',
+            error.message
+        );
+
+        return res.status(500).json({
+            success: false,
+            error:
+                error.message ||
+                'Could not run welcome campaign.'
+        });
+    }
+});
+
+module.exports = router;
