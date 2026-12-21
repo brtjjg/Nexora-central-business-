@@ -376,19 +376,27 @@ function buildWelcomeEmail() {
                 ` : ''}
 
             </div>
-            <!-- FULL-WIDTH NEWSLETTER BANNER -->
+            <!-- SINGLE FULL-WIDTH NEWSLETTER BANNER -->
 ${banner ? `
-    <div style="
-        width:100%;
-        margin:0;
-        padding:0;
-        line-height:0;
-    ">
-        ${banner.replace(
-            'max-width:620px',
-            'max-width:100%'
-        )}
-    </div>
+<div style="
+    width:100%;
+    margin:0;
+    padding:0;
+    line-height:0;
+">
+    <img
+        src="${escapeHtml(BANNER_URL)}"
+        alt="Students studying and professionals working online"
+        style="
+            display:block;
+            width:100%;
+            max-width:100%;
+            height:auto;
+            margin:0;
+            border:0;
+        "
+    >
+</div>
 ` : ''}
 
 
