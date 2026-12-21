@@ -2,969 +2,2249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>General Profile Creation Guide | Nexora</title>
+<title>Profile Creation Guide | Nexora</title>
 
-    <meta name="description" content="Learn how to create, verify, access, manage and secure your Nexora profile through our illustrated step-by-step guide.">
+<meta name="description" content="Explore the official Nexora General Profile Creation Guide. Learn how to register, verify, access, manage and secure your Nexora account.">
+<meta name="theme-color" content="#101E38">
+<meta name="robots" content="index, follow">
 
-    <meta name="theme-color" content="#101E38">
+<style>
+:root {
+    color-scheme: light;
+    --navy: #101E38;
+    --blue: #153E75;
+    --cyan: #22D3EE;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFC;
+    --text: #172B4D;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --success: #059669;
+    --shadow: 0 8px 30px rgba(16,30,56,.07);
+    --header-height: 68px;
+}
 
-    <style>
-        :root {
-            --navy: #101E38;
-            --blue: #153E75;
-            --cyan: #22D3EE;
-            --background: #F1F5F9;
-            --white: #FFFFFF;
-            --text: #334155;
-            --muted: #64748B;
-            --border: #E2E8F0;
-        }
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0B1220;
+    --surface: #111C30;
+    --surface-alt: #17243B;
+    --text: #E2E8F0;
+    --muted: #A3B3C8;
+    --border: #293A54;
+    --shadow: 0 8px 30px rgba(0,0,0,.2);
+}
 
-        * {
-            box-sizing: border-box;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 20px;
-        }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
 
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--navy);
-            font-family: system-ui, -apple-system,
-                         BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.7;
-        }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    transition: background .25s, color .25s;
+}
 
-        a {
-            color: var(--blue);
-            font-weight: 600;
-            text-decoration: none;
-        }
+button, input {
+    font: inherit;
+}
 
-        a:hover {
-            text-decoration: underline;
-        }
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-        /* HEADER */
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        header {
-            background: linear-gradient(
-                135deg,
-                var(--navy),
-                var(--blue)
-            );
-            color: var(--white);
-            padding: 38px 20px;
-            text-align: center;
-        }
+button {
+    cursor: pointer;
+}
 
-        .header-content {
-            max-width: 850px;
-            margin: auto;
-        }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
 
-        .brand {
-            display: inline-block;
-            color: var(--cyan);
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
+[hidden] {
+    display: none !important;
+}
 
-        header h1 {
-            font-size: clamp(27px, 5vw, 42px);
-            line-height: 1.2;
-            margin: 12px 0;
-        }
+/* =========================
+   TOP READING PROGRESS
+========================= */
 
-        header p {
-            max-width: 650px;
-            margin: 12px auto;
-            color: #E2E8F0;
-        }
+#reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--cyan);
+    z-index: 2000;
+    transition: width .1s linear;
+}
 
-        .back-link {
-            display: inline-block;
-            color: var(--cyan);
-            margin-bottom: 15px;
-        }
+/* =========================
+   TOP NAVIGATION
+========================= */
 
-        /* MAIN */
+.topbar {
+    position: sticky;
+    top: 4px;
+    z-index: 1000;
+    min-height: var(--header-height);
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
 
-        main {
-            width: 100%;
-            max-width: 850px;
-            margin: auto;
-            padding: 20px 16px 45px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 19px;
+}
 
-        .introduction {
-            background: var(--white);
-            border-radius: 14px;
-            padding: 22px;
-            margin: 10px 0 25px;
-            border: 1px solid var(--border);
-        }
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--cyan);
+    border-radius: 10px;
+    color: var(--cyan);
+    font-weight: 900;
+}
 
-        .introduction h2 {
-            margin-top: 0;
-        }
+.brand small {
+    display: block;
+    font-size: 9px;
+    color: #A5F3FC;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
 
-        .introduction p {
-            color: var(--text);
-        }
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        /* TABLE OF CONTENTS */
+.icon-button {
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.07);
+    color: white;
+    border-radius: 9px;
+    padding: 7px 11px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+}
 
-        .contents {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 25px;
-        }
+.icon-button:hover {
+    background: rgba(34,211,238,.16);
+    border-color: var(--cyan);
+}
 
-        .contents h2 {
-            margin-top: 0;
-        }
+.menu-toggle {
+    display: none;
+}
 
-        .contents ol {
-            padding-left: 22px;
-            margin-bottom: 0;
-        }
+/* =========================
+   PAGE LAYOUT
+========================= */
 
-        .contents li {
-            margin: 8px 0;
-        }
+.layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0,1fr);
+    max-width: 1500px;
+    margin: auto;
+    min-height: calc(100vh - var(--header-height));
+}
 
-        /* GUIDE SECTIONS */
+/* =========================
+   SIDEBAR
+========================= */
 
-        .step {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px;
-            margin: 22px 0;
-            box-shadow: 0 6px 20px rgba(16,30,56,.06);
-        }
+.sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 4px);
+    height: calc(100vh - var(--header-height) - 4px);
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    z-index: 900;
+}
 
-        .step-number {
-            display: inline-block;
-            background: #E0F7FA;
-            color: var(--blue);
-            padding: 5px 12px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
+.sidebar-heading {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 10px 13px;
+}
 
-        .step h2 {
-            margin: 5px 0 12px;
-            font-size: 22px;
-        }
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-        .step p {
-            color: var(--text);
-        }
+.sidebar-links li {
+    margin: 4px 0;
+}
 
-        /* ILLUSTRATIONS */
+.sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 11px;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
 
-        .illustration {
-            display: block;
-            width: 100%;
-            max-width: 100%;
-            height: auto;
-            aspect-ratio: 3 / 2;
-            object-fit: contain;
-            background: #F8FAFC;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin: 18px 0;
-            transition: transform .25s ease,
-                        box-shadow .25s ease;
-        }
+.sidebar-links a:hover {
+    background: var(--surface-alt);
+    color: var(--blue);
+}
 
-        .illustration:hover {
-            transform: scale(1.01);
-            box-shadow: 0 8px 22px rgba(16,30,56,.12);
-        }
+.sidebar-links a.active {
+    color: var(--blue);
+    background: rgba(34,211,238,.12);
+    border-left: 3px solid var(--cyan);
+}
 
-        .image-caption {
-            font-size: 13px;
-            color: var(--muted);
-            text-align: center;
-            margin-top: -10px;
-        }
+html[data-theme="dark"] .sidebar-links a.active {
+    color: var(--cyan);
+}
 
-        /* NAVIGATION */
+.link-number {
+    min-width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-alt);
+    border-radius: 6px;
+    font-size: 11px;
+}
 
-        .step-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            border-top: 1px solid var(--border);
-            padding-top: 18px;
-            margin-top: 20px;
-        }
+.completed-mark {
+    margin-left: auto;
+    color: var(--success);
+}
 
-        .nav-link {
-            display: inline-block;
-            padding: 9px 15px;
-            border-radius: 8px;
-            background: #EAF2FF;
-        }
+.sidebar-progress {
+    margin: 27px 8px 20px;
+    padding: 16px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
 
-        .nav-link:hover {
-            background: #DCEBFF;
-            text-decoration: none;
-        }
+.sidebar-progress strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
 
-        /* SECURITY NOTICE */
+.progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--border);
+}
 
-        .security {
-            background: #ECFEFF;
-            border: 1px solid #A5F3FC;
-            border-radius: 14px;
-            padding: 22px;
-            margin: 25px 0;
-        }
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,var(--blue),var(--cyan));
+    transition: width .3s;
+}
 
-        .security h2 {
-            margin-top: 0;
-        }
+.progress-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
 
-        /* FOOTER */
+.sidebar-footer {
+    border-top: 1px solid var(--border);
+    padding: 18px 10px 0;
+    margin-top: 25px;
+    font-size: 12px;
+    color: var(--muted);
+}
 
-        footer {
-            background: var(--navy);
-            color: #CBD5E1;
-            padding: 35px 20px;
-            text-align: center;
-        }
+.sidebar-footer a {
+    display: block;
+    margin: 9px 0;
+}
 
-        footer h2 {
-            color: var(--white);
-            margin-top: 0;
-        }
+/* =========================
+   MAIN CONTENT
+========================= */
 
-        footer p {
-            font-size: 14px;
-        }
+.content {
+    min-width: 0;
+    padding: 35px clamp(16px,4vw,55px) 65px;
+    max-width: 1100px;
+}
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin: 18px 0;
-        }
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(27px,5vw,52px);
+    background: linear-gradient(125deg,#101E38,#153E75 70%,#075985);
+    color: white;
+    border-radius: 19px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
 
-        footer a {
-            color: var(--cyan);
-        }
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
 
-        .copyright {
-            border-top: 1px solid #334155;
-            padding-top: 18px;
-            margin-top: 22px;
-            font-size: 13px;
-        }
+.hero::before {
+    width: 280px;
+    height: 280px;
+    right: -90px;
+    top: -130px;
+    border: 1px solid rgba(34,211,238,.35);
+    box-shadow: 0 0 0 35px rgba(34,211,238,.04),
+                0 0 0 70px rgba(34,211,238,.03);
+}
 
-        /* MOBILE */
+.hero::after {
+    width: 180px;
+    height: 180px;
+    right: 100px;
+    bottom: -140px;
+    background: rgba(34,211,238,.08);
+}
 
-        @media (max-width: 600px) {
-            header {
-                padding: 28px 16px;
-            }
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
 
-            main {
-                padding: 14px 12px 30px;
-            }
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
 
-            .step {
-                padding: 16px;
-                margin: 16px 0;
-            }
+.hero h1 {
+    font-size: clamp(29px,4vw,43px);
+    line-height: 1.2;
+    margin: 13px 0;
+}
 
-            .step h2 {
-                font-size: 19px;
-            }
+.hero p {
+    max-width: 670px;
+    color: #DCEAFB;
+    font-size: 15px;
+}
 
-            .illustration {
-                aspect-ratio: 3 / 2;
-            }
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+}
 
-            .step-nav {
-                gap: 8px;
-            }
+.primary-button,
+.secondary-button {
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
 
-            .nav-link {
-                font-size: 13px;
-                padding: 8px 11px;
-            }
-        }
+.primary-button {
+    background: var(--cyan);
+    color: var(--navy);
+}
 
-    </style>
+.secondary-button {
+    color: white;
+    background: rgba(255,255,255,.1);
+    border-color: rgba(255,255,255,.3);
+}
+
+.primary-button:hover {
+    background: #67E8F9;
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,.2);
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 16px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 45px 13px 43px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    border-radius: 9px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34,211,238,.12);
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+.clear-search {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 19px;
+}
+
+.search-hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 7px 2px 0;
+}
+
+.search-empty {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    margin: 22px 0;
+    box-shadow: var(--shadow);
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.panel p {
+    color: var(--muted);
+}
+
+.info-strip {
+    background: rgba(34,211,238,.09);
+    border-left: 4px solid var(--cyan);
+    padding: 14px 17px;
+    border-radius: 7px;
+    color: var(--text);
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+/* =========================
+   STEP CARDS
+========================= */
+
+.step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: clamp(17px,3vw,28px);
+    margin: 25px 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 90px;
+    transition: border-color .2s;
+}
+
+.step.current {
+    border-color: rgba(34,211,238,.7);
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.step-label {
+    display: inline-block;
+    background: rgba(34,211,238,.13);
+    color: var(--blue);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+html[data-theme="dark"] .step-label {
+    color: var(--cyan);
+}
+
+.step h2 {
+    font-size: clamp(19px,2.5vw,24px);
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.complete-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.complete-control input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+.step.completed {
+    border-color: rgba(5,150,105,.5);
+}
+
+.step.completed .step-label {
+    background: rgba(5,150,105,.13);
+    color: var(--success);
+}
+
+/* =========================
+   IMAGE PRESENTATION
+========================= */
+
+.image-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-alt);
+    overflow: hidden;
+    margin: 19px 0 7px;
+}
+
+.image-open img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    transition: transform .3s;
+}
+
+.image-open:hover img {
+    transform: scale(1.015);
+}
+
+.image-hint {
+    text-align: center;
+    font-size: 11px !important;
+    color: var(--muted);
+    margin: 7px 0 19px;
+}
+
+.step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.nav-link {
+    display: inline-block;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nav-link:hover {
+    border-color: var(--cyan);
+    text-decoration: none;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq-list {
+    display: grid;
+    gap: 10px;
+}
+
+.faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.faq-question span:last-child {
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.faq-answer {
+    padding: 0 15px 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+/* =========================
+   SECURITY
+========================= */
+
+.security {
+    border: 1px solid rgba(34,211,238,.4);
+    background: rgba(34,211,238,.07);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.security h2 {
+    margin-top: 0;
+}
+
+.security li {
+    margin: 9px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =========================
+   IMAGE ZOOM MODAL
+========================= */
+
+.image-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: rgba(3,10,25,.95);
+    color: white;
+    z-index: 3000;
+}
+
+.image-modal::backdrop {
+    background: rgba(3,10,25,.95);
+}
+
+.modal-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 25px;
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+}
+
+.modal-caption {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    color: #CBD5E1;
+}
+
+.modal-close {
+    position: absolute;
+    top: 17px;
+    right: 20px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.1);
+    color: white;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-size: 15px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--navy);
+    color: #CBD5E1;
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.footer-tagline {
+    color: #A5F3FC;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 22px 0;
+}
+
+.footer-links a {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 18px;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+/* =========================
+   MOBILE SIDEBAR
+========================= */
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media(max-width:900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: calc(var(--header-height) + 4px);
+        left: 0;
+        bottom: 0;
+        width: min(300px,85vw);
+        height: auto;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        box-shadow: 10px 0 35px rgba(0,0,0,.18);
+        z-index: 1200;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: calc(var(--header-height) + 4px) 0 0;
+        background: rgba(0,0,0,.48);
+        z-index: 1100;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    .content {
+        width: 100%;
+        margin: auto;
+        padding: 25px clamp(13px,4vw,35px) 45px;
+    }
+}
+
+@media(max-width:550px) {
+    .topbar {
+        padding: 0 13px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    .top-actions {
+        gap: 6px;
+    }
+
+    .icon-button {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 6px 9px;
+    }
+
+    .hero {
+        border-radius: 13px;
+        padding: 26px 20px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .step-header {
+        flex-wrap: wrap;
+    }
+
+    .complete-control {
+        margin-left: 0;
+    }
+
+    .step-nav {
+        align-items: stretch;
+    }
+
+    .nav-link {
+        text-align: center;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+    :root {
+        color-scheme: light;
+        --bg: white;
+        --surface: white;
+        --surface-alt: white;
+        --text: #111827;
+        --muted: #374151;
+        --border: #D1D5DB;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 11pt;
+    }
+
+    #reading-progress,
+    .topbar,
+    .sidebar,
+    .sidebar-overlay,
+    .search-panel,
+    .hero-actions,
+    .step-nav,
+    .complete-control,
+    footer .footer-links,
+    .image-modal,
+    .image-hint,
+    .no-print {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .content {
+        max-width: none;
+        padding: 0;
+    }
+
+    .hero {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #999;
+        box-shadow: none;
+        padding: 20px;
+    }
+
+    .hero p,
+    .hero .eyebrow {
+        color: #333 !important;
+    }
+
+    .step,
+    .panel,
+    .security {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #CCC;
+        page-break-inside: avoid;
+    }
+
+    .step {
+        margin: 15px 0;
+    }
+
+    .image-open img {
+        max-height: 350px;
+    }
+
+    .faq-answer[hidden] {
+        display: block !important;
+    }
+
+    .faq-item {
+        break-inside: avoid;
+    }
+
+    footer {
+        background: white !important;
+        color: black !important;
+        border-top: 1px solid #CCC;
+    }
+
+    footer .footer-brand,
+    footer .footer-tagline {
+        color: black !important;
+    }
+
+    a {
+        text-decoration: none;
+        color: black !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<div id="reading-progress" aria-hidden="true"></div>
 
-<header id="top">
+<!-- TOP NAVIGATION -->
 
-    <div class="header-content">
+<header class="topbar">
 
-        <a class="back-link" href="index.html">
-            ← Back to Nexora Home
-        </a>
+    <div class="brand">
+        <span class="brand-mark">N</span>
+        <span>
+            NEXORA
+            <small>HELP CENTRE</small>
+        </span>
+    </div>
 
-        <div class="brand">NEXORA</div>
+    <div class="top-actions">
 
-        <h1>General Profile Creation Guide</h1>
+        <button class="icon-button menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false">
+            ☰
+        </button>
 
-        <p>
-            Your step-by-step guide to creating, verifying,
-            accessing and managing your Nexora profile.
-        </p>
+        <button class="icon-button"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                title="Change appearance">
+            ◐
+        </button>
 
-        <p>
-            Screens, fields and verification requirements
-            may differ between Nexora platforms.
-            The illustrations are examples to help you
-            understand the general process.
-        </p>
+        <button class="icon-button"
+                id="printButton"
+                type="button"
+                aria-label="Print guide"
+                title="Print or save as PDF">
+            ⎙ <span class="desktop-label">Print</span>
+        </button>
 
     </div>
 
 </header>
 
 
-<main>
+<!-- SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <p class="sidebar-heading">Documentation</p>
+
+        <ul class="sidebar-links">
+
+            <li>
+                <a href="#overview" class="active">
+                    <span class="link-number">⌂</span>
+                    Overview
+                </a>
+            </li>
+
+            <li>
+                <a href="#step1">
+                    <span class="link-number">01</span>
+                    Open registration
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step2">
+                    <span class="link-number">02</span>
+                    Choose sign-in
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step3">
+                    <span class="link-number">03</span>
+                    Enter your details
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step4">
+                    <span class="link-number">04</span>
+                    Review information
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step5">
+                    <span class="link-number">05</span>
+                    Verify contacts
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step6">
+                    <span class="link-number">06</span>
+                    Additional checks
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step7">
+                    <span class="link-number">07</span>
+                    Account approval
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step8">
+                    <span class="link-number">08</span>
+                    Open dashboard
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step9">
+                    <span class="link-number">09</span>
+                    Manage profile
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#step10">
+                    <span class="link-number">10</span>
+                    Recover account
+                    <span class="completed-mark" hidden>✓</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#faq">
+                    <span class="link-number">?</span>
+                    Frequently Asked Questions
+                </a>
+            </li>
 
-    <!-- INTRODUCTION -->
-
-    <section class="introduction">
-
-        <h2>Welcome to Nexora</h2>
-
-        <p>
-            Nexora provides digital platforms and services
-            designed to make accessing information,
-            technology and other services easier.
-        </p>
-
-        <p>
-            This guide explains the general process of
-            creating an account, submitting your information,
-            completing verification and accessing your
-            personal dashboard.
-        </p>
-
-        <p>
-            Always use the official website of the particular
-            Nexora platform you intend to access.
-        </p>
-
-    </section>
-
-
-    <!-- TABLE OF CONTENTS -->
-
-    <nav class="contents" aria-label="Guide contents">
-
-        <h2>Guide Contents</h2>
-
-        <ol>
-            <li><a href="#step1">Open the registration page</a></li>
-            <li><a href="#step2">Choose a sign-in method</a></li>
-            <li><a href="#step3">Enter your details</a></li>
-            <li><a href="#step4">Review your information</a></li>
-            <li><a href="#step5">Verify your contact details</a></li>
-            <li><a href="#step6">Complete additional checks</a></li>
-            <li><a href="#step7">Wait for approval</a></li>
-            <li><a href="#step8">Open your dashboard</a></li>
-            <li><a href="#step9">Manage your profile</a></li>
-            <li><a href="#step10">Recover account access</a></li>
-        </ol>
-
-    </nav>
-
-
-    <!-- STEP 1 -->
-
-    <section class="step" id="step1">
-
-        <span class="step-number">STEP 01</span>
-
-        <h2>Open the Registration Page</h2>
-
-        <p>
-            Visit the official Nexora platform you want to
-            use. Locate the registration area, which may
-            be labelled Create Account, Register or Sign Up.
-        </p>
-
-        <p>
-            Select the registration option and wait for the
-            account creation page to load. Make sure the
-            website address belongs to the official platform.
-        </p>
-
-        <a href="assets/images/guides/01-open-registration.svg"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Open registration illustration in full size">
-
-            <img class="illustration"
-                 src="assets/images/guides/01-open-registration.svg"
-                 alt="Illustration showing how to open the registration page"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 01: Opening the registration page.
-            Select the image to enlarge it.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#top">↑ Back to top</a>
-            <a class="nav-link" href="#step2">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 2 -->
-
-    <section class="step" id="step2">
-
-        <span class="step-number">STEP 02</span>
-
-        <h2>Choose a Sign-in Method</h2>
-
-        <p>
-            Review the available registration and
-            authentication options. Depending on the
-            platform, you may be able to register using
-            Google, email or another supported method.
-        </p>
-
-        <p>
-            Select your preferred supported method and
-            follow the instructions displayed on the screen.
-            Google authentication is not required on
-            platforms that support alternative methods.
-        </p>
-
-        <a href="assets/images/guides/02-choose-signin.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/02-choose-signin.svg"
-                 alt="Illustration showing available sign-in methods"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 02: Selecting a sign-in method.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step1">← Previous</a>
-            <a class="nav-link" href="#step3">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 3 -->
-
-    <section class="step" id="step3">
-
-        <span class="step-number">STEP 03</span>
-
-        <h2>Enter Your Personal Details</h2>
-
-        <p>
-            Complete the registration fields presented
-            by the platform. Depending on the service,
-            these may include your full name, email address,
-            phone number and other relevant information.
-        </p>
-
-        <p>
-            Provide accurate information. Use an active
-            email address and a phone number you can access.
-            If the platform requires a password, create a
-            strong and unique password.
-        </p>
-
-        <p>
-            Never enter false information or use another
-            person's details without lawful authority.
-        </p>
-
-        <a href="assets/images/guides/03-enter-details.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/03-enter-details.svg"
-                 alt="Illustration showing how to enter personal details"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 03: Completing registration details.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step2">← Previous</a>
-            <a class="nav-link" href="#step4">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 4 -->
-
-    <section class="step" id="step4">
-
-        <span class="step-number">STEP 04</span>
-
-        <h2>Review Your Information</h2>
-
-        <p>
-            Before submitting your registration,
-            carefully review the information you have entered.
-        </p>
-
-        <p>
-            Check your spelling, email address, phone number
-            and any other requested information. Correct
-            mistakes before proceeding.
-        </p>
-
-        <p>
-            Accurate information helps prevent account
-            registration errors, communication difficulties
-            and problems accessing platform services.
-        </p>
-
-        <a href="assets/images/guides/04-review-details.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/04-review-details.svg"
-                 alt="Illustration showing how to review registration details"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 04: Reviewing submitted information.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step3">← Previous</a>
-            <a class="nav-link" href="#step5">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 5 -->
-
-    <section class="step" id="step5">
-
-        <span class="step-number">STEP 05</span>
-
-        <h2>Verify Your Contact Details</h2>
-
-        <p>
-            Some Nexora platforms require users to verify
-            their email address or phone number before
-            completing registration.
-        </p>
-
-        <p>
-            If you receive a verification code, open the
-            relevant email or SMS and enter the code
-            on the official registration page.
-        </p>
-
-        <p>
-            Never share verification codes, passwords
-            or authentication links with other people.
-        </p>
-
-        <a href="assets/images/guides/05-verify-contact.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/05-verify-contact.svg"
-                 alt="Illustration showing contact verification"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 05: Verifying your contact details.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step4">← Previous</a>
-            <a class="nav-link" href="#step6">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 6 -->
-
-    <section class="step" id="step6">
-
-        <span class="step-number">STEP 06</span>
-
-        <h2>Complete Additional Verification Checks</h2>
-
-        <p>
-            Certain Nexora services may require additional
-            information or verification before an account
-            can be fully activated.
-        </p>
-
-        <p>
-            These requirements depend on the particular
-            service. They may include additional profile
-            information, supporting documents or other
-            verification procedures.
-        </p>
-
-        <p>
-            Submit only the information requested by
-            the official platform. Ensure that any uploaded
-            documents are accurate and readable.
-        </p>
-
-        <a href="assets/images/guides/06-complete-checks.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/06-complete-checks.svg"
-                 alt="Illustration showing additional verification checks"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 06: Completing additional checks.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step5">← Previous</a>
-            <a class="nav-link" href="#step7">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 7 -->
-
-    <section class="step" id="step7">
-
-        <span class="step-number">STEP 07</span>
-
-        <h2>Wait for Approval, Where Required</h2>
-
-        <p>
-            Some services may require an administrator
-            or authorised team to review your registration.
-        </p>
-
-        <p>
-            During this period, your account may display
-            a pending, under review or awaiting approval status.
-        </p>
-
-        <p>
-            Monitor your email and platform notifications
-            for updates. If additional information is
-            requested, follow the instructions provided
-            through official communication channels.
-        </p>
-
-        <a href="assets/images/guides/07-wait-approval.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/07-wait-approval.svg"
-                 alt="Illustration showing an account awaiting approval"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 07: Waiting for account approval.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step6">← Previous</a>
-            <a class="nav-link" href="#step8">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 8 -->
-
-    <section class="step" id="step8">
-
-        <span class="step-number">STEP 08</span>
-
-        <h2>Open Your Dashboard</h2>
-
-        <p>
-            Once registration is complete and any required
-            verification or approval has been granted,
-            access the platform using your registered
-            authentication method.
-        </p>
-
-        <p>
-            Locate Dashboard, My Account or the equivalent
-            navigation option. Your dashboard provides
-            access to the features and services available
-            to your account.
-        </p>
-
-        <p>
-            Remember that dashboard layouts and available
-            functions differ between Nexora platforms.
-        </p>
-
-        <a href="assets/images/guides/08-open-dashboard.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/08-open-dashboard.svg"
-                 alt="Illustration showing how to open the user dashboard"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 08: Accessing your dashboard.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step7">← Previous</a>
-            <a class="nav-link" href="#step9">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 9 -->
-
-    <section class="step" id="step9">
-
-        <span class="step-number">STEP 09</span>
-
-        <h2>Manage and Secure Your Profile</h2>
-
-        <p>
-            Keep your account information accurate and
-            up to date. Review the available profile,
-            security and notification settings regularly.
-        </p>
-
-        <p>
-            Protect your login credentials and avoid
-            accessing your account on untrusted devices.
-            If you use a shared device, always sign out
-            after completing your activities.
-        </p>
-
-        <p>
-            Certain profile changes may require additional
-            verification before they take effect.
-        </p>
-
-        <a href="assets/images/guides/09-manage-profile.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/09-manage-profile.svg"
-                 alt="Illustration showing how to manage a user profile"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 09: Managing your profile.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step8">← Previous</a>
-            <a class="nav-link" href="#step10">Next step →</a>
-        </nav>
-
-    </section>
-
-
-    <!-- STEP 10 -->
-
-    <section class="step" id="step10">
-
-        <span class="step-number">STEP 10</span>
-
-        <h2>Recover Account Access</h2>
-
-        <p>
-            If you cannot access your account, visit
-            the official login page and look for
-            Forgot Password or the available account
-            recovery option.
-        </p>
-
-        <p>
-            Follow the recovery instructions and use
-            the registered email address or phone number
-            where required.
-        </p>
-
-        <p>
-            Never disclose your password or recovery
-            codes to anyone, including individuals
-            claiming to represent customer support.
-        </p>
-
-        <a href="assets/images/guides/10-recover-access.svg"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <img class="illustration"
-                 src="assets/images/guides/10-recover-access.svg"
-                 alt="Illustration showing how to recover account access"
-                 width="600"
-                 height="400"
-                 loading="lazy">
-
-        </a>
-
-        <p class="image-caption">
-            Illustration 10: Recovering account access.
-        </p>
-
-        <nav class="step-nav">
-            <a class="nav-link" href="#step9">← Previous</a>
-            <a class="nav-link" href="#top">↑ Back to top</a>
-        </nav>
-
-    </section>
-
-
-    <!-- SECURITY NOTICE -->
-
-    <section class="security">
-
-        <h2>Important Account Security Notice</h2>
-
-        <p>
-            Your Nexora account is your responsibility.
-            Always protect your personal information
-            and authentication credentials.
-        </p>
-
-        <ul>
-            <li>Use official Nexora websites and platforms.</li>
-            <li>Never share your password or verification codes.</li>
-            <li>Do not submit false registration information.</li>
-            <li>Keep your registered contact details updated.</li>
-            <li>Report suspicious account activity through official support channels.</li>
-            <li>Review the applicable Privacy Policy and Terms and Conditions.</li>
         </ul>
 
-    </section>
+        <div class="sidebar-progress">
+
+            <strong>Your learning progress</strong>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="completionProgress"></div>
+            </div>
+
+            <div class="progress-caption">
+                <span id="completedCount">0 of 10 completed</span>
+                <span id="completionPercentage">0%</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+
+            <strong>Nexora Resources</strong>
+
+            <a href="index.html">← Main Website</a>
+
+            <a href="privacy-policy.html">Privacy Policy</a>
+
+            <a href="terms-and-conditions.html">
+                Terms &amp; Conditions
+            </a>
+
+        </div>
+
+    </aside>
 
 
-    <!-- CONCLUSION -->
+    <!-- MAIN CONTENT -->
 
-    <section class="introduction">
+    <main class="content">
 
-        <h2>Thank You for Choosing Nexora</h2>
+        <!-- HERO -->
 
-        <p>
-            We appreciate your interest in Nexora and
-            encourage you to explore the available
-            platforms and services.
-        </p>
+        <section class="hero" id="overview">
 
-        <p>
-            This guide provides general registration
-            instructions. Always follow the specific
-            instructions displayed by the Nexora platform
-            you are accessing.
-        </p>
+            <div class="hero-content">
 
-        <a href="index.html">Return to Nexora Home →</a>
+                <div class="eyebrow">
+                    NEXORA DIGITAL EXPERIENCE
+                </div>
 
-    </section>
+                <h1>General Profile Creation Guide</h1>
 
-</main>
+                <p>
+                    Everything you need to understand about
+                    creating, verifying, accessing and
+                    managing your Nexora profile.
+                    Follow the ten illustrated steps
+                    at your own pace.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#step1" class="primary-button">
+                        Start the Guide →
+                    </a>
+
+                    <button class="secondary-button"
+                            type="button"
+                            onclick="window.print()">
+                        Print Guide
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-panel">
+
+            <div class="search-box">
+
+                <span class="search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="guideSearch"
+                    placeholder="Search registration, verification, dashboard..."
+                    aria-label="Search the guide"
+                    autocomplete="off">
+
+                <button class="clear-search"
+                        id="clearSearch"
+                        type="button"
+                        aria-label="Clear search"
+                        hidden>
+                    ×
+                </button>
+
+            </div>
+
+            <p class="search-hint" id="searchStatus" aria-live="polite">
+                Search across all ten steps and frequently asked questions.
+            </p>
+
+        </section>
+
+
+        <div id="noResults" class="search-empty" hidden>
+            <h3>No matching information found</h3>
+            <p>Try another keyword or clear your search.</p>
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="panel searchable"
+                 data-searchable
+                 id="introduction">
+
+            <h2>Welcome to Nexora</h2>
+
+            <p>
+                Welcome to Nexora. We appreciate your interest
+                in our digital platforms and services.
+                This guide is designed to help users understand
+                the general account registration process.
+            </p>
+
+            <p>
+                Creating a profile is an important step toward
+                accessing the features and services offered
+                by the particular Nexora platform you choose.
+            </p>
+
+            <p>
+                Registration requirements, authentication
+                methods, verification procedures and dashboard
+                layouts may differ between platforms.
+                Always follow the specific instructions
+                displayed on the official website you are using.
+            </p>
+
+            <div class="info-strip">
+                <strong>Before you begin:</strong>
+                Have access to your registered email address
+                or phone number, and prepare any information
+                specifically requested by your chosen service.
+            </div>
+
+        </section>
+
+
+        <!-- STEP 1 -->
+
+        <section class="step searchable" id="step1" data-step="1">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 01</span>
+                    <h2>Open the Registration Page</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="1">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Visit the official Nexora platform you want
+                to use. Locate the registration area, which
+                may be labelled Create Account, Register
+                or Sign Up.
+            </p>
+
+            <p>
+                Select the registration option and wait for
+                the account creation page to load. Verify
+                that you are accessing the official platform
+                before submitting any personal information.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/01-open-registration.svg"
+                    data-caption="Step 01: Opening the registration page">
+
+                <img src="assets/images/guides/01-open-registration.svg"
+                     alt="Illustration showing how to open the Nexora registration page"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#overview">↑ Overview</a>
+                <a class="nav-link" href="#step2">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 2 -->
+
+        <section class="step searchable" id="step2" data-step="2">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 02</span>
+                    <h2>Choose a Sign-in Method</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="2">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Review the available registration and
+                authentication options. Depending on the
+                platform, you may be able to register using
+                Google, email or another supported method.
+            </p>
+
+            <p>
+                Select your preferred supported method and
+                follow the instructions displayed on the screen.
+                Google authentication is not mandatory where
+                alternative methods are provided.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/02-choose-signin.svg"
+                    data-caption="Step 02: Choosing a sign-in method">
+
+                <img src="assets/images/guides/02-choose-signin.svg"
+                     alt="Illustration showing available sign-in methods"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step1">← Previous</a>
+                <a class="nav-link" href="#step3">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 3 -->
+
+        <section class="step searchable" id="step3" data-step="3">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 03</span>
+                    <h2>Enter Your Personal Details</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="3">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Complete the registration fields presented
+                by the platform. Depending on the service,
+                these may include your full name, email address,
+                phone number and other relevant information.
+            </p>
+
+            <p>
+                Provide accurate information. Use an active
+                email address and a phone number you can access.
+                If a password is required, create a strong
+                and unique password.
+            </p>
+
+            <p>
+                Do not enter false information or use another
+                person's details without lawful authority.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/03-enter-details.svg"
+                    data-caption="Step 03: Entering personal details">
+
+                <img src="assets/images/guides/03-enter-details.svg"
+                     alt="Illustration showing how to enter personal details"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step2">← Previous</a>
+                <a class="nav-link" href="#step4">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 4 -->
+
+        <section class="step searchable" id="step4" data-step="4">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 04</span>
+                    <h2>Review Your Information</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="4">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Before submitting your registration,
+                carefully review all information you have entered.
+            </p>
+
+            <p>
+                Check spelling, your email address, phone number
+                and any other requested information.
+                Correct mistakes before proceeding.
+            </p>
+
+            <p>
+                Accurate information helps prevent registration
+                errors, communication difficulties and problems
+                accessing platform services.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/04-review-details.svg"
+                    data-caption="Step 04: Reviewing registration information">
+
+                <img src="assets/images/guides/04-review-details.svg"
+                     alt="Illustration showing how to review registration details"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step3">← Previous</a>
+                <a class="nav-link" href="#step5">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 5 -->
+
+        <section class="step searchable" id="step5" data-step="5">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 05</span>
+                    <h2>Verify Your Contact Details</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="5">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Some Nexora platforms require users to verify
+                their email address or phone number before
+                completing registration.
+            </p>
+
+            <p>
+                If you receive a verification code, open the
+                relevant email or SMS and enter the code on
+                the official registration page.
+            </p>
+
+            <p>
+                Never share verification codes, passwords
+                or authentication links with other people.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/05-verify-contact.svg"
+                    data-caption="Step 05: Verifying contact details">
+
+                <img src="assets/images/guides/05-verify-contact.svg"
+                     alt="Illustration showing contact verification"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step4">← Previous</a>
+                <a class="nav-link" href="#step6">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 6 -->
+
+        <section class="step searchable" id="step6" data-step="6">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 06</span>
+                    <h2>Complete Additional Verification Checks</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="6">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Certain Nexora services may require additional
+                information or verification before an account
+                can be fully activated.
+            </p>
+
+            <p>
+                Requirements depend on the particular service.
+                They may include additional profile information,
+                supporting documents or other verification
+                procedures.
+            </p>
+
+            <p>
+                Submit only the information requested by
+                the official platform. Ensure that uploaded
+                documents are accurate and readable.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/06-complete-checks.svg"
+                    data-caption="Step 06: Completing additional checks">
+
+                <img src="assets/images/guides/06-complete-checks.svg"
+                     alt="Illustration showing additional verification checks"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step5">← Previous</a>
+                <a class="nav-link" href="#step7">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 7 -->
+
+        <section class="step searchable" id="step7" data-step="7">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 07</span>
+                    <h2>Wait for Approval, Where Required</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="7">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Some services may require an administrator
+                or authorised team to review your registration.
+            </p>
+
+            <p>
+                During this period, your account may display
+                a pending, under review or awaiting approval status.
+            </p>
+
+            <p>
+                Monitor your email and platform notifications
+                for updates. If additional information is
+                requested, follow instructions provided through
+                official communication channels.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/07-wait-approval.svg"
+                    data-caption="Step 07: Waiting for account approval">
+
+                <img src="assets/images/guides/07-wait-approval.svg"
+                     alt="Illustration showing an account awaiting approval"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step6">← Previous</a>
+                <a class="nav-link" href="#step8">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 8 -->
+
+        <section class="step searchable" id="step8" data-step="8">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 08</span>
+                    <h2>Open Your Dashboard</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="8">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Once registration is complete and any required
+                verification or approval has been granted,
+                access the platform using your registered
+                authentication method.
+            </p>
+
+            <p>
+                Locate Dashboard, My Account or the equivalent
+                navigation option. Your dashboard provides
+                access to the features and services available
+                to your account.
+            </p>
+
+            <p>
+                Dashboard layouts and available functions
+                differ between Nexora platforms.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/08-open-dashboard.svg"
+                    data-caption="Step 08: Opening the user dashboard">
+
+                <img src="assets/images/guides/08-open-dashboard.svg"
+                     alt="Illustration showing how to open the user dashboard"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step7">← Previous</a>
+                <a class="nav-link" href="#step9">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 9 -->
+
+        <section class="step searchable" id="step9" data-step="9">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 09</span>
+                    <h2>Manage and Secure Your Profile</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="9">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                Keep your account information accurate and
+                up to date. Review available profile,
+                security and notification settings regularly.
+            </p>
+
+            <p>
+                Protect your login credentials and avoid
+                accessing your account on untrusted devices.
+                If you use a shared device, always sign out
+                after completing your activities.
+            </p>
+
+            <p>
+                Certain profile changes may require additional
+                verification before they take effect.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/09-manage-profile.svg"
+                    data-caption="Step 09: Managing your profile">
+
+                <img src="assets/images/guides/09-manage-profile.svg"
+                     alt="Illustration showing how to manage a user profile"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step8">← Previous</a>
+                <a class="nav-link" href="#step10">Next step →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- STEP 10 -->
+
+        <section class="step searchable" id="step10" data-step="10">
+
+            <div class="step-header">
+
+                <div>
+                    <span class="step-label">STEP 10</span>
+                    <h2>Recover Account Access</h2>
+                </div>
+
+                <label class="complete-control">
+                    <input type="checkbox" class="step-check" data-check="10">
+                    Completed
+                </label>
+
+            </div>
+
+            <p>
+                If you cannot access your account, visit
+                the official login page and look for
+                Forgot Password or the available account
+                recovery option.
+            </p>
+
+            <p>
+                Follow the recovery instructions and use
+                your registered email address or phone number
+                where required.
+            </p>
+
+            <p>
+                Never disclose your password or recovery
+                codes to anyone, including individuals
+                claiming to represent customer support.
+            </p>
+
+            <button class="image-open"
+                    type="button"
+                    data-image="assets/images/guides/10-recover-access.svg"
+                    data-caption="Step 10: Recovering account access">
+
+                <img src="assets/images/guides/10-recover-access.svg"
+                     alt="Illustration showing how to recover account access"
+                     width="600"
+                     height="400"
+                     loading="lazy">
+
+            </button>
+
+            <p class="image-hint">
+                Select the illustration to enlarge it.
+            </p>
+
+            <nav class="step-nav">
+                <a class="nav-link" href="#step9">← Previous</a>
+                <a class="nav-link" href="#faq">Frequently Asked Questions →</a>
+            </nav>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="panel searchable" id="faq" data-searchable>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>
+                Find answers to common questions about
+                creating and managing your Nexora profile.
+            </p>
+
+            <div class="faq-list">
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>1. Is registration the same on every Nexora platform?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            No. Each platform may have different
+                            registration fields, authentication
+                            methods, verification procedures
+                            and account requirements.
+                            Follow the instructions of the
+                            specific platform you are using.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>2. Must I use Google to create an account?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            Not necessarily. Google is only
+                            required where the particular
+                            platform uses it as an authentication
+                            requirement. Other supported
+                            registration methods may be available.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>3. Why has my account not been approved?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            Some services require manual review
+                            or additional verification.
+                            Check your account status and official
+                            notifications for further instructions.
+                            Approval timelines depend on the
+                            particular service.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>4. What should I do if I enter incorrect information?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            If registration has not been submitted,
+                            correct the information before proceeding.
+                            If your account has already been created,
+                            check whether the platform provides
+                            profile editing or contact its official
+                            support channel for assistance.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>5. What if I forget my password?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            Use the Forgot Password or account
+                            recovery option on the official
+                            login page, if supported. Follow
+                            the instructions sent to your
+                            registered contact details.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>6. Are all Nexora services free?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            Service fees and payment requirements
+                            depend on the particular Nexora platform
+                            and service. Review the applicable
+                            pricing information, Privacy Policy
+                            and Terms and Conditions before
+                            making a payment.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>7. How do I protect my Nexora account?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            Use strong unique passwords where
+                            applicable, protect verification codes,
+                            keep your contact information current,
+                            avoid suspicious links and sign out
+                            of shared devices.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item searchable" data-searchable>
+
+                    <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+                        <span>8. Where can I find the applicable legal policies?</span>
+                        <span aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="faq-answer" hidden>
+                        <p>
+                            You can review the applicable
+                            <a href="privacy-policy.html">Privacy Policy</a>
+                            and
+                            <a href="terms-and-conditions.html">
+                                Terms and Conditions
+                            </a>
+                            using the links provided on this page.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY NOTICE -->
+
+        <section class="security searchable" data-searchable>
+
+            <h2>Important Account Security Notice</h2>
+
+            <p>
+                Your account security is important.
+                Always take reasonable precautions
+                when registering and accessing Nexora services.
+            </p>
+
+            <ul>
+                <li>Use official Nexora websites and platforms.</li>
+                <li>Never share your password or verification codes.</li>
+                <li>Do not submit false registration information.</li>
+                <li>Keep your registered contact details updated.</li>
+                <li>Be cautious of suspicious emails, messages and links.</li>
+                <li>Report suspicious activity through official support channels.</li>
+                <li>Read the applicable Privacy Policy and Terms and Conditions.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- CONCLUSION -->
+
+        <section class="panel searchable" data-searchable>
+
+            <h2>Thank You for Choosing Nexora</h2>
+
+            <p>
+                We appreciate your interest in Nexora
+                and encourage you to explore the available
+                platforms and services.
+            </p>
+
+            <p>
+                This guide provides general registration
+                instructions. Always follow the specific
+                requirements displayed by the platform
+                you are accessing.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="index.html" class="primary-button">
+                    Return to Nexora Home →
+                </a>
+
+                <button class="nav-link"
+                        type="button"
+                        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    Back to Top ↑
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- IMAGE ZOOM DIALOG -->
+
+<dialog class="image-modal" id="imageModal">
+
+    <button class="modal-close"
+            type="button"
+            id="closeImage"
+            aria-label="Close enlarged image">
+        ✕ Close
+    </button>
+
+    <div class="modal-content">
+
+        <img id="modalImage" src="" alt="">
+
+        <div class="modal-caption" id="modalCaption"></div>
+
+    </div>
+
+</dialog>
 
 
 <!-- FOOTER -->
 
 <footer>
 
-    <h2>NEXORA</h2>
+    <div class="footer-brand">NEXORA</div>
 
-    <p>
+    <p class="footer-tagline">
         Innovating Today. Empowering Tomorrow.
     </p>
 
-    <div class="footer-links">
+    <p>
+        General Profile Creation Guide
+    </p>
+
+    <nav class="footer-links" aria-label="Legal and website links">
 
         <a href="index.html">Home</a>
 
@@ -974,17 +2254,17 @@
             Terms &amp; Conditions
         </a>
 
-    </div>
+    </nav>
 
-    <div class="copyright">
+    <div class="footer-bottom">
 
         <p>
-            © <span id="current-year">2026</span> Nexora.
+            © <span id="currentYear">2026</span> Nexora.
             All rights reserved.
         </p>
 
         <p>
-            General Profile Creation Guide
+            Official General Profile Creation Guide.
         </p>
 
     </div>
@@ -993,8 +2273,522 @@
 
 
 <script>
-    document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+"use strict";
+
+/* =====================================
+   SAFE STORAGE
+   ===================================== */
+
+const storage = {
+    get(key, fallback = null) {
+        try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : value;
+        } catch (error) {
+            return fallback;
+        }
+    },
+
+    set(key, value) {
+        try {
+            localStorage.setItem(key, value);
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+};
+
+
+/* =====================================
+   ELEMENT REFERENCES
+   ===================================== */
+
+const root = document.documentElement;
+const body = document.body;
+
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+const themeToggle = document.getElementById("themeToggle");
+const printButton = document.getElementById("printButton");
+
+const searchInput = document.getElementById("guideSearch");
+const clearSearch = document.getElementById("clearSearch");
+const searchStatus = document.getElementById("searchStatus");
+const noResults = document.getElementById("noResults");
+
+const progressBar = document.getElementById("reading-progress");
+
+const modal = document.getElementById("imageModal");
+const modalImage = document.getElementById("modalImage");
+const modalCaption = document.getElementById("modalCaption");
+
+const steps = [...document.querySelectorAll(".step[data-step]")];
+const checkboxes = [...document.querySelectorAll(".step-check")];
+
+const searchableItems = [
+    ...document.querySelectorAll("[data-searchable]")
+];
+
+
+/* =====================================
+   YEAR
+   ===================================== */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* =====================================
+   DARK / LIGHT MODE
+   ===================================== */
+
+function applyTheme(theme) {
+
+    const selected = theme === "dark" ? "dark" : "light";
+
+    root.setAttribute("data-theme", selected);
+
+    themeToggle.textContent =
+        selected === "dark" ? "☀" : "◐";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        selected === "dark"
+            ? "Switch to light mode"
+            : "Switch to dark mode"
+    );
+
+    storage.set("nexora-guide-theme", selected);
+}
+
+const savedTheme = storage.get("nexora-guide-theme", "light");
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+
+    const current = root.getAttribute("data-theme");
+
+    applyTheme(current === "dark" ? "light" : "dark");
+
+});
+
+
+/* =====================================
+   MOBILE SIDEBAR
+   ===================================== */
+
+function closeSidebar() {
+
+    body.classList.remove("sidebar-open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute("aria-label", "Open navigation");
+}
+
+menuToggle.addEventListener("click", () => {
+
+    const open = body.classList.toggle("sidebar-open");
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation" : "Open navigation"
+    );
+
+});
+
+sidebarOverlay.addEventListener("click", closeSidebar);
+
+sidebar.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", closeSidebar);
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+
+});
+
+
+/* =====================================
+   STEP COMPLETION TRACKING
+   ===================================== */
+
+const STORAGE_KEY = "nexora-guide-completed-v1";
+
+let completedSteps = [];
+
+try {
+
+    const saved = JSON.parse(storage.get(STORAGE_KEY, "[]"));
+
+    if (Array.isArray(saved)) {
+        completedSteps = saved
+            .filter(value =>
+                Number.isInteger(value) &&
+                value >= 1 &&
+                value <= 10
+            );
+    }
+
+} catch (error) {
+    completedSteps = [];
+}
+
+
+function updateCompletion() {
+
+    const total = steps.length;
+    const completed = completedSteps.length;
+
+    const percentage = Math.round(
+        (completed / total) * 100
+    );
+
+    document.getElementById("completionProgress").style.width =
+        percentage + "%";
+
+    document.getElementById("completedCount").textContent =
+        completed + " of " + total + " completed";
+
+    document.getElementById("completionPercentage").textContent =
+        percentage + "%";
+
+    checkboxes.forEach(checkbox => {
+
+        const number = Number(checkbox.dataset.check);
+
+        const isComplete = completedSteps.includes(number);
+
+        checkbox.checked = isComplete;
+
+        const step = checkbox.closest(".step");
+
+        step.classList.toggle("completed", isComplete);
+
+        const mark = document.querySelector(
+            '.sidebar-links a[href="#step' + number + '"] .completed-mark'
+        );
+
+        if (mark) {
+            mark.hidden = !isComplete;
+        }
+
+    });
+
+    storage.set(
+        STORAGE_KEY,
+        JSON.stringify(completedSteps)
+    );
+
+}
+
+
+checkboxes.forEach(checkbox => {
+
+    checkbox.addEventListener("change", () => {
+
+        const number = Number(checkbox.dataset.check);
+
+        if (checkbox.checked) {
+
+            if (!completedSteps.includes(number)) {
+                completedSteps.push(number);
+            }
+
+        } else {
+
+            completedSteps = completedSteps.filter(
+                value => value !== number
+            );
+
+        }
+
+        completedSteps.sort((a,b) => a-b);
+
+        updateCompletion();
+
+    });
+
+});
+
+updateCompletion();
+
+
+/* =====================================
+   SCROLL READING PROGRESS
+   ===================================== */
+
+function updateReadingProgress() {
+
+    const scrollTop =
+        window.scrollY || document.documentElement.scrollTop;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    progressBar.style.width =
+        Math.min(100, Math.max(0, percentage)) + "%";
+
+}
+
+window.addEventListener("scroll", updateReadingProgress, {
+    passive: true
+});
+
+window.addEventListener("resize", updateReadingProgress);
+
+updateReadingProgress();
+
+
+/* =====================================
+   ACTIVE SIDEBAR NAVIGATION
+   ===================================== */
+
+const sidebarLinks = [
+    ...document.querySelectorAll(".sidebar-links a")
+];
+
+const navigationSections = [
+    document.getElementById("overview"),
+    ...steps,
+    document.getElementById("faq")
+];
+
+function setActiveSection(id) {
+
+    sidebarLinks.forEach(link => {
+
+        const active = link.getAttribute("href") === "#" + id;
+
+        link.classList.toggle("active", active);
+
+        if (active) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+    steps.forEach(step => {
+        step.classList.toggle("current", step.id === id);
+    });
+
+}
+
+if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(entries => {
+
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a,b) =>
+                b.intersectionRatio - a.intersectionRatio
+            );
+
+        if (visible.length) {
+            setActiveSection(visible[0].target.id);
+        }
+
+    }, {
+        rootMargin: "-15% 0px -65% 0px",
+        threshold: [0, .1, .25, .5]
+    });
+
+    navigationSections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+} else {
+
+    window.addEventListener("scroll", () => {
+
+        let active = "overview";
+
+        navigationSections.forEach(section => {
+
+            if (section.getBoundingClientRect().top < 160) {
+                active = section.id;
+            }
+
+        });
+
+        setActiveSection(active);
+
+    });
+
+}
+
+
+/* =====================================
+   GUIDE SEARCH
+   ===================================== */
+
+function performSearch() {
+
+    const query = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    let visibleCount = 0;
+
+    searchableItems.forEach(item => {
+
+        const content = item.textContent.toLowerCase();
+
+        const matches =
+            !query || content.includes(query);
+
+        item.hidden = !matches;
+
+        if (matches) {
+            visibleCount++;
+        }
+
+    });
+
+    const hasResults = visibleCount > 0;
+
+    noResults.hidden = hasResults;
+
+    clearSearch.hidden = !query;
+
+    searchStatus.textContent = query
+        ? visibleCount + " matching section(s) found."
+        : "Search across all ten steps and frequently asked questions.";
+
+}
+
+searchInput.addEventListener("input", performSearch);
+
+clearSearch.addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    performSearch();
+
+    searchInput.focus();
+
+});
+
+
+/* =====================================
+   FAQ ACCORDION
+   ===================================== */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const answer = button.nextElementSibling;
+
+        const isOpen =
+            button.getAttribute("aria-expanded") === "true";
+
+        button.setAttribute("aria-expanded", String(!isOpen));
+
+        answer.hidden = isOpen;
+
+        button.querySelector("span:last-child").textContent =
+            isOpen ? "+" : "−";
+
+    });
+
+});
+
+
+/* =====================================
+   IMAGE ZOOM
+   ===================================== */
+
+document.querySelectorAll(".image-open").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const imagePath = button.dataset.image;
+
+        const caption = button.dataset.caption;
+
+        modalImage.src = imagePath;
+
+        modalImage.alt =
+            button.querySelector("img").alt;
+
+        modalCaption.textContent = caption;
+
+        if (typeof modal.showModal === "function") {
+            modal.showModal();
+        } else {
+            window.open(imagePath, "_blank", "noopener");
+        }
+
+    });
+
+});
+
+
+function closeImageModal() {
+
+    if (modal.open) {
+        modal.close();
+    }
+
+    modalImage.removeAttribute("src");
+
+}
+
+document.getElementById("closeImage").addEventListener(
+    "click",
+    closeImageModal
+);
+
+modal.addEventListener("click", event => {
+
+    if (event.target === modal) {
+        closeImageModal();
+    }
+
+});
+
+modal.addEventListener("close", () => {
+
+    modalImage.removeAttribute("src");
+
+});
+
+
+/* =====================================
+   PRINT / SAVE AS PDF
+   ===================================== */
+
+printButton.addEventListener("click", () => {
+
+    window.print();
+
+});
+
+
+/* =====================================
+   SEARCH INITIALISATION
+   ===================================== */
+
+performSearch();
+
 </script>
 
 </body>
