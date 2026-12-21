@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Nexora | Nexora Central Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FC;--card:#FFFFFF;--navy:#102A50;--navy-deep:#0B1F3D;--primary:#1769E0;--primary-dark:#0F57C4;--accent:#00B8D9;--text:#172B4D;--muted:#64748B;--line:rgba(23,43,77,.09)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--primary);text-decoration:none}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:100;background:rgba(16,42,80,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#00B8D9,#1769E0);display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.2rem}
+.bname{font-weight:800;letter-spacing:1.2px;font-size:1.05rem;line-height:1}
+.bsub{font-size:.5rem;letter-spacing:2px;color:#9db4d6;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:.5rem;font-size:.8rem;flex-wrap:wrap}
+.nav-links a{color:#cbd5e1;padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);transition:.2s}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-links a.active{background:#1769E0;border-color:#1769E0;color:#fff}
+.hero{background:linear-gradient(135deg,#102A50,#0B1F3D);color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 85% 20%,rgba(0,184,217,.24),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#6fdff2;margin-bottom:.7rem}
+.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin-bottom:.7rem}
+.hero p{color:#c7d5ea;max-width:740px;font-size:.98rem}
+main{flex:1;padding:2rem 0 3.5rem}
+.banner{width:100%;height:230px;border-radius:20px;overflow:hidden;margin-bottom:2rem;border:1px solid var(--line);box-shadow:0 14px 40px rgba(16,42,80,.1);background:#0B1F3D}
+.banner svg{width:100%;height:100%;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem;box-shadow:0 10px 30px rgba(16,42,80,.05);margin-bottom:1.5rem}
+.card h2{font-size:1.4rem;margin:1.6rem 0 .75rem;color:var(--navy);font-weight:800}
+.card h2:first-child{margin-top:0}
+.card h3{font-size:1.02rem;margin:1.25rem 0 .35rem;color:var(--navy)}
+.card p{margin-bottom:1rem;color:#334e73}
+.card p:last-child{margin-bottom:0}
+.lead{font-size:1.08rem;font-weight:700;color:var(--text);line-height:1.55}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.mini{background:#F8FAFE;border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.15rem}
+.mini h4{font-size:.95rem;margin-bottom:.35rem;color:var(--navy)}
+.mini p{font-size:.86rem;color:var(--muted);margin:0}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.pager a{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.1rem;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:.84rem;box-shadow:0 6px 18px rgba(16,42,80,.06)}
+.pager a.next{background:var(--primary);border-color:var(--primary);color:#fff}
+footer{background:var(--navy);color:#9db4d6;padding:1.8rem 0;border-top:3px solid var(--accent);font-size:.8rem;text-align:center}
+footer a{color:#6fdff2}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.card{padding:1.4rem}.hero{padding:2.4rem 0 2rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <div class="mark">N</div>
+      <div><div class="bname">NEXORA</div><div class="bsub">Central Business</div></div>
+    </a>
+    <nav class="nav-links" aria-label="Corporate pages">
+      <a href="index.html">Home</a>
+      <a class="active" href="about-nexora.html">About Nexora</a>
+      <a href="our-vision.html">Our Vision</a>
+      <a href="our-mission.html">Our Mission</a>
+      <a href="our-ambitions.html">Our Ambitions</a>
+      <a href="corporate-values.html">Corporate Values</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Corporate Identity · Who We Are · About Nexora</span>
+    <h1>About Nexora</h1>
+    <p>An emerging, innovation-driven business organization committed to developing technology, advancing entrepreneurship, creating opportunities, and delivering solutions for the modern business environment.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="banner" aria-hidden="true">
+      <svg viewBox="0 0 900 230" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="abBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102A50"/><stop offset="1" stop-color="#07142b"/></linearGradient>
+          <linearGradient id="abGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B8D9"/><stop offset="1" stop-color="#1769E0"/></linearGradient>
+        </defs>
+        <rect width="900" height="230" fill="url(#abBg)"/>
+        <polygon points="70,230 300,35 530,230" fill="#0e2f5c" opacity=".85"/>
+        <polygon points="420,230 690,15 900,230" fill="#0b2347" opacity=".9"/>
+        <g stroke="url(#abGlow)" stroke-width="2" fill="none" opacity=".85">
+          <polyline points="120,195 300,95 470,170"/>
+          <polyline points="420,195 690,70 870,185"/>
+          <line x1="300" y1="95" x2="690" y2="70"/>
+        </g>
+        <g fill="#6fdff2"><circle cx="300" cy="95" r="4"/><circle cx="690" cy="70" r="4"/><circle cx="470" cy="170" r="3"/><circle cx="120" cy="195" r="3"/></g>
+      </svg>
+    </div>
+
+    <article class="card">
+      <h2>1. Who We Are</h2>
+      <p class="lead">Nexora Central Business is an emerging, innovation-driven business organization established with a commitment to developing technology, advancing entrepreneurship, creating opportunities, and delivering solutions that address evolving needs in the modern business environment.</p>
+      <p>We are an organization built around the understanding that the future of business will be shaped by innovation, technology, strategic thinking, creativity, and the ability to adapt to an increasingly interconnected world.</p>
+      <p>Our purpose is to transform ideas into practical business solutions, develop opportunities into sustainable initiatives, and establish systems that create meaningful value for individuals, businesses, institutions, and communities.</p>
+      <p>Nexora Central Business brings together different areas of business development under a unified organizational direction. Our interests extend across technology, digital transformation, software development, online services, educational innovation, digital commerce, creative development, business support, and other emerging opportunities.</p>
+      <p>We recognize that modern organizations cannot depend entirely on traditional business approaches. They must be willing to explore new possibilities, adopt better systems, invest in innovation, and develop solutions that respond to changing customer expectations.</p>
+      <p>This is the foundation upon which Nexora is being developed.</p>
+
+      <h3>Our organizational identity</h3>
+      <p>Nexora is built around five interconnected foundations:</p>
+      <div class="grid2">
+        <div class="mini">
+          <h4>1. Technology and Innovation</h4>
+          <p>We believe technology is an essential driver of modern development. We seek to develop and utilize digital platforms, software systems, intelligent solutions, automation, and technological capabilities that improve how people and organizations operate.</p>
+        </div>
+        <div class="mini">
+          <h4>2. Entrepreneurship and Business Development</h4>
+          <p>We identify opportunities, develop business concepts, establish operational structures, and work towards creating sustainable initiatives capable of generating economic and social value.</p>
+        </div>
+        <div class="mini">
+          <h4>3. Professional Services and Solutions</h4>
+          <p>We aim to provide solutions that respond to actual customer and organizational needs. Our approach emphasizes reliability, professionalism, accessibility, and measurable value.</p>
+        </div>
+        <div class="mini">
+          <h4>4. People and Organizational Development</h4>
+          <p>We believe that organizational success depends on people. We seek to create an environment that supports professional growth, responsibility, collaboration, creativity, and leadership development.</p>
+        </div>
+        <div class="mini">
+          <h4>5. Sustainable and Strategic Growth</h4>
+          <p>We approach development with a long-term perspective. We intend to establish strong systems, responsible management practices, effective operations, and business models that can support future expansion.</p>
+        </div>
+      </div>
+
+      <h3>What makes Nexora different?</h3>
+      <p>Our philosophy is to think beyond individual products or services.</p>
+      <p>We seek to develop an interconnected business environment in which different initiatives can operate with their own purposes, responsibilities, management structures, and customers while contributing to a common organizational direction.</p>
+      <p>We value independence in execution, unity in purpose, and accountability in results.</p>
+      <p><strong>We are not building around a single opportunity. We are building an organization capable of identifying, developing, and managing multiple opportunities.</strong></p>
+
+      <h2>2. About Nexora</h2>
+      <h3>Our story and organizational foundation</h3>
+      <p>Nexora Central Business is founded on an ambitious idea: creating an organization where innovation, business development, technology, and entrepreneurship work together to address modern challenges and unlock new possibilities.</p>
+      <p>The organization is being developed with a long-term outlook rather than a short-term commercial mindset.</p>
+      <p>We understand that building a meaningful business requires more than establishing a name, launching a website, or offering products and services. It requires a clear identity, a defined purpose, appropriate leadership, operational discipline, professional standards, and the ability to deliver on commitments.</p>
+      <p>For this reason, Nexora places importance on developing its organizational foundation alongside its business initiatives.</p>
+      <p>Our approach involves building the systems and structures necessary to support sustainable operations, including:</p>
+      <ul style="margin:.5rem 0 1.2rem 1.25rem;color:#334e73">
+        <li>Corporate administration and organizational management.</li>
+        <li>Technology development and digital infrastructure.</li>
+        <li>Business strategy and opportunity development.</li>
+        <li>Financial planning and operational accountability.</li>
+        <li>Human resource management and professional development.</li>
+        <li>Customer relations and service delivery.</li>
+        <li>Marketing, communications, and brand development.</li>
+        <li>Strategic partnerships and business expansion.</li>
+        <li>Research, innovation, and continuous improvement.</li>
+      </ul>
+
+      <h3>Our business philosophy</h3>
+      <p>We believe every successful business initiative begins with a clear understanding of the problem it intends to solve.</p>
+      <p>An idea should not remain an idea indefinitely. It should be evaluated, developed, tested, improved, and transformed into a practical solution.</p>
+      <p>Our business philosophy therefore emphasizes:</p>
+      <div class="grid2">
+        <div class="mini"><h4>Purpose before expansion</h4><p>Every initiative should have a clear reason for existing.</p></div>
+        <div class="mini"><h4>Structure before complexity</h4><p>Business activities should be supported by appropriate systems and responsibilities.</p></div>
+        <div class="mini"><h4>Value before recognition</h4><p>Our priority is to create useful solutions and meaningful results.</p></div>
+        <div class="mini"><h4>Accountability before authority</h4><p>Leadership comes with responsibility, transparency, and measurable expectations.</p></div>
+        <div class="mini"><h4>Sustainability before short-term success</h4><p>We aim to develop business models that can remain valuable over time.</p></div>
+      </div>
+
+      <h3>Our organizational approach</h3>
+      <p>Nexora is intended to operate as a central business organization with the ability to develop and coordinate multiple business activities.</p>
+      <p>Each initiative should have a defined purpose, appropriate operational management, and clear performance expectations.</p>
+      <p>This approach allows the organization to explore different industries and opportunities without losing its central identity.</p>
+      <p>Our goal is to establish an organization that can evolve with the economy, respond to emerging technologies, and remain relevant in a changing business environment.</p>
+      <p><strong>Nexora represents a commitment to building something that grows through ideas, people, technology, and purposeful execution.</strong></p>
+    </article>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a href="index.html">← Back to Home</a>
+      <a class="next" href="our-vision.html">Our Vision →</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Nexora Central Business. All rights reserved. · Innovating Today. Empowering Tomorrow.<br>
+    <a href="index.html">Home</a> · <a href="about-nexora.html">About Nexora</a> · <a href="our-vision.html">Our Vision</a> · <a href="our-mission.html">Our Mission</a> · <a href="our-ambitions.html">Our Ambitions</a> · <a href="corporate-values.html">Corporate Values</a>
+  </div>
+</footer>
+</body>
+</html>
