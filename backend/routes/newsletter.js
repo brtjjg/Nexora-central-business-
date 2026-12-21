@@ -366,16 +366,7 @@ function buildWelcomeEmail() {
                     <strong>${senderName}</strong><br>
                     Nairobi, Kenya
                 </p>
-
-
-                <!-- NEWSLETTER BANNER IMAGE -->
-                ${banner ? `
-                    <div style="margin:30px 0 5px;">
-                        ${banner}
-                    </div>
-                ` : ''}
-
-            </div>
+                
             <!-- SINGLE FULL-WIDTH NEWSLETTER BANNER -->
 ${banner ? `
 <div style="
