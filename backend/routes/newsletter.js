@@ -15,12 +15,229 @@ const NEWSLETTER_NAME =
 const NEWSLETTER_FREQUENCY =
     process.env.NEWSLETTER_FREQUENCY || 'Monthly';
 
-// Send email through Brevo
+const SENDER_NAME =
+    process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
+
+// Escape dynamic text before inserting it into HTML.
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+// Professional Nexora Insights welcome email.
+function buildWelcomeEmail() {
+    const newsletterName = escapeHtml(NEWSLETTER_NAME);
+    const frequency = escapeHtml(NEWSLETTER_FREQUENCY);
+    const senderName = escapeHtml(SENDER_NAME);
+
+    return `
+    <div style="margin:0;padding:30px 12px;background:#f1f5f9;
+        font-family:Arial,Helvetica,sans-serif;color:#263449;">
+
+      <div style="max-width:620px;margin:auto;background:#ffffff;
+          border-radius:12px;overflow:hidden;">
+
+        <!-- HEADER -->
+        <div style="background:#101e38;padding:38px 30px;color:#ffffff;">
+
+          <h1 style="margin:0;font-size:32px;letter-spacing:3px;">
+            NEXORA
+          </h1>
+
+          <p style="color:#55d6f5;font-size:12px;
+              font-weight:bold;letter-spacing:2px;">
+            CENTRAL BUSINESS
+          </p>
+
+          <div style="height:1px;background:#45617e;margin:24px 0;"></div>
+
+          <h2 style="font-size:28px;line-height:1.3;margin-bottom:12px;">
+            Welcome to ${newsletterName}!
+          </h2>
+
+          <p style="color:#d5e4f2;font-size:15px;line-height:1.7;">
+            Innovating Today. Empowering Tomorrow.
+          </p>
+
+          <p style="color:#ffffff;font-size:14px;line-height:1.7;">
+            Ideas, innovation, opportunities and updates,
+            delivered to your inbox.
+          </p>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div style="padding:30px;">
+
+          <p style="font-size:16px;">Hello,</p>
+
+          <p style="line-height:1.9;">
+            Thank you for joining <strong>${newsletterName}</strong>.
+            We are delighted to welcome you to our growing community.
+          </p>
+
+          <p style="line-height:1.9;">
+            Nexora Central Business is committed to innovation,
+            technology, digital solutions and opportunities that
+            empower individuals and businesses.
+          </p>
+
+          <h3 style="color:#153e75;margin-top:28px;">
+            What to expect from Nexora Insights
+          </h3>
+
+          <ul style="line-height:2;padding-left:22px;">
+            <li>Corporate announcements and company developments.</li>
+            <li>Technology and innovation updates.</li>
+            <li>Career and business opportunities.</li>
+            <li>Educational initiatives and digital learning.</li>
+            <li>New services, products and platform launches.</li>
+            <li>Monthly highlights and important announcements.</li>
+          </ul>
+
+          <div style="background:#eaf5fc;padding:18px;
+              border-radius:8px;margin:25px 0;">
+            <strong style="color:#153e75;">
+              Publication frequency
+            </strong>
+            <p style="margin-bottom:0;line-height:1.7;">
+              ${frequency} editions, with important announcements
+              when necessary.
+            </p>
+          </div>
+
+          <!-- PLATFORMS -->
+          <h3 style="color:#153e75;margin-top:30px;">
+            Explore Nexora
+          </h3>
+
+          <div style="padding:17px;background:#f1f5f9;
+              border-radius:8px;margin:12px 0;">
+            <strong>Nexora Central Business</strong>
+            <p style="font-size:13px;line-height:1.6;">
+              Discover our corporate vision, ambitions and services.
+            </p>
+            <a href="https://nexora-central-business-frontend.vercel.app/"
+               style="color:#087db8;font-weight:bold;">
+              Visit Corporate Website →
+            </a>
+          </div>
+
+          <div style="padding:17px;background:#f1f5f9;
+              border-radius:8px;margin:12px 0;">
+            <strong>Nexora Academy</strong>
+            <p style="font-size:13px;line-height:1.6;">
+              Explore digital learning and educational solutions.
+            </p>
+            <a href="https://nexora-e-academy.vercel.app/"
+               style="color:#087db8;font-weight:bold;">
+              Explore Academy →
+            </a>
+          </div>
+
+          <div style="padding:17px;background:#f1f5f9;
+              border-radius:8px;margin:12px 0;">
+            <strong>EduPointAI</strong>
+            <p style="font-size:13px;line-height:1.6;">
+              Discover academic guidance and education support.
+            </p>
+            <a href="https://edupointai-frontend.vercel.app/"
+               style="color:#087db8;font-weight:bold;">
+              Visit EduPointAI →
+            </a>
+          </div>
+
+          <div style="padding:17px;background:#f1f5f9;
+              border-radius:8px;margin:12px 0;">
+            <strong>Nexora Certificates</strong>
+            <p style="font-size:13px;line-height:1.6;">
+              Access our certificate platform.
+            </p>
+            <a href="https://nexora-certificates.vercel.app/"
+               style="color:#087db8;font-weight:bold;">
+              Visit Certificates →
+            </a>
+          </div>
+
+          <div style="padding:17px;background:#f1f5f9;
+              border-radius:8px;margin:12px 0;">
+            <strong>Nexora Contributor Portal</strong>
+            <p style="font-size:13px;line-height:1.6;">
+              Discover ways to contribute to our projects.
+            </p>
+            <a href="https://nexora-contributor-portal.vercel.app/"
+               style="color:#087db8;font-weight:bold;">
+              Visit Contributor Portal →
+            </a>
+          </div>
+
+          <!-- SOCIAL LINKS -->
+          <h3 style="color:#153e75;margin-top:30px;">
+            Stay Connected
+          </h3>
+
+          <p style="line-height:2.2;">
+            <a href="https://www.instagram.com/nexoraearn/"
+               style="color:#087db8;">Instagram</a>
+            &nbsp; | &nbsp;
+            <a href="https://www.tiktok.com/@progra.mmer"
+               style="color:#087db8;">TikTok</a>
+            &nbsp; | &nbsp;
+            <a href="https://www.youtube.com/@nex6250"
+               style="color:#087db8;">YouTube</a>
+            &nbsp; | &nbsp;
+            <a href="https://github.com/brtjjg"
+               style="color:#087db8;">GitHub</a>
+          </p>
+
+          <p style="line-height:1.9;margin-top:30px;">
+            Thank you for being part of the Nexora journey.
+            We look forward to sharing what's next.
+          </p>
+
+          <p style="line-height:1.9;">
+            Warm regards,<br>
+            <strong>${senderName}</strong><br>
+            Nairobi, Kenya
+          </p>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div style="background:#101e38;padding:26px;
+            text-align:center;color:#d5e4f2;">
+
+          <h3 style="color:#55d6f5;letter-spacing:2px;">
+            NEXORA CENTRAL BUSINESS
+          </h3>
+
+          <p style="font-size:13px;">
+            Innovating Today. Empowering Tomorrow.
+          </p>
+
+          <p style="font-size:12px;">
+            ${newsletterName} | ${frequency}
+          </p>
+
+          <p style="font-size:11px;color:#aabbd0;">
+            Nairobi, Kenya
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+    `;
+}
+
+// Send email through Brevo.
 async function sendWelcomeEmail(email) {
     const apiKey = process.env.BREVO_API_KEY;
     const senderEmail = process.env.BREVO_SENDER_EMAIL;
-    const senderName =
-        process.env.BREVO_SENDER_NAME || 'Nexora Academy';
 
     if (!apiKey || !senderEmail) {
         throw new Error('Brevo sender configuration is missing.');
@@ -31,36 +248,44 @@ async function sendWelcomeEmail(email) {
         {
             method: 'POST',
             headers: {
-                'accept': 'application/json',
+                accept: 'application/json',
                 'api-key': apiKey,
                 'content-type': 'application/json'
             },
             body: JSON.stringify({
                 sender: {
-                    name: senderName,
+                    name: SENDER_NAME,
                     email: senderEmail
                 },
                 to: [{ email }],
                 subject: `Welcome to ${NEWSLETTER_NAME}`,
-                htmlContent: `
-                    <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#263449;">
-                        <h2>Welcome to ${NEWSLETTER_NAME}!</h2>
+                htmlContent: buildWelcomeEmail(),
+                textContent: `
+Welcome to ${NEWSLETTER_NAME}!
 
-                        <p>Thank you for subscribing to Nexora Insights.</p>
+Thank you for joining Nexora Insights.
 
-                        <p>You are now part of our newsletter community.</p>
+We share company news, technology updates,
+opportunities, educational initiatives and innovations.
 
-                        <p>We will share our latest updates, innovations,
-                        announcements, opportunities and company news.</p>
+Publication frequency: ${NEWSLETTER_FREQUENCY}
 
-                        <p><strong>Publication frequency:</strong>
-                        ${NEWSLETTER_FREQUENCY}</p>
+Explore Nexora:
+https://nexora-central-business-frontend.vercel.app/
+https://nexora-e-academy.vercel.app/
+https://edupointai-frontend.vercel.app/
+https://nexora-certificates.vercel.app/
+https://nexora-contributor-portal.vercel.app/
 
-                        <p>Thank you for being part of Nexora.</p>
+Connect with us:
+Instagram: https://www.instagram.com/nexoraearn/
+TikTok: https://www.tiktok.com/@progra.mmer
+YouTube: https://www.youtube.com/@nex6250
+GitHub: https://github.com/brtjjg
 
-                        <p>Regards,<br>
-                        ${senderName}</p>
-                    </div>
+Regards,
+${SENDER_NAME}
+Nairobi, Kenya.
                 `
             })
         }
@@ -76,7 +301,12 @@ async function sendWelcomeEmail(email) {
     return result;
 }
 
+
+// =============================================
 // POST /api/newsletter/subscribe
+// Website newsletter subscription
+// =============================================
+
 router.post('/subscribe', async (req, res) => {
     const rawEmail =
         typeof req.body?.email === 'string'
@@ -107,7 +337,6 @@ router.post('/subscribe', async (req, res) => {
     }
 
     try {
-        // Check whether this email already exists
         const { data: existing, error: lookupError } =
             await supabase
                 .from('newsletter_subscribers')
@@ -138,7 +367,6 @@ router.post('/subscribe', async (req, res) => {
 
         if (saveError) throw saveError;
 
-        // Send welcome email only for a new or reactivated subscriber
         if (shouldSendWelcome) {
             try {
                 await sendWelcomeEmail(email);
@@ -153,7 +381,7 @@ router.post('/subscribe', async (req, res) => {
                     subscribed: true,
                     emailSent: false,
                     message:
-                        'Your subscription was saved, but the welcome email could not be sent yet.'
+                        'Subscription saved, but the welcome email could not be sent yet.'
                 });
             }
         }
@@ -173,26 +401,32 @@ router.post('/subscribe', async (req, res) => {
         return res.status(500).json({
             success: false,
             error:
-                'We could not process your subscription right now. Please try again later.'
+                'We could not process your subscription right now.'
         });
     }
 });
 
+
+// =============================================
 // POST /api/newsletter/send-existing-welcome
-// Sends welcome emails to previously registered recipients.
+// Existing employees and active subscribers
+// =============================================
 
 router.post('/send-existing-welcome', async (req, res) => {
     try {
         const secret = process.env.NEWSLETTER_CAMPAIGN_SECRET;
 
-        if (!secret || req.headers['x-campaign-secret'] !== secret) {
+        if (
+            !secret ||
+            req.headers['x-campaign-secret'] !== secret
+        ) {
             return res.status(401).json({
                 success: false,
                 error: 'Unauthorized'
             });
         }
 
-        // Fetch existing active subscribers
+        // Fetch active newsletter subscribers.
         const { data: subscribers, error: subError } =
             await supabase
                 .from('newsletter_subscribers')
@@ -202,7 +436,7 @@ router.post('/send-existing-welcome', async (req, res) => {
 
         if (subError) throw subError;
 
-        // Fetch existing employees
+        // Fetch existing employees.
         const { data: employees, error: empError } =
             await supabase
                 .from('employees')
@@ -211,10 +445,15 @@ router.post('/send-existing-welcome', async (req, res) => {
 
         if (empError) throw empError;
 
-        // Combine recipients and remove duplicates
+        // Combine and remove duplicate email addresses.
         const recipients = new Set([
-            ...(subscribers || []).map(x => x.email.trim().toLowerCase()),
-            ...(employees || []).map(x => x.email.trim().toLowerCase())
+            ...(subscribers || [])
+                .map(x => x.email?.trim().toLowerCase())
+                .filter(Boolean),
+
+            ...(employees || [])
+                .map(x => x.email?.trim().toLowerCase())
+                .filter(Boolean)
         ]);
 
         const results = {
@@ -225,10 +464,11 @@ router.post('/send-existing-welcome', async (req, res) => {
             errors: []
         };
 
+        // Process recipients sequentially to avoid
+        // overwhelming the email provider.
         for (const email of recipients) {
-            if (!email) continue;
 
-            // Prevent duplicate welcome emails
+            // Check whether a welcome email was already logged.
             const { data: previous, error: logError } =
                 await supabase
                     .from('newsletter_email_logs')
@@ -238,7 +478,14 @@ router.post('/send-existing-welcome', async (req, res) => {
                     .in('delivery_status', ['sent', 'delivered'])
                     .limit(1);
 
-            if (logError) throw logError;
+            if (logError) {
+                results.failed++;
+                results.errors.push({
+                    email,
+                    error: logError.message
+                });
+                continue;
+            }
 
             if (previous && previous.length > 0) {
                 results.skipped++;
@@ -246,8 +493,9 @@ router.post('/send-existing-welcome', async (req, res) => {
             }
 
             try {
-                const sent = await sendWelcomeEmail(email);
+                await sendWelcomeEmail(email);
 
+                // Record successful Brevo acceptance.
                 const { error: saveError } = await supabase
                     .from('newsletter_email_logs')
                     .insert({
@@ -256,12 +504,15 @@ router.post('/send-existing-welcome', async (req, res) => {
                         delivery_status: 'sent'
                     });
 
-                if (saveError) throw saveError;
+                if (saveError) {
+                    throw saveError;
+                }
 
                 results.sent++;
 
             } catch (error) {
                 results.failed++;
+
                 results.errors.push({
                     email,
                     error: error.message
