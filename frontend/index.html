@@ -8,14 +8,19 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
-            --bg: #050b18;
-            --panel: #0a1a36;
-            --line: rgba(120, 170, 255, 0.16);
-            --cyan: #38bdf8;
-            --cyan-soft: #7dd3fc;
-            --blue: #2563eb;
-            --white: #ffffff;
-            --muted: #94a3b8;
+            --bg: #F4F7FC;
+            --card: #FFFFFF;
+            --navy: #102A50;
+            --navy-deep: #0B1F3D;
+            --primary: #1769E0;
+            --primary-dark: #0F57C4;
+            --accent: #00B8D9;
+            --text: #172B4D;
+            --muted: #64748B;
+            --border: rgba(23, 43, 77, 0.08);
+            --shadow-sm: 0 6px 20px rgba(16, 42, 80, 0.06);
+            --shadow-md: 0 14px 40px rgba(16, 42, 80, 0.10);
+            --shadow-lg: 0 24px 60px rgba(16, 42, 80, 0.16);
         }
 
         * {
@@ -27,15 +32,15 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 92px;
+            scroll-padding-top: 96px;
         }
 
         body {
             background:
-                radial-gradient(900px 500px at 85% 0%, rgba(37, 99, 235, 0.12), transparent 60%),
-                radial-gradient(700px 500px at 10% 30%, rgba(14, 165, 233, 0.07), transparent 60%),
+                radial-gradient(1100px 500px at 88% -10%, rgba(0, 184, 217, 0.08), transparent 60%),
+                radial-gradient(900px 500px at 5% 25%, rgba(23, 105, 224, 0.05), transparent 55%),
                 var(--bg);
-            color: var(--white);
+            color: var(--text);
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -50,14 +55,14 @@
             padding: 0 1.25rem;
         }
 
-        /* ================= HEADER ================= */
+        /* ================= HEADER (deep navy) ================= */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(5, 11, 24, 0.9);
+            background: rgba(16, 42, 80, 0.97);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .header-inner {
@@ -100,7 +105,7 @@
             font-size: 0.52rem;
             font-weight: 700;
             letter-spacing: 2.3px;
-            color: #94a3b8;
+            color: #9db4d6;
             text-transform: uppercase;
             margin-top: 0.18rem;
         }
@@ -140,13 +145,13 @@
             bottom: -3px;
             height: 2px;
             border-radius: 999px;
-            background: linear-gradient(90deg, #22d3ee, #3b82f6);
+            background: linear-gradient(90deg, #00B8D9, #4f8ff7);
         }
 
         .nav-btn svg {
             width: 10px;
             height: 10px;
-            color: #94a3b8;
+            color: #9db4d6;
             transition: transform 0.2s ease;
         }
 
@@ -159,12 +164,12 @@
             top: calc(100% + 10px);
             left: 50%;
             transform: translateX(-50%);
-            min-width: 220px;
-            background: rgba(6, 15, 32, 0.99);
-            border: 1px solid rgba(56, 189, 248, 0.22);
+            min-width: 230px;
+            background: #ffffff;
+            border: 1px solid rgba(23, 43, 77, 0.10);
             border-radius: 14px;
             padding: 0.5rem;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 24px 60px rgba(16, 42, 80, 0.18);
             z-index: 50;
         }
 
@@ -187,7 +192,7 @@
             text-align: left;
             padding: 0.6rem 0.75rem;
             border-radius: 9px;
-            color: #cbd5e1;
+            color: #334e73;
             text-decoration: none;
             background: none;
             border: 0;
@@ -199,8 +204,8 @@
 
         .drop-menu a:hover,
         .drop-menu button:hover {
-            background: rgba(56, 189, 248, 0.12);
-            color: #fff;
+            background: #EAF4FF;
+            color: var(--primary);
         }
 
         @media (min-width: 1101px) and (hover: hover) {
@@ -239,8 +244,8 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.06);
             cursor: pointer;
             padding: 0;
             place-items: center;
@@ -271,9 +276,9 @@
             gap: 0.4rem;
             padding: 0.55rem 1rem;
             font-size: 0.78rem;
-            color: #bae6fd;
-            background: rgba(14, 165, 233, 0.12);
-            border-top: 1px solid rgba(56, 189, 248, 0.25);
+            color: #0B2E63;
+            background: #EAF4FF;
+            border-top: 1px solid rgba(23, 105, 224, 0.22);
             text-align: center;
         }
 
@@ -299,13 +304,14 @@
         .btn:hover { transform: translateY(-2px); }
 
         .btn-primary {
-            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            background: var(--primary);
             color: #fff;
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 10px 26px rgba(23, 105, 224, 0.32);
         }
 
         .btn-primary:hover {
-            box-shadow: 0 14px 36px rgba(37, 99, 235, 0.45);
+            background: var(--primary-dark);
+            box-shadow: 0 14px 34px rgba(23, 105, 224, 0.4);
         }
 
         .btn-outline {
@@ -336,13 +342,20 @@
         }
 
         /* ================= HERO ================= */
+        .hero-section {
+            padding: 1.5rem 0 0;
+        }
+
         .hero {
             position: relative;
-            min-height: 560px;
+            min-height: 520px;
             display: flex;
             align-items: center;
             overflow: hidden;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+            border-radius: 28px;
+            background: #07142b;
+            border: 1px solid rgba(16, 42, 80, 0.10);
+            box-shadow: 0 26px 70px rgba(16, 42, 80, 0.20);
         }
 
         /* Cinematic background: fade-in then slow zoom */
@@ -384,17 +397,19 @@
         .hero-content {
             position: relative;
             z-index: 2;
-            padding: 4.2rem 0 5.4rem;
+            padding: 3.6rem 3rem 4.8rem;
+            width: 100%;
         }
 
         .hero-copy { max-width: 640px; }
 
         .hero-title {
-            font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+            font-size: clamp(2.4rem, 5vw, 4.1rem);
             line-height: 1.02;
             font-weight: 800;
             letter-spacing: -0.03em;
             margin-bottom: 0.9rem;
+            color: #fff;
         }
 
         .hero-line { display: block; }
@@ -420,7 +435,7 @@
 
         /* Animation 01b: CENTRAL BUSINESS — reveals with cyan glow (2s–3s) */
         .hero-line-2 .letter {
-            color: #16bfff;
+            color: #22c3e0;
             animation-name: letterReveal, cyanGlow;
             animation-duration: 0.45s, 3s;
             animation-timing-function: ease-out, ease-in-out;
@@ -509,20 +524,19 @@
 
         .hero-dot.active {
             width: 24px;
-            background: linear-gradient(90deg, #67e8f9, #3b82f6);
+            background: linear-gradient(90deg, #67e8f9, #4f8ff7);
         }
 
         /* ================= QUICK ACCESS ================= */
-        .quick-access { padding: 1.25rem 0 0.5rem; }
+        .quick-access { padding: 1.5rem 0 0.5rem; }
 
         .quick-bar {
             display: grid;
             grid-template-columns: repeat(7, minmax(0, 1fr));
-            background: linear-gradient(180deg, rgba(10, 26, 54, 0.92), rgba(6, 16, 34, 0.92));
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(10px);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
             overflow: hidden;
         }
 
@@ -534,7 +548,7 @@
             justify-content: center;
             gap: 0.45rem;
             padding: 1rem 0.6rem;
-            color: #e2e8f0;
+            color: var(--text);
             text-decoration: none;
             font-size: 0.76rem;
             font-weight: 600;
@@ -552,21 +566,20 @@
             top: 18%;
             bottom: 18%;
             width: 1px;
-            background: rgba(148, 163, 184, 0.16);
+            background: rgba(23, 43, 77, 0.08);
         }
 
         .quick-item svg {
             width: 24px;
             height: 24px;
-            color: #7dd3fc;
-            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+            color: var(--accent);
         }
 
-        .quick-item:hover { background: rgba(56, 189, 248, 0.07); }
-        .quick-item:hover svg { color: #bae6fd; }
+        .quick-item:hover { background: #F0F7FF; }
+        .quick-item:hover svg { color: var(--primary); }
 
         /* ================= ABOUT / IDENTITY ================= */
-        .about { padding: 2.2rem 0 2.4rem; }
+        .about { padding: 2.4rem 0 2.4rem; }
 
         .about-grid {
             display: grid;
@@ -578,8 +591,8 @@
         .about-photo {
             border-radius: 18px;
             overflow: hidden;
-            border: 1px solid var(--line);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
             aspect-ratio: 4 / 3;
             background: #08152c;
         }
@@ -592,7 +605,7 @@
 
         .eyebrow {
             display: inline-block;
-            color: #38bdf8;
+            color: var(--primary);
             font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 2.4px;
@@ -605,6 +618,7 @@
             line-height: 1.15;
             margin-bottom: 0.8rem;
             font-weight: 800;
+            color: var(--text);
         }
 
         .about-copy p {
@@ -634,7 +648,7 @@
             top: 12%;
             bottom: 12%;
             width: 1px;
-            background: rgba(148, 163, 184, 0.16);
+            background: rgba(23, 43, 77, 0.10);
         }
 
         .pillar-icon {
@@ -644,20 +658,21 @@
             border-radius: 50%;
             display: grid;
             place-items: center;
-            background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.35), rgba(8, 24, 50, 0.9) 70%);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+            background: linear-gradient(180deg, #EAF4FF, #FFFFFF);
+            border: 1px solid rgba(23, 105, 224, 0.20);
+            box-shadow: 0 8px 20px rgba(23, 105, 224, 0.12);
         }
 
         .pillar-icon svg {
             width: 24px;
             height: 24px;
-            color: #7dd3fc;
+            color: var(--primary);
         }
 
         .pillar h3 {
             font-size: 0.92rem;
             margin-bottom: 0.35rem;
+            color: var(--text);
         }
 
         .pillar p {
@@ -684,7 +699,7 @@
         .split-title svg {
             width: 28px;
             height: 28px;
-            color: #38bdf8;
+            color: var(--primary);
             flex-shrink: 0;
         }
 
@@ -692,6 +707,7 @@
             font-size: 1.55rem;
             font-weight: 800;
             line-height: 1.1;
+            color: var(--text);
         }
 
         .split-head p {
@@ -717,21 +733,22 @@
             text-align: center;
             gap: 0.65rem;
             padding: 1.1rem 0.7rem 1rem;
-            border-radius: 16px;
-            border: 1px solid rgba(56, 189, 248, 0.16);
-            background: linear-gradient(180deg, rgba(12, 35, 72, 0.95), rgba(7, 20, 44, 0.95));
-            color: #fff;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
             text-decoration: none;
             cursor: pointer;
             width: 100%;
             font: inherit;
+            box-shadow: var(--shadow-sm);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .platform-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 16px 40px rgba(2, 10, 26, 0.5);
+            border-color: rgba(23, 105, 224, 0.35);
+            box-shadow: 0 18px 40px rgba(23, 105, 224, 0.14);
         }
 
         .platform-icon {
@@ -740,28 +757,27 @@
             border-radius: 18px;
             display: grid;
             place-items: center;
-            background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.28), rgba(6, 18, 40, 0.95) 72%);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.14), 0 0 26px rgba(56, 189, 248, 0.16);
+            background: linear-gradient(180deg, #EAF4FF, #FFFFFF);
+            border: 1px solid rgba(23, 105, 224, 0.18);
         }
 
         .platform-icon svg {
             width: 40px;
             height: 40px;
-            color: #7dd3fc;
-            filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.55));
+            color: var(--primary);
         }
 
         .platform-card h3 {
             font-size: 0.82rem;
             font-weight: 700;
             line-height: 1.25;
+            color: var(--text);
         }
 
         .platform-action {
             font-size: 0.72rem;
             font-weight: 700;
-            color: #38bdf8;
+            color: var(--primary);
             display: inline-flex;
             align-items: center;
             gap: 0.25rem;
@@ -769,8 +785,8 @@
 
         .platform-action.soon { color: #94a3b8; }
 
-        .platform-card.is-soon { opacity: 0.9; }
-        .platform-card.is-soon .platform-icon { filter: saturate(0.75); }
+        .platform-card.is-soon { opacity: 0.88; }
+        .platform-card.is-soon .platform-icon { filter: saturate(0.7); }
 
         /* ================= SERVICES ================= */
         .services { padding: 1.4rem 0 1.8rem; }
@@ -787,44 +803,46 @@
             display: flex;
             align-items: center;
             gap: 0.6rem;
-            min-height: 46px;
+            min-height: 48px;
             padding: 0.55rem 0.8rem;
-            border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.14);
-            background: linear-gradient(90deg, rgba(10, 32, 64, 0.88), rgba(7, 19, 40, 0.88));
-            color: #e2e8f0;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
             cursor: pointer;
             font: inherit;
             text-align: left;
-            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
 
         .service-row:hover {
             transform: translateX(3px);
-            border-color: rgba(56, 189, 248, 0.45);
-            background: linear-gradient(90deg, rgba(14, 45, 86, 0.95), rgba(7, 22, 46, 0.95));
+            border-color: rgba(23, 105, 224, 0.35);
+            background: #F5FAFF;
+            box-shadow: 0 12px 28px rgba(23, 105, 224, 0.12);
         }
 
         .service-icon {
-            width: 28px;
-            height: 28px;
-            flex: 0 0 28px;
-            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            border-radius: 9px;
             display: grid;
             place-items: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.18);
+            background: #EAF4FF;
+            border: 1px solid rgba(23, 105, 224, 0.18);
         }
 
         .service-icon svg {
-            width: 15px;
-            height: 15px;
-            color: #7dd3fc;
+            width: 16px;
+            height: 16px;
+            color: var(--primary);
         }
 
         .service-num {
             font-size: 0.68rem;
-            color: #64748b;
+            color: #94a3b8;
             font-weight: 700;
         }
 
@@ -835,10 +853,11 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            color: var(--text);
         }
 
         .service-arrow {
-            color: #38bdf8;
+            color: var(--primary);
             font-size: 0.9rem;
         }
 
@@ -858,18 +877,19 @@
             gap: 0.5rem;
             padding: 0.62rem 0.7rem;
             border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.14);
-            background: rgba(8, 22, 46, 0.65);
-            color: #cbd5e1;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: #334e73;
             font-size: 0.74rem;
             font-weight: 600;
             text-align: center;
+            box-shadow: 0 4px 14px rgba(16, 42, 80, 0.04);
         }
 
         .value-chip svg {
             width: 16px;
             height: 16px;
-            color: #38bdf8;
+            color: var(--accent);
             flex: 0 0 16px;
         }
 
@@ -886,11 +906,18 @@
             display: flex;
             align-items: center;
             min-height: 150px;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            background: linear-gradient(120deg, rgba(8, 22, 46, 0.95), rgba(6, 15, 32, 0.95));
+            border: 1px solid var(--border);
+            background: var(--card);
+            box-shadow: var(--shadow-sm);
             position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
         }
 
         .promo-art {
@@ -913,7 +940,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, transparent 40%, rgba(6, 15, 32, 0.92) 100%);
+            background: linear-gradient(90deg, transparent 35%, rgba(255, 255, 255, 0.97) 100%);
             pointer-events: none;
         }
 
@@ -928,11 +955,12 @@
             font-size: 0.95rem;
             line-height: 1.2;
             margin-bottom: 0.3rem;
+            color: var(--text);
         }
 
         .promo-body p {
             font-size: 0.78rem;
-            color: #cbd5e1;
+            color: var(--muted);
             line-height: 1.45;
             margin-bottom: 0.6rem;
         }
@@ -940,14 +968,14 @@
         .promo-link {
             font-size: 0.74rem;
             font-weight: 700;
-            color: #38bdf8;
+            color: var(--primary);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 0.25rem;
         }
 
-        .promo-link:hover { color: #7dd3fc; }
+        .promo-link:hover { color: var(--primary-dark); }
 
         /* ================= GOOGLE REVIEW CALLOUT ================= */
         .review-callout { padding: 0 0 2.8rem; }
@@ -958,11 +986,9 @@
             gap: 1.25rem;
             padding: 1.5rem 1.75rem;
             border-radius: 18px;
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            background:
-                linear-gradient(135deg, rgba(10, 32, 64, 0.95), rgba(7, 19, 40, 0.95)),
-                radial-gradient(circle at 90% 0%, rgba(56, 189, 248, 0.18), transparent 55%);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32);
+            border: 1px solid var(--border);
+            background: var(--card);
+            box-shadow: var(--shadow-sm);
         }
 
         .review-icon {
@@ -972,9 +998,8 @@
             border-radius: 16px;
             display: grid;
             place-items: center;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+            background: #F4F7FC;
+            border: 1px solid var(--border);
         }
 
         .review-icon svg {
@@ -990,12 +1015,12 @@
         .review-copy h3 {
             font-size: 1.08rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text);
             margin-bottom: 0.35rem;
         }
 
         .review-copy p {
-            color: #94a3b8;
+            color: var(--muted);
             font-size: 0.85rem;
             line-height: 1.55;
         }
@@ -1004,12 +1029,13 @@
             flex-shrink: 0;
         }
 
-        /* ================= FOOTER ================= */
+        /* ================= FOOTER (deep navy) ================= */
         .site-footer {
-            background: #040a15;
-            border-top: 1px solid rgba(56, 189, 248, 0.35);
+            background: var(--navy);
+            border-top: 3px solid var(--accent);
             padding: 2.8rem 0 1.2rem;
             scroll-margin-top: 90px;
+            color: #c7d5ea;
         }
 
         .footer-grid {
@@ -1043,7 +1069,7 @@
             border: 0;
             padding: 0;
             text-align: left;
-            color: #94a3b8;
+            color: #b8c7de;
             font-size: 0.76rem;
             text-decoration: none;
             cursor: pointer;
@@ -1069,7 +1095,7 @@
             border: 0;
             padding: 0;
             text-align: left;
-            color: #94a3b8;
+            color: #b8c7de;
             font-size: 0.76rem;
             cursor: pointer;
             transition: color 0.2s ease;
@@ -1077,8 +1103,8 @@
 
         .footer-services-list button::after {
             content: '›';
-            color: #38bdf8;
-            opacity: 0.8;
+            color: #37c8e6;
+            opacity: 0.9;
             margin-left: 0.1rem;
         }
 
@@ -1096,9 +1122,9 @@
             border-radius: 10px;
             display: grid;
             place-items: center;
-            color: #cbd5e1;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            color: #dbe6f5;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             transition: 0.2s ease;
         }
 
@@ -1109,9 +1135,19 @@
 
         .social-link:hover {
             color: #fff;
-            border-color: rgba(56, 189, 248, 0.5);
-            background: rgba(56, 189, 248, 0.12);
+            border-color: var(--primary);
+            background: var(--primary);
             transform: translateY(-2px);
+        }
+
+        .social-link.social-google {
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .social-link.social-google:hover {
+            background: #EAF4FF;
+            border-color: var(--accent);
         }
 
         .footer-bottom {
@@ -1120,13 +1156,13 @@
             gap: 1rem;
             flex-wrap: wrap;
             padding-top: 1rem;
-            border-top: 1px solid rgba(148, 163, 184, 0.12);
-            color: #64748b;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            color: #8fa3c4;
             font-size: 0.74rem;
         }
 
         .footer-tagline {
-            color: #38bdf8;
+            color: #6fdff2;
             font-style: italic;
             font-weight: 500;
         }
@@ -1136,7 +1172,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(5, 11, 24, 0.92);
+            background: rgba(16, 42, 80, 0.92);
             z-index: 3500;
             align-items: center;
             justify-content: center;
@@ -1147,11 +1183,11 @@
         }
 
         .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.1);
+            border: 4px solid rgba(255, 255, 255, 0.15);
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            border-left-color: var(--cyan);
+            border-left-color: var(--accent);
             animation: spin 1s linear infinite;
             margin-bottom: 1rem;
         }
@@ -1170,8 +1206,8 @@
             align-items: center;
             justify-content: center;
             padding: 1rem;
-            background: rgba(2, 6, 14, 0.78);
-            backdrop-filter: blur(8px);
+            background: rgba(16, 42, 80, 0.55);
+            backdrop-filter: blur(6px);
         }
 
         .modal.open { display: flex; }
@@ -1179,12 +1215,12 @@
         .modal-card {
             width: 100%;
             max-width: 430px;
-            background: linear-gradient(180deg, #0b2145, #07152d);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: #ffffff;
+            border: 1px solid var(--border);
             border-radius: 22px;
             padding: 2rem 1.6rem;
             text-align: center;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 30px 80px rgba(16, 42, 80, 0.30);
             animation: modalIn 0.22s ease;
         }
 
@@ -1201,24 +1237,25 @@
             display: grid;
             place-items: center;
             font-size: 1.8rem;
-            background: rgba(245, 158, 11, 0.12);
+            background: #FEF3C7;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
         .modal-card h2 {
             font-size: 1.5rem;
             margin-bottom: 0.7rem;
+            color: var(--text);
         }
 
         .modal-card p {
-            color: #94a3b8;
+            color: var(--muted);
             font-size: 0.9rem;
             line-height: 1.65;
             margin-bottom: 0.65rem;
         }
 
         .modal-sub {
-            color: #cbd5e1 !important;
+            color: #334e73 !important;
             font-weight: 500;
         }
 
@@ -1232,8 +1269,8 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.7px;
-            color: #fcd34d;
-            background: rgba(245, 158, 11, 0.14);
+            color: #92400e;
+            background: #FEF3C7;
             border: 1px solid rgba(245, 158, 11, 0.35);
             margin: 0.75rem auto 1.25rem;
         }
@@ -1278,9 +1315,9 @@
                 align-items: stretch;
                 gap: 0.15rem;
                 padding: 0.9rem 1.25rem 1.2rem;
-                background: rgba(5, 11, 24, 0.985);
-                border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-                box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+                background: rgba(16, 42, 80, 0.995);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+                box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
                 max-height: calc(100vh - 72px);
                 overflow-y: auto;
                 z-index: 60;
@@ -1291,8 +1328,9 @@
             .nav-link {
                 width: 100%;
                 padding: 0.75rem 0.2rem;
-                border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
                 justify-content: space-between;
+                color: #cbd5e1;
             }
 
             .nav-link.active::after { display: none; }
@@ -1307,8 +1345,17 @@
                 width: 100%;
                 margin: 0.2rem 0 0.4rem;
                 box-shadow: none;
-                background: rgba(255, 255, 255, 0.03);
-                border-color: rgba(148, 163, 184, 0.12);
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+
+            .drop-menu a,
+            .drop-menu button { color: #cbd5e1; }
+
+            .drop-menu a:hover,
+            .drop-menu button:hover {
+                background: rgba(255, 255, 255, 0.10);
+                color: #fff;
             }
 
             .nav-item.open .drop-menu { display: flex; }
@@ -1334,6 +1381,8 @@
             .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
             .footer-grid { grid-template-columns: 1.7fr 1fr 1fr; }
+
+            .hero-content { padding: 3rem 2rem 4.6rem; }
         }
 
         @media (max-width: 980px) {
@@ -1343,14 +1392,14 @@
                 background: none;
                 border: 0;
                 box-shadow: none;
-                backdrop-filter: none;
                 overflow: visible;
             }
 
             .quick-item {
-                background: rgba(10, 26, 54, 0.85);
-                border: 1px solid var(--line);
+                background: var(--card);
+                border: 1px solid var(--border);
                 border-radius: 12px;
+                box-shadow: 0 4px 14px rgba(16, 42, 80, 0.04);
             }
 
             .quick-item + .quick-item::before { display: none; }
@@ -1399,8 +1448,9 @@
             .logo-n { width: 34px; height: 34px; }
             .header-inner { min-height: 66px; }
 
-            .hero { min-height: 540px; }
-            .hero-content { padding: 3.2rem 0 5rem; }
+            .hero-section { padding-top: 1rem; }
+            .hero { min-height: 500px; border-radius: 22px; }
+            .hero-content { padding: 2.6rem 1.4rem 4.4rem; }
             .hero-svg { transform: scale(1.15); transform-origin: right center; }
 
             .about-grid { grid-template-columns: 1fr; }
@@ -1614,469 +1664,473 @@
     </header>
 
     <main>
-        <!-- ================= HERO ================= -->
-        <section class="hero" id="home" aria-label="Nexora Central Business introduction">
-            <div class="hero-bg" aria-hidden="true">
-                <svg class="hero-svg" viewBox="0 0 900 520" preserveAspectRatio="xMaxYMid slice">
-                    <defs>
-                        <!-- Animated sky gradient: dawn → bright midday → dusk → deep night → dawn -->
-                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#040a18">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#16305c;#1e5aa8;#1a1f47;#02060f;#16305c"
-                                         keyTimes="0;0.25;0.5;0.75;1"/>
-                            </stop>
-                            <stop offset="0.55" stop-color="#071a3a">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#23406e;#2a73b8;#3a2a5c;#050f22;#23406e"
-                                         keyTimes="0;0.25;0.5;0.75;1"/>
-                            </stop>
-                            <stop offset="1" stop-color="#0a2550">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#5a3a52;#3b86c9;#7a3f4f;#081630;#5a3a52"
-                                         keyTimes="0;0.25;0.5;0.75;1"/>
-                            </stop>
-                        </linearGradient>
+        <!-- ================= HERO (framed dark banner on light page) ================= -->
+        <section class="hero-section" id="home" aria-label="Nexora Central Business introduction">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-bg" aria-hidden="true">
+                        <svg class="hero-svg" viewBox="0 0 900 520" preserveAspectRatio="xMaxYMid slice">
+                            <defs>
+                                <!-- Animated sky gradient: dawn → bright midday → dusk → deep night → dawn -->
+                                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#040a18">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#16305c;#1e5aa8;#1a1f47;#02060f;#16305c"
+                                                 keyTimes="0;0.25;0.5;0.75;1"/>
+                                    </stop>
+                                    <stop offset="0.55" stop-color="#071a3a">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#23406e;#2a73b8;#3a2a5c;#050f22;#23406e"
+                                                 keyTimes="0;0.25;0.5;0.75;1"/>
+                                    </stop>
+                                    <stop offset="1" stop-color="#0a2550">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#5a3a52;#3b86c9;#7a3f4f;#081630;#5a3a52"
+                                                 keyTimes="0;0.25;0.5;0.75;1"/>
+                                    </stop>
+                                </linearGradient>
 
-                        <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/>
-                            <stop offset="0.45" stop-color="#2563eb" stop-opacity="0.22"/>
-                            <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
-                        </radialGradient>
+                                <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/>
+                                    <stop offset="0.45" stop-color="#2563eb" stop-opacity="0.22"/>
+                                    <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+                                </radialGradient>
 
-                        <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#0e2a55"/>
-                            <stop offset="1" stop-color="#06142c"/>
-                        </linearGradient>
-                        <linearGradient id="bldg2" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#123466"/>
-                            <stop offset="1" stop-color="#071830"/>
-                        </linearGradient>
-                        <linearGradient id="globeStroke" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#67e8f9"/>
-                            <stop offset="1" stop-color="#2563eb"/>
-                        </linearGradient>
+                                <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#0e2a55"/>
+                                    <stop offset="1" stop-color="#06142c"/>
+                                </linearGradient>
+                                <linearGradient id="bldg2" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#123466"/>
+                                    <stop offset="1" stop-color="#071830"/>
+                                </linearGradient>
+                                <linearGradient id="globeStroke" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#67e8f9"/>
+                                    <stop offset="1" stop-color="#2563eb"/>
+                                </linearGradient>
 
-                        <pattern id="winDim" width="12" height="14" patternUnits="userSpaceOnUse">
-                            <rect x="3" y="3" width="4" height="4" fill="#38bdf8" opacity="0.16"/>
-                        </pattern>
-                        <pattern id="winBright" width="12" height="14" patternUnits="userSpaceOnUse">
-                            <rect x="3" y="3" width="4" height="4" fill="#bae6fd" opacity="0.55"/>
-                        </pattern>
+                                <pattern id="winDim" width="12" height="14" patternUnits="userSpaceOnUse">
+                                    <rect x="3" y="3" width="4" height="4" fill="#38bdf8" opacity="0.16"/>
+                                </pattern>
+                                <pattern id="winBright" width="12" height="14" patternUnits="userSpaceOnUse">
+                                    <rect x="3" y="3" width="4" height="4" fill="#bae6fd" opacity="0.55"/>
+                                </pattern>
 
-                        <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%">
-                            <feGaussianBlur stdDeviation="8"/>
-                        </filter>
+                                <filter id="blurGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="8"/>
+                                </filter>
 
-                        <radialGradient id="logoGlow" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.85"/>
-                            <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-                        </radialGradient>
+                                <radialGradient id="logoGlow" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.85"/>
+                                    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                                </radialGradient>
 
-                        <!-- SUN GLOW: warmer + smaller at horizon, bright + large at midday -->
-                        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#ffd28a" stop-opacity="0.7">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#ffd28a;#fff1c2;#fff7d6;#fff1c2;#ffd28a;#ffd28a"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
-                                         values="0.7;0.85;0.95;0.85;0.7;0.7"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            </stop>
-                            <stop offset="0.4" stop-color="#fb923c" stop-opacity="0.35">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#fb923c;#fde68a;#fde68a;#fde68a;#fb923c;#fb923c"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
-                                         values="0.35;0.45;0.5;0.45;0.35;0.35"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            </stop>
-                            <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
-                        </radialGradient>
+                                <!-- SUN GLOW: warmer + smaller at horizon, bright + large at midday -->
+                                <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0" stop-color="#ffd28a" stop-opacity="0.7">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#ffd28a;#fff1c2;#fff7d6;#fff1c2;#ffd28a;#ffd28a"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                        <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                                 values="0.7;0.85;0.95;0.85;0.7;0.7"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    </stop>
+                                    <stop offset="0.4" stop-color="#fb923c" stop-opacity="0.35">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#fb923c;#fde68a;#fde68a;#fde68a;#fb923c;#fb923c"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                        <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                                 values="0.35;0.45;0.5;0.45;0.35;0.35"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    </stop>
+                                    <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+                                </radialGradient>
 
-                        <!-- SUN CORE: orange at horizon → white-hot at midday -->
-                        <radialGradient id="sunCore" cx="0.4" cy="0.38" r="0.7">
-                            <stop offset="0" stop-color="#ffc97a">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#ffc97a;#fffbeb;#ffffff;#fffbeb;#ffc97a;#ffc97a"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            </stop>
-                            <stop offset="0.55" stop-color="#fb923c">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#fb923c;#fde047;#fde047;#fde047;#fb923c;#fb923c"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            </stop>
-                            <stop offset="1" stop-color="#ea580c">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#ea580c;#f59e0b;#f59e0b;#f59e0b;#ea580c;#ea580c"
-                                         keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            </stop>
-                        </radialGradient>
+                                <!-- SUN CORE: orange at horizon → white-hot at midday -->
+                                <radialGradient id="sunCore" cx="0.4" cy="0.38" r="0.7">
+                                    <stop offset="0" stop-color="#ffc97a">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#ffc97a;#fffbeb;#ffffff;#fffbeb;#ffc97a;#ffc97a"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    </stop>
+                                    <stop offset="0.55" stop-color="#fb923c">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#fb923c;#fde047;#fde047;#fde047;#fb923c;#fb923c"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    </stop>
+                                    <stop offset="1" stop-color="#ea580c">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#ea580c;#f59e0b;#f59e0b;#f59e0b;#ea580c;#ea580c"
+                                                 keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    </stop>
+                                </radialGradient>
 
-                        <!-- MOON GLOW: dim blue near horizon, bright cool halo at midnight -->
-                        <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
-                            <stop offset="0" stop-color="#bfdbfe" stop-opacity="0.45">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#bfdbfe;#bfdbfe;#e0f2fe;#bfdbfe;#bfdbfe"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
-                                         values="0.45;0.45;0.85;0.45;0.45"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                            </stop>
-                            <stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.2">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#93c5fd;#93c5fd;#c7d2fe;#93c5fd;#93c5fd"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                                <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
-                                         values="0.2;0.2;0.35;0.2;0.2"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                            </stop>
-                            <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
-                        </radialGradient>
+                                <!-- MOON GLOW: dim blue near horizon, bright cool halo at midnight -->
+                                <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+                                    <stop offset="0" stop-color="#bfdbfe" stop-opacity="0.45">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#bfdbfe;#bfdbfe;#e0f2fe;#bfdbfe;#bfdbfe"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                        <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                                 values="0.45;0.45;0.85;0.45;0.45"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                    </stop>
+                                    <stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.2">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#93c5fd;#93c5fd;#c7d2fe;#93c5fd;#93c5fd"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                        <animate attributeName="stop-opacity" dur="24s" repeatCount="indefinite"
+                                                 values="0.2;0.2;0.35;0.2;0.2"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                    </stop>
+                                    <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+                                </radialGradient>
 
-                        <!-- MOON CORE: grey-blue near horizon → bright white at midnight -->
-                        <radialGradient id="moonCore" cx="0.38" cy="0.34" r="0.75">
-                            <stop offset="0" stop-color="#e2e8f0">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#e2e8f0;#e2e8f0;#ffffff;#e2e8f0;#e2e8f0"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                            </stop>
-                            <stop offset="0.6" stop-color="#93c5fd">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#93c5fd;#93c5fd;#dbeafe;#93c5fd;#93c5fd"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                            </stop>
-                            <stop offset="1" stop-color="#60a5fa">
-                                <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
-                                         values="#60a5fa;#60a5fa;#93c5fd;#60a5fa;#60a5fa"
-                                         keyTimes="0;0.56;0.75;0.94;1"/>
-                            </stop>
-                        </radialGradient>
+                                <!-- MOON CORE: grey-blue near horizon → bright white at midnight -->
+                                <radialGradient id="moonCore" cx="0.38" cy="0.34" r="0.75">
+                                    <stop offset="0" stop-color="#e2e8f0">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#e2e8f0;#e2e8f0;#ffffff;#e2e8f0;#e2e8f0"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                    </stop>
+                                    <stop offset="0.6" stop-color="#93c5fd">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#93c5fd;#93c5fd;#dbeafe;#93c5fd;#93c5fd"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                    </stop>
+                                    <stop offset="1" stop-color="#60a5fa">
+                                        <animate attributeName="stop-color" dur="24s" repeatCount="indefinite"
+                                                 values="#60a5fa;#60a5fa;#93c5fd;#60a5fa;#60a5fa"
+                                                 keyTimes="0;0.56;0.75;0.94;1"/>
+                                    </stop>
+                                </radialGradient>
 
-                        <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-                            <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
-                            <stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.3"/>
-                            <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
+                                <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+                                    <stop offset="0.5" stop-color="#7dd3fc" stop-opacity="0.3"/>
+                                    <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
 
-                    <!-- Sky (animates through the day/night cycle) -->
-                    <rect width="900" height="520" fill="url(#sky)"/>
+                            <!-- Sky (animates through the day/night cycle) -->
+                            <rect width="900" height="520" fill="url(#sky)"/>
 
-                    <!-- SUN: rises left → right; brightness peaks at midday -->
-                    <g>
-                        <animateMotion dur="24s" repeatCount="indefinite"
-                                       keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"
-                                       path="M 20,480 Q 450,-80 880,480"/>
-                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                   values="0;1;1;0;0" keyTimes="0;0.04;0.44;0.5;1"/>
+                            <!-- SUN: rises left → right; brightness peaks at midday -->
+                            <g>
+                                <animateMotion dur="24s" repeatCount="indefinite"
+                                               keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear"
+                                               path="M 20,480 Q 450,-80 880,480"/>
+                                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                           values="0;1;1;0;0" keyTimes="0;0.04;0.44;0.5;1"/>
 
-                        <!-- Glow: grows and brightens toward midday -->
-                        <circle r="150" fill="url(#sunGlow)" opacity="0.6">
-                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
-                                     values="110;160;180;160;110;110"
-                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                            <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                     values="0.35;0.65;0.85;0.65;0.35;0.35"
-                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                        </circle>
+                                <!-- Glow: grows and brightens toward midday -->
+                                <circle r="150" fill="url(#sunGlow)" opacity="0.6">
+                                    <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                             values="110;160;180;160;110;110"
+                                             keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                    <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                             values="0.35;0.65;0.85;0.65;0.35;0.35"
+                                             keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                </circle>
 
-                        <!-- Core: radius 24 at horizon → 32 at midday -->
-                        <circle r="28" fill="url(#sunCore)">
-                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
-                                     values="24;28;32;28;24;24"
-                                     keyTimes="0;0.12;0.25;0.38;0.5;1"/>
-                        </circle>
+                                <!-- Core: radius 24 at horizon → 32 at midday -->
+                                <circle r="28" fill="url(#sunCore)">
+                                    <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                             values="24;28;32;28;24;24"
+                                             keyTimes="0;0.12;0.25;0.38;0.5;1"/>
+                                </circle>
 
-                        <!-- Gentle shimmer -->
-                        <circle r="34" fill="#ffffff" opacity="0">
-                            <animate attributeName="opacity" values="0;0.22;0" dur="4s" repeatCount="indefinite"/>
-                            <animate attributeName="r" values="30;36;30" dur="4s" repeatCount="indefinite"/>
-                        </circle>
-                    </g>
-
-                    <!-- MOON: rises left → right during second half; brightness peaks at midnight -->
-                    <g>
-                        <animateMotion dur="24s" repeatCount="indefinite"
-                                       keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear"
-                                       path="M 40,480 Q 450,-40 860,480"/>
-                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                   values="0;0;1;1;0" keyTimes="0;0.5;0.56;0.94;1"/>
-
-                        <!-- Glow: dim blue near horizon → bright cool halo at midnight -->
-                        <circle r="120" fill="url(#moonGlow)" opacity="0.55">
-                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
-                                     values="90;90;110;150;110;90"
-                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
-                            <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                     values="0.35;0.35;0.5;0.8;0.5;0.35"
-                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
-                        </circle>
-
-                        <!-- Core: radius 18 near horizon → 26 at midnight -->
-                        <circle r="22" fill="url(#moonCore)">
-                            <animate attributeName="r" dur="24s" repeatCount="indefinite"
-                                     values="18;18;20;26;20;18"
-                                     keyTimes="0;0.5;0.56;0.75;0.94;1"/>
-                        </circle>
-
-                        <!-- Craters -->
-                        <g fill="#93c5fd" opacity="0.55">
-                            <circle cx="-6" cy="-4" r="3.5"/>
-                            <circle cx="7" cy="6" r="4.5"/>
-                            <circle cx="2" cy="-10" r="2.5"/>
-                            <circle cx="-9" cy="8" r="2.2"/>
-                        </g>
-
-                        <!-- Gentle halo breathing -->
-                        <circle r="30" fill="#e0f2fe" opacity="0">
-                            <animate attributeName="opacity" values="0;0.18;0" dur="5s" repeatCount="indefinite"/>
-                            <animate attributeName="r" values="26;34;26" dur="5s" repeatCount="indefinite"/>
-                        </circle>
-                    </g>
-
-                    <!-- Stars: fade in at night, fade out during the day -->
-                    <g fill="#bae6fd" opacity="0.45">
-                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                   values="0.06;0.06;0.35;0.95;0.06" keyTimes="0;0.25;0.5;0.75;1"/>
-                        <circle cx="620" cy="40" r="1.2">
-                            <animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.2s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="700" cy="80" r="1">
-                            <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" begin="0.8s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="820" cy="50" r="1.3">
-                            <animate attributeName="opacity" values="0.3;1;0.3" dur="3.8s" begin="1.6s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="760" cy="130" r="1">
-                            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="6.1s" begin="2.2s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="880" cy="110" r="1.1">
-                            <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.9s" begin="0.4s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="540" cy="70" r="1">
-                            <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.7s" begin="1.2s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="480" cy="40" r="1.2">
-                            <animate attributeName="opacity" values="0.3;0.95;0.3" dur="4.4s" begin="2.8s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="860" cy="190" r="1">
-                            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="5.1s" begin="0.6s" repeatCount="indefinite"/>
-                        </circle>
-                    </g>
-
-                    <!-- Far skyline -->
-                    <g fill="#081a36" opacity="0.85">
-                        <rect x="380" y="250" width="46" height="180"/>
-                        <rect x="432" y="210" width="40" height="220"/>
-                        <rect x="478" y="270" width="52" height="160"/>
-                        <rect x="536" y="170" width="44" height="260"/>
-                        <rect x="760" y="220" width="52" height="210"/>
-                        <rect x="820" y="260" width="48" height="170"/>
-                        <rect x="250" y="290" width="48" height="140"/>
-                    </g>
-
-                    <!-- Main skyline -->
-                    <g>
-                        <rect x="300" y="300" width="58" height="130" fill="url(#bldg)"/>
-                        <rect x="366" y="270" width="52" height="160" fill="url(#bldg2)"/>
-                        <rect x="426" y="230" width="62" height="200" fill="url(#bldg)"/>
-                        <rect x="496" y="200" width="50" height="230" fill="url(#bldg2)"/>
-                        <rect x="556" y="230" width="58" height="200" fill="url(#bldg)"/>
-                        <rect x="624" y="280" width="66" height="150" fill="url(#bldg2)"/>
-                        <rect x="700" y="240" width="58" height="190" fill="url(#bldg)"/>
-                        <rect x="768" y="290" width="56" height="140" fill="url(#bldg2)"/>
-                        <rect x="834" y="310" width="50" height="120" fill="url(#bldg)"/>
-                    </g>
-                    <g opacity="0.65">
-                        <rect x="300" y="300" width="58" height="130" fill="url(#winDim)"/>
-                        <rect x="366" y="270" width="52" height="160" fill="url(#winDim)"/>
-                        <rect x="426" y="230" width="62" height="200" fill="url(#winDim)"/>
-                        <rect x="496" y="200" width="50" height="230" fill="url(#winDim)"/>
-                        <rect x="556" y="230" width="58" height="200" fill="url(#winDim)"/>
-                        <rect x="624" y="280" width="66" height="150" fill="url(#winDim)"/>
-                        <rect x="700" y="240" width="58" height="190" fill="url(#winDim)"/>
-                        <rect x="768" y="290" width="56" height="140" fill="url(#winDim)"/>
-                        <rect x="834" y="310" width="50" height="120" fill="url(#winDim)"/>
-                    </g>
-
-                    <!-- Bright windows: grow stronger at night -->
-                    <g opacity="0">
-                        <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
-                                   values="0;0;0.15;1;0" keyTimes="0;0.25;0.5;0.75;1"/>
-                        <rect x="300" y="300" width="58" height="130" fill="url(#winBright)"/>
-                        <rect x="366" y="270" width="52" height="160" fill="url(#winBright)"/>
-                        <rect x="426" y="230" width="62" height="200" fill="url(#winBright)"/>
-                        <rect x="496" y="200" width="50" height="230" fill="url(#winBright)"/>
-                        <rect x="556" y="230" width="58" height="200" fill="url(#winBright)"/>
-                        <rect x="624" y="280" width="66" height="150" fill="url(#winBright)"/>
-                        <rect x="700" y="240" width="58" height="190" fill="url(#winBright)"/>
-                        <rect x="768" y="290" width="56" height="140" fill="url(#winBright)"/>
-                        <rect x="834" y="310" width="50" height="120" fill="url(#winBright)"/>
-                    </g>
-
-                    <!-- Nexora HQ with pulsing glowing logo -->
-                    <g>
-                        <path d="M640 120 L780 92 L780 430 L640 430 Z" fill="url(#bldg2)" stroke="#1e4b8f" stroke-width="1.5"/>
-                        <path d="M780 92 L820 110 L820 430 L780 430 Z" fill="#081a36" opacity="0.9"/>
-                        <rect x="640" y="120" width="140" height="310" fill="url(#winDim)" opacity="0.8"/>
-
-                        <circle cx="709" cy="199" r="95" fill="url(#logoGlow)">
-                            <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4s" repeatCount="indefinite"/>
-                        </circle>
-
-                        <g transform="translate(675 165)">
-                            <rect x="0" y="0" width="68" height="68" rx="12" fill="#071630" stroke="#38bdf8" stroke-opacity="0.55"/>
-                            <path d="M16 14h11v40H16z" fill="#38bdf8"/>
-                            <path d="M27 14h11l14 40H41z" fill="#2563eb"/>
-                            <path d="M41 14h11v40H41z" fill="#38bdf8"/>
-                            <animate attributeName="opacity" values="0.85;1;0.85" dur="4s" repeatCount="indefinite"/>
-                        </g>
-                        <text x="709" y="270" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="#e0f2fe" letter-spacing="2">NEXORA</text>
-                    </g>
-
-                    <!-- Sweeping light wave across the skyline -->
-                    <g>
-                        <rect x="-280" y="90" width="280" height="360" fill="url(#sweepGrad)">
-                            <animate attributeName="x" from="-280" to="980" dur="11s" begin="1s" repeatCount="indefinite"/>
-                        </rect>
-                    </g>
-
-                    <!-- Glow behind globe -->
-                    <ellipse cx="600" cy="430" rx="360" ry="70" fill="url(#glowBlue)" opacity="0.85">
-                        <animate attributeName="opacity" values="0.55;0.95;0.55" dur="6.5s" repeatCount="indefinite"/>
-                    </ellipse>
-
-                    <!-- Digital globe: slowly rotating with glowing network + travelling pulses -->
-                    <g>
-                        <circle cx="560" cy="470" r="245" fill="#04122a" stroke="#1e4b8f" stroke-width="1.5"/>
-                        <circle cx="560" cy="470" r="245" fill="url(#glowBlue)" opacity="0.35"/>
-
-                        <g>
-                            <animateTransform attributeName="transform" type="rotate" from="0 560 470" to="360 560 470" dur="110s" repeatCount="indefinite"/>
-
-                            <g fill="none" stroke="url(#globeStroke)" stroke-width="1.1" opacity="0.38">
-                                <ellipse cx="560" cy="470" rx="245" ry="70"/>
-                                <ellipse cx="560" cy="470" rx="245" ry="130"/>
-                                <ellipse cx="560" cy="470" rx="245" ry="190"/>
-                                <ellipse cx="560" cy="470" rx="70" ry="245"/>
-                                <ellipse cx="560" cy="470" rx="140" ry="245"/>
-                                <ellipse cx="560" cy="470" rx="200" ry="245"/>
+                                <!-- Gentle shimmer -->
+                                <circle r="34" fill="#ffffff" opacity="0">
+                                    <animate attributeName="opacity" values="0;0.22;0" dur="4s" repeatCount="indefinite"/>
+                                    <animate attributeName="r" values="30;36;30" dur="4s" repeatCount="indefinite"/>
+                                </circle>
                             </g>
 
-                            <g fill="#38bdf8" opacity="0.18">
-                                <path d="M430 360c30-20 70-15 95 5s10 50-20 60-70 0-85-25 0-30 10-40z"/>
-                                <path d="M610 340c35-10 70 10 80 40s-20 60-55 60-65-25-60-55 15-38 35-45z"/>
-                                <path d="M520 510c20-10 50-5 65 10s0 35-25 35-50-10-55-25 5-15 15-20z"/>
+                            <!-- MOON: rises left → right during second half; brightness peaks at midnight -->
+                            <g>
+                                <animateMotion dur="24s" repeatCount="indefinite"
+                                               keyPoints="0;0;1" keyTimes="0;0.5;1" calcMode="linear"
+                                               path="M 40,480 Q 450,-40 860,480"/>
+                                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                           values="0;0;1;1;0" keyTimes="0;0.5;0.56;0.94;1"/>
+
+                                <!-- Glow: dim blue near horizon → bright cool halo at midnight -->
+                                <circle r="120" fill="url(#moonGlow)" opacity="0.55">
+                                    <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                             values="90;90;110;150;110;90"
+                                             keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                                    <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                             values="0.35;0.35;0.5;0.8;0.5;0.35"
+                                             keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                                </circle>
+
+                                <!-- Core: radius 18 near horizon → 26 at midnight -->
+                                <circle r="22" fill="url(#moonCore)">
+                                    <animate attributeName="r" dur="24s" repeatCount="indefinite"
+                                             values="18;18;20;26;20;18"
+                                             keyTimes="0;0.5;0.56;0.75;0.94;1"/>
+                                </circle>
+
+                                <!-- Craters -->
+                                <g fill="#93c5fd" opacity="0.55">
+                                    <circle cx="-6" cy="-4" r="3.5"/>
+                                    <circle cx="7" cy="6" r="4.5"/>
+                                    <circle cx="2" cy="-10" r="2.5"/>
+                                    <circle cx="-9" cy="8" r="2.2"/>
+                                </g>
+
+                                <!-- Gentle halo breathing -->
+                                <circle r="30" fill="#e0f2fe" opacity="0">
+                                    <animate attributeName="opacity" values="0;0.18;0" dur="5s" repeatCount="indefinite"/>
+                                    <animate attributeName="r" values="26;34;26" dur="5s" repeatCount="indefinite"/>
+                                </circle>
                             </g>
 
-                            <g fill="#a5f3fc">
-                                <circle cx="470" cy="360" r="3"/>
-                                <circle cx="540" cy="330" r="3.5"/>
-                                <circle cx="630" cy="350" r="3"/>
-                                <circle cx="660" cy="420" r="3.5"/>
-                                <circle cx="590" cy="450" r="3"/>
-                                <circle cx="500" cy="430" r="3"/>
+                            <!-- Stars: fade in at night, fade out during the day -->
+                            <g fill="#bae6fd" opacity="0.45">
+                                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                           values="0.06;0.06;0.35;0.95;0.06" keyTimes="0;0.25;0.5;0.75;1"/>
+                                <circle cx="620" cy="40" r="1.2">
+                                    <animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="700" cy="80" r="1">
+                                    <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" begin="0.8s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="820" cy="50" r="1.3">
+                                    <animate attributeName="opacity" values="0.3;1;0.3" dur="3.8s" begin="1.6s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="760" cy="130" r="1">
+                                    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="6.1s" begin="2.2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="880" cy="110" r="1.1">
+                                    <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4.9s" begin="0.4s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="540" cy="70" r="1">
+                                    <animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.7s" begin="1.2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="480" cy="40" r="1.2">
+                                    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="4.4s" begin="2.8s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="860" cy="190" r="1">
+                                    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="5.1s" begin="0.6s" repeatCount="indefinite"/>
+                                </circle>
                             </g>
 
-                            <g fill="none" stroke="#67e8f9" stroke-width="1.3" opacity="0.55">
-                                <path d="M470 360 Q520 320 540 330"/>
-                                <path d="M540 330 Q590 320 630 350"/>
-                                <path d="M630 350 Q660 380 660 420"/>
-                                <path d="M660 420 Q630 460 590 450"/>
-                                <path d="M590 450 Q540 460 500 430"/>
-                                <path d="M500 430 Q470 400 470 360"/>
-                                <path d="M540 330 Q560 380 590 450"/>
-                                <path d="M470 360 Q540 400 660 420" opacity="0.5"/>
+                            <!-- Far skyline -->
+                            <g fill="#081a36" opacity="0.85">
+                                <rect x="380" y="250" width="46" height="180"/>
+                                <rect x="432" y="210" width="40" height="220"/>
+                                <rect x="478" y="270" width="52" height="160"/>
+                                <rect x="536" y="170" width="44" height="260"/>
+                                <rect x="760" y="220" width="52" height="210"/>
+                                <rect x="820" y="260" width="48" height="170"/>
+                                <rect x="250" y="290" width="48" height="140"/>
                             </g>
 
-                            <!-- Travelling light pulses along network -->
-                            <g fill="none" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
-                                <path d="M470 360 Q520 320 540 330" stroke-dasharray="28 280">
-                                    <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M540 330 Q590 320 630 350" stroke-dasharray="28 280">
-                                    <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="1.1s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M630 350 Q660 380 660 420" stroke-dasharray="28 280">
-                                    <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="2.2s" repeatCount="indefinite"/>
-                                </path>
-                                <path d="M590 450 Q540 460 500 430" stroke-dasharray="28 280">
-                                    <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="3.3s" repeatCount="indefinite"/>
-                                </path>
+                            <!-- Main skyline -->
+                            <g>
+                                <rect x="300" y="300" width="58" height="130" fill="url(#bldg)"/>
+                                <rect x="366" y="270" width="52" height="160" fill="url(#bldg2)"/>
+                                <rect x="426" y="230" width="62" height="200" fill="url(#bldg)"/>
+                                <rect x="496" y="200" width="50" height="230" fill="url(#bldg2)"/>
+                                <rect x="556" y="230" width="58" height="200" fill="url(#bldg)"/>
+                                <rect x="624" y="280" width="66" height="150" fill="url(#bldg2)"/>
+                                <rect x="700" y="240" width="58" height="190" fill="url(#bldg)"/>
+                                <rect x="768" y="290" width="56" height="140" fill="url(#bldg2)"/>
+                                <rect x="834" y="310" width="50" height="120" fill="url(#bldg)"/>
                             </g>
-                        </g>
+                            <g opacity="0.65">
+                                <rect x="300" y="300" width="58" height="130" fill="url(#winDim)"/>
+                                <rect x="366" y="270" width="52" height="160" fill="url(#winDim)"/>
+                                <rect x="426" y="230" width="62" height="200" fill="url(#winDim)"/>
+                                <rect x="496" y="200" width="50" height="230" fill="url(#winDim)"/>
+                                <rect x="556" y="230" width="58" height="200" fill="url(#winDim)"/>
+                                <rect x="624" y="280" width="66" height="150" fill="url(#winDim)"/>
+                                <rect x="700" y="240" width="58" height="190" fill="url(#winDim)"/>
+                                <rect x="768" y="290" width="56" height="140" fill="url(#winDim)"/>
+                                <rect x="834" y="310" width="50" height="120" fill="url(#winDim)"/>
+                            </g>
 
-                        <circle cx="560" cy="470" r="245" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" filter="url(#blurGlow)"/>
-                    </g>
+                            <!-- Bright windows: grow stronger at night -->
+                            <g opacity="0">
+                                <animate attributeName="opacity" dur="24s" repeatCount="indefinite"
+                                           values="0;0;0.15;1;0" keyTimes="0;0.25;0.5;0.75;1"/>
+                                <rect x="300" y="300" width="58" height="130" fill="url(#winBright)"/>
+                                <rect x="366" y="270" width="52" height="160" fill="url(#winBright)"/>
+                                <rect x="426" y="230" width="62" height="200" fill="url(#winBright)"/>
+                                <rect x="496" y="200" width="50" height="230" fill="url(#winBright)"/>
+                                <rect x="556" y="230" width="58" height="200" fill="url(#winBright)"/>
+                                <rect x="624" y="280" width="66" height="150" fill="url(#winBright)"/>
+                                <rect x="700" y="240" width="58" height="190" fill="url(#winBright)"/>
+                                <rect x="768" y="290" width="56" height="140" fill="url(#winBright)"/>
+                                <rect x="834" y="310" width="50" height="120" fill="url(#winBright)"/>
+                            </g>
 
-                    <rect x="0" y="430" width="900" height="90" fill="url(#sky)" opacity="0.35"/>
-                    <ellipse cx="560" cy="500" rx="420" ry="40" fill="#38bdf8" opacity="0.08" filter="url(#blurGlow)"/>
+                            <!-- Nexora HQ with pulsing glowing logo -->
+                            <g>
+                                <path d="M640 120 L780 92 L780 430 L640 430 Z" fill="url(#bldg2)" stroke="#1e4b8f" stroke-width="1.5"/>
+                                <path d="M780 92 L820 110 L820 430 L780 430 Z" fill="#081a36" opacity="0.9"/>
+                                <rect x="640" y="120" width="140" height="310" fill="url(#winDim)" opacity="0.8"/>
 
-                    <!-- Floating particles -->
-                    <g fill="#7dd3fc">
-                        <circle cx="710" cy="200" r="1.6" opacity="0">
-                            <animate attributeName="cy" values="240;110;240" dur="11s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.75;0" dur="11s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="820" cy="150" r="1.2" opacity="0">
-                            <animate attributeName="cy" values="260;90;260" dur="13s" begin="1.5s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.6;0" dur="13s" begin="1.5s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="640" cy="120" r="1.3" opacity="0">
-                            <animate attributeName="cy" values="200;70;200" dur="10s" begin="0.7s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.65;0" dur="10s" begin="0.7s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="880" cy="160" r="1" opacity="0">
-                            <animate attributeName="cy" values="230;80;230" dur="12s" begin="2.4s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.55;0" dur="12s" begin="2.4s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="560" cy="150" r="1.2" opacity="0">
-                            <animate attributeName="cy" values="220;60;220" dur="14s" begin="3.1s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.5;0" dur="14s" begin="3.1s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="760" cy="140" r="1.5" opacity="0">
-                            <animate attributeName="cy" values="250;100;250" dur="12.5s" begin="0.3s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.7;0" dur="12.5s" begin="0.3s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="450" cy="160" r="1.1" opacity="0">
-                            <animate attributeName="cy" values="210;70;210" dur="11.5s" begin="1.9s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.45;0" dur="11.5s" begin="1.9s" repeatCount="indefinite"/>
-                        </circle>
-                        <circle cx="860" cy="230" r="1.2" opacity="0">
-                            <animate attributeName="cy" values="280;140;280" dur="9.5s" begin="4s" repeatCount="indefinite"/>
-                            <animate attributeName="opacity" values="0;0.55;0" dur="9.5s" begin="4s" repeatCount="indefinite"/>
-                        </circle>
-                    </g>
-                </svg>
-            </div>
-            <div class="hero-overlay" aria-hidden="true"></div>
+                                <circle cx="709" cy="199" r="95" fill="url(#logoGlow)">
+                                    <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4s" repeatCount="indefinite"/>
+                                </circle>
 
-            <div class="container hero-content">
-                <div class="hero-copy">
-                    <h1 class="hero-title" aria-label="Nexora Central Business">
-                        <span class="hero-line hero-line-1" aria-hidden="true">
-                            <span class="letter" style="--i:0">N</span><span class="letter" style="--i:1">E</span><span class="letter" style="--i:2">X</span><span class="letter" style="--i:3">O</span><span class="letter" style="--i:4">R</span><span class="letter" style="--i:5">A</span>
-                        </span>
-                        <span class="hero-line hero-line-2" aria-hidden="true">
-                            <span class="letter" style="--i:0">C</span><span class="letter" style="--i:1">E</span><span class="letter" style="--i:2">N</span><span class="letter" style="--i:3">T</span><span class="letter" style="--i:4">R</span><span class="letter" style="--i:5">A</span><span class="letter" style="--i:6">L</span><span class="letter" style="--i:7">&nbsp;</span><span class="letter" style="--i:8">B</span><span class="letter" style="--i:9">U</span><span class="letter" style="--i:10">S</span><span class="letter" style="--i:11">I</span><span class="letter" style="--i:12">N</span><span class="letter" style="--i:13">E</span><span class="letter" style="--i:14">S</span><span class="letter" style="--i:15">S</span>
-                        </span>
-                    </h1>
-                    <p class="hero-tagline">Innovating Today. Empowering Tomorrow.</p>
-                    <p class="hero-desc" id="heroDesc">
-                        A leading technology and education company building a smarter, more connected digital future.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#platforms" class="btn btn-primary">Explore Our Platforms <span>→</span></a>
-                        <a href="#about" class="btn btn-outline">Discover Nexora <span class="play-dot">▷</span></a>
+                                <g transform="translate(675 165)">
+                                    <rect x="0" y="0" width="68" height="68" rx="12" fill="#071630" stroke="#38bdf8" stroke-opacity="0.55"/>
+                                    <path d="M16 14h11v40H16z" fill="#38bdf8"/>
+                                    <path d="M27 14h11l14 40H41z" fill="#2563eb"/>
+                                    <path d="M41 14h11v40H41z" fill="#38bdf8"/>
+                                    <animate attributeName="opacity" values="0.85;1;0.85" dur="4s" repeatCount="indefinite"/>
+                                </g>
+                                <text x="709" y="270" text-anchor="middle" font-family="Inter, sans-serif" font-size="17" font-weight="800" fill="#e0f2fe" letter-spacing="2">NEXORA</text>
+                            </g>
+
+                            <!-- Sweeping light wave across the skyline -->
+                            <g>
+                                <rect x="-280" y="90" width="280" height="360" fill="url(#sweepGrad)">
+                                    <animate attributeName="x" from="-280" to="980" dur="11s" begin="1s" repeatCount="indefinite"/>
+                                </rect>
+                            </g>
+
+                            <!-- Glow behind globe -->
+                            <ellipse cx="600" cy="430" rx="360" ry="70" fill="url(#glowBlue)" opacity="0.85">
+                                <animate attributeName="opacity" values="0.55;0.95;0.55" dur="6.5s" repeatCount="indefinite"/>
+                            </ellipse>
+
+                            <!-- Digital globe: slowly rotating with glowing network + travelling pulses -->
+                            <g>
+                                <circle cx="560" cy="470" r="245" fill="#04122a" stroke="#1e4b8f" stroke-width="1.5"/>
+                                <circle cx="560" cy="470" r="245" fill="url(#glowBlue)" opacity="0.35"/>
+
+                                <g>
+                                    <animateTransform attributeName="transform" type="rotate" from="0 560 470" to="360 560 470" dur="110s" repeatCount="indefinite"/>
+
+                                    <g fill="none" stroke="url(#globeStroke)" stroke-width="1.1" opacity="0.38">
+                                        <ellipse cx="560" cy="470" rx="245" ry="70"/>
+                                        <ellipse cx="560" cy="470" rx="245" ry="130"/>
+                                        <ellipse cx="560" cy="470" rx="245" ry="190"/>
+                                        <ellipse cx="560" cy="470" rx="70" ry="245"/>
+                                        <ellipse cx="560" cy="470" rx="140" ry="245"/>
+                                        <ellipse cx="560" cy="470" rx="200" ry="245"/>
+                                    </g>
+
+                                    <g fill="#38bdf8" opacity="0.18">
+                                        <path d="M430 360c30-20 70-15 95 5s10 50-20 60-70 0-85-25 0-30 10-40z"/>
+                                        <path d="M610 340c35-10 70 10 80 40s-20 60-55 60-65-25-60-55 15-38 35-45z"/>
+                                        <path d="M520 510c20-10 50-5 65 10s0 35-25 35-50-10-55-25 5-15 15-20z"/>
+                                    </g>
+
+                                    <g fill="#a5f3fc">
+                                        <circle cx="470" cy="360" r="3"/>
+                                        <circle cx="540" cy="330" r="3.5"/>
+                                        <circle cx="630" cy="350" r="3"/>
+                                        <circle cx="660" cy="420" r="3.5"/>
+                                        <circle cx="590" cy="450" r="3"/>
+                                        <circle cx="500" cy="430" r="3"/>
+                                    </g>
+
+                                    <g fill="none" stroke="#67e8f9" stroke-width="1.3" opacity="0.55">
+                                        <path d="M470 360 Q520 320 540 330"/>
+                                        <path d="M540 330 Q590 320 630 350"/>
+                                        <path d="M630 350 Q660 380 660 420"/>
+                                        <path d="M660 420 Q630 460 590 450"/>
+                                        <path d="M590 450 Q540 460 500 430"/>
+                                        <path d="M500 430 Q470 400 470 360"/>
+                                        <path d="M540 330 Q560 380 590 450"/>
+                                        <path d="M470 360 Q540 400 660 420" opacity="0.5"/>
+                                    </g>
+
+                                    <!-- Travelling light pulses along network -->
+                                    <g fill="none" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+                                        <path d="M470 360 Q520 320 540 330" stroke-dasharray="28 280">
+                                            <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" repeatCount="indefinite"/>
+                                        </path>
+                                        <path d="M540 330 Q590 320 630 350" stroke-dasharray="28 280">
+                                            <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="1.1s" repeatCount="indefinite"/>
+                                        </path>
+                                        <path d="M630 350 Q660 380 660 420" stroke-dasharray="28 280">
+                                            <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="2.2s" repeatCount="indefinite"/>
+                                        </path>
+                                        <path d="M590 450 Q540 460 500 430" stroke-dasharray="28 280">
+                                            <animate attributeName="stroke-dashoffset" from="308" to="0" dur="4.6s" begin="3.3s" repeatCount="indefinite"/>
+                                        </path>
+                                    </g>
+                                </g>
+
+                                <circle cx="560" cy="470" r="245" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="2" filter="url(#blurGlow)"/>
+                            </g>
+
+                            <rect x="0" y="430" width="900" height="90" fill="url(#sky)" opacity="0.35"/>
+                            <ellipse cx="560" cy="500" rx="420" ry="40" fill="#38bdf8" opacity="0.08" filter="url(#blurGlow)"/>
+
+                            <!-- Floating particles -->
+                            <g fill="#7dd3fc">
+                                <circle cx="710" cy="200" r="1.6" opacity="0">
+                                    <animate attributeName="cy" values="240;110;240" dur="11s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.75;0" dur="11s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="820" cy="150" r="1.2" opacity="0">
+                                    <animate attributeName="cy" values="260;90;260" dur="13s" begin="1.5s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.6;0" dur="13s" begin="1.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="640" cy="120" r="1.3" opacity="0">
+                                    <animate attributeName="cy" values="200;70;200" dur="10s" begin="0.7s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.65;0" dur="10s" begin="0.7s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="880" cy="160" r="1" opacity="0">
+                                    <animate attributeName="cy" values="230;80;230" dur="12s" begin="2.4s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.55;0" dur="12s" begin="2.4s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="560" cy="150" r="1.2" opacity="0">
+                                    <animate attributeName="cy" values="220;60;220" dur="14s" begin="3.1s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.5;0" dur="14s" begin="3.1s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="760" cy="140" r="1.5" opacity="0">
+                                    <animate attributeName="cy" values="250;100;250" dur="12.5s" begin="0.3s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.7;0" dur="12.5s" begin="0.3s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="450" cy="160" r="1.1" opacity="0">
+                                    <animate attributeName="cy" values="210;70;210" dur="11.5s" begin="1.9s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.45;0" dur="11.5s" begin="1.9s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="860" cy="230" r="1.2" opacity="0">
+                                    <animate attributeName="cy" values="280;140;280" dur="9.5s" begin="4s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0;0.55;0" dur="9.5s" begin="4s" repeatCount="indefinite"/>
+                                </circle>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="hero-overlay" aria-hidden="true"></div>
+
+                    <div class="hero-content">
+                        <div class="hero-copy">
+                            <h1 class="hero-title" aria-label="Nexora Central Business">
+                                <span class="hero-line hero-line-1" aria-hidden="true">
+                                    <span class="letter" style="--i:0">N</span><span class="letter" style="--i:1">E</span><span class="letter" style="--i:2">X</span><span class="letter" style="--i:3">O</span><span class="letter" style="--i:4">R</span><span class="letter" style="--i:5">A</span>
+                                </span>
+                                <span class="hero-line hero-line-2" aria-hidden="true">
+                                    <span class="letter" style="--i:0">C</span><span class="letter" style="--i:1">E</span><span class="letter" style="--i:2">N</span><span class="letter" style="--i:3">T</span><span class="letter" style="--i:4">R</span><span class="letter" style="--i:5">A</span><span class="letter" style="--i:6">L</span><span class="letter" style="--i:7">&nbsp;</span><span class="letter" style="--i:8">B</span><span class="letter" style="--i:9">U</span><span class="letter" style="--i:10">S</span><span class="letter" style="--i:11">I</span><span class="letter" style="--i:12">N</span><span class="letter" style="--i:13">E</span><span class="letter" style="--i:14">S</span><span class="letter" style="--i:15">S</span>
+                                </span>
+                            </h1>
+                            <p class="hero-tagline">Innovating Today. Empowering Tomorrow.</p>
+                            <p class="hero-desc" id="heroDesc">
+                                A leading technology and education company building a smarter, more connected digital future.
+                            </p>
+                            <div class="hero-actions">
+                                <a href="#platforms" class="btn btn-primary">Explore Our Platforms <span>→</span></a>
+                                <a href="#about" class="btn btn-outline">Discover Nexora <span class="play-dot">▷</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-dots" role="tablist" aria-label="Hero highlights">
+                        <button class="hero-dot active" type="button" data-slide="0" aria-label="Highlight 1"></button>
+                        <button class="hero-dot" type="button" data-slide="1" aria-label="Highlight 2"></button>
+                        <button class="hero-dot" type="button" data-slide="2" aria-label="Highlight 3"></button>
                     </div>
                 </div>
-            </div>
-
-            <div class="hero-dots" role="tablist" aria-label="Hero highlights">
-                <button class="hero-dot active" type="button" data-slide="0" aria-label="Highlight 1"></button>
-                <button class="hero-dot" type="button" data-slide="1" aria-label="Highlight 2"></button>
-                <button class="hero-dot" type="button" data-slide="2" aria-label="Highlight 3"></button>
             </div>
         </section>
 
@@ -2771,7 +2825,7 @@
         </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
+    <!-- ================= FOOTER (deep navy) ================= -->
     <footer class="site-footer" id="contact">
         <div class="container">
             <div class="footer-grid">
@@ -2846,7 +2900,7 @@
                         <a class="social-link" href="https://facebook.com/groups/1815647206264226/" target="_blank" rel="noopener" aria-label="Facebook Group">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
                         </a>
-                        <a class="social-link" href="https://g.page/r/CVt1D3Av0--SEBI/review" target="_blank" rel="noopener" aria-label="Google Reviews">
+                        <a class="social-link social-google" href="https://g.page/r/CVt1D3Av0--SEBI/review" target="_blank" rel="noopener" aria-label="Google Reviews">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
