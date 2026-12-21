@@ -10,6 +10,7 @@ const employeePortalRoutes = require('./routes/employee');
 const contractRoutes = require('./routes/contracts');
 const adminRoutes = require('./routes/admin');
 const meetingRoutes = require('./routes/meetings');   // ← NEW
+const newsletterRoutes = require('./routes/newsletter');
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/employee', employeePortalRoutes);
 app.use('/api/contracts', contractRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/meetings', meetingRoutes);            // ← NEW
 
 app.get('/', (req, res) => {
