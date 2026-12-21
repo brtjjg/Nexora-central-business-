@@ -2,340 +2,180 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet Brian Ondieki, Founder and Chief Executive Officer of Nexora Central Business.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Brian Ondieki, Founder and CEO of Nexora Central Business.">
   <meta name="theme-color" content="#101e38">
   <title>Founder & CEO | Nexora Central Business</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --navy: #101e38;
-      --navy-2: #153e75;
-      --blue: #2876c7;
-      --cyan: #55c7e8;
-      --ink: #17243a;
-      --muted: #64748b;
-      --paper: #f4f7fb;
-      --white: #fff;
-      --line: #e4eaf2;
-      --shadow: 0 22px 60px rgba(16,30,56,.10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: Inter, sans-serif; color: var(--ink);
-      background: var(--paper); line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92);
-      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(228,234,242,.9);
-    }
-    .nav {
-      max-width: 1180px; margin: auto; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center;
-      color: white; background: linear-gradient(135deg,var(--navy),var(--blue));
-      box-shadow: 0 8px 20px rgba(40,118,199,.25);
-    }
-    .brand small { display: block; font-size: 9px; letter-spacing: .16em; color: var(--muted); font-weight: 700; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; color: #52627a; }
-    .nav-links a:hover { color: var(--blue); }
-    .nav-cta { padding: 10px 15px; border-radius: 999px; background: var(--navy); color: white !important; }
-    .hero {
-      position: relative; overflow: hidden; color: white;
-      background: radial-gradient(circle at 80% 20%,rgba(85,199,232,.22),transparent 30%),
-                  radial-gradient(circle at 10% 90%,rgba(40,118,199,.32),transparent 35%),
-                  linear-gradient(120deg,#0b1730,#142f57 65%,#102744);
-    }
-    .hero:after {
-      content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
-      background-image: linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
-                        linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
-      background-size: 52px 52px; mask-image: linear-gradient(to bottom,black,transparent);
-    }
-    .hero-inner {
-      position: relative; z-index: 1; max-width: 1180px; margin: auto; padding: 78px 24px 84px;
-      display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 56px;
-    }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #9ce8ff; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .eyebrow:before { content: ""; width: 27px; height: 2px; background: var(--cyan); }
-    h1 { margin: 20px 0 12px; font-size: clamp(38px,6vw,66px); line-height: 1.05; letter-spacing: -.055em; }
-    .hero p { max-width: 660px; margin: 0; color: #c6d5e9; font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; transition: .2s ease; }
-    .btn-primary { background: #fff; color: var(--navy); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px #0003; }
-    .btn-outline { border: 1px solid #ffffff55; color: white; }
-    .portrait-card {
-      min-height: 350px; border: 1px solid #ffffff30; border-radius: 25px; padding: 16px;
-      background: linear-gradient(145deg,#ffffff20,#ffffff08); box-shadow: 0 25px 70px #0003;
-      display: flex; align-items: end; position: relative; overflow: hidden;
-    }
-    .portrait-placeholder {
-      width: 100%; min-height: 315px; border-radius: 17px; display: grid; place-items: center;
-      text-align: center; padding: 24px; color: #d7e8f8;
-      background: radial-gradient(circle at 50% 30%,#3779ad 0,#183b66 42%,#10213d 80%);
-      border: 1px solid #ffffff20;
-    }
-    .portrait-placeholder strong { display: block; font-size: 15px; color: white; }
-    .portrait-placeholder span { font-size: 12px; color: #c2d4e9; }
-    .founder-photo { position: relative; padding: 0; overflow: hidden; }
-    .founder-photo img { width: 100%; height: 315px; object-fit: cover; display: block; border-radius: 17px; }
-    .photo-fallback { padding: 24px; display: none; }
-    .photo-fallback .initials { width: 94px; height: 94px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 18px; font-size: 28px; font-weight: 800; color: white; border: 1px solid #ffffff80; background: #ffffff18; }
-    .section { max-width: 1180px; margin: auto; padding: 76px 24px; }
-    .section-heading { max-width: 760px; margin-bottom: 34px; }
-    .kicker { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h2 { margin: 9px 0 12px; font-size: clamp(27px,4vw,39px); line-height: 1.16; letter-spacing: -.04em; color: var(--navy); }
-    .lead { color: var(--muted); font-size: 16px; margin: 0; }
-    .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; }
-    .panel { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 29px; box-shadow: 0 8px 30px rgba(16,30,56,.04); }
-    .panel p { color: #53637a; margin: 0 0 15px; }
-    .panel p a { color: var(--blue); font-weight: 600; }
-    .panel p a:hover { text-decoration: underline; }
-    .quote-panel { background: linear-gradient(145deg,var(--navy),#1a477c); color: white; display: flex; flex-direction: column; justify-content: center; }
-    .quote-panel .quote-mark { font-size: 55px; line-height: .8; color: #7bdcf4; }
-    .quote-panel blockquote { margin: 17px 0 20px; font-size: 19px; line-height: 1.55; font-weight: 600; }
-    .quote-panel small { color: #b9cce2; }
-    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .value-card { padding: 25px; border-radius: 17px; background: white; border: 1px solid var(--line); transition: .25s ease; }
-    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #c8d9ed; }
-    .value-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: var(--blue); background: #eaf3fc; font-size: 19px; font-weight: 800; }
-    .value-card h3 { margin: 17px 0 8px; color: var(--navy); font-size: 16px; }
-    .value-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .vision-band { background: #eaf1f9; border-top: 1px solid #dce7f3; border-bottom: 1px solid #dce7f3; }
-    .vision-inner { max-width: 1180px; margin: auto; padding: 65px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
-    .vision-item { padding-left: 20px; border-left: 3px solid var(--blue); }
-    .vision-item h3 { color: var(--navy); margin: 0 0 8px; font-size: 19px; }
-    .vision-item p { color: var(--muted); margin: 0; }
-    .closing { text-align: center; color: white; background: linear-gradient(120deg,#101e38,#153e75); padding: 62px 24px; }
-    .closing h2 { color: white; }
-    .closing p { max-width: 720px; margin: 0 auto 23px; color: #c6d5e9; }
-    footer { background: #0b1529; color: #aebed2; }
-    .footer-inner { max-width: 1180px; margin: auto; padding: 25px 24px; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; font-size: 12px; }
-    .footer-inner a { color: white; }
-    @media (max-width: 800px) {
-      .hero-inner, .intro-grid, .vision-inner { grid-template-columns: 1fr; }
-      .hero-inner { padding-top: 58px; gap: 30px; }
-      .portrait-card { min-height: 270px; }
-      .portrait-placeholder { min-height: 235px; }
-      .cards { grid-template-columns: 1fr 1fr; }
-      .nav-links { gap: 12px; }
-    }
-    @media (max-width: 560px) {
-      .nav { padding: 12px 16px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero-inner, .section, .vision-inner { padding-left: 18px; padding-right: 18px; }
-      .hero-inner { padding-top: 48px; padding-bottom: 55px; }
-      .hero p { font-size: 15px; }
-      .cards { grid-template-columns: 1fr; }
-      .panel { padding: 22px; }
-    }
+    :root{--navy:#101e38;--navy2:#153e75;--blue:#2876c7;--cyan:#55c7e8;--ink:#17243a;--muted:#64748b;--paper:#f4f7fb;--white:#fff;--line:#e4eaf2;--shadow:0 22px 60px rgba(16,30,56,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}a{color:inherit;text-decoration:none}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;color:var(--navy)}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--navy),var(--blue));box-shadow:0 8px 20px #2876c740}.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:700}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600;color:#52627a}.nav-links a:hover{color:var(--blue)}.nav-cta{padding:9px 15px;border-radius:999px;background:var(--navy);color:white!important}
+    .hero{position:relative;overflow:hidden;color:white;background:radial-gradient(circle at 80% 20%,#55c7e838,transparent 30%),radial-gradient(circle at 10% 90%,#2876c752,transparent 35%),linear-gradient(120deg,#0b1730,#142f57 65%,#102744)}
+    .hero:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:linear-gradient(#ffffff20 1px,transparent 1px),linear-gradient(90deg,#ffffff20 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent)}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:55px;padding:70px 0 65px}.eyebrow,.kicker{font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.eyebrow{color:#9ce8ff;display:inline-flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:27px;height:2px;background:var(--cyan)}
+    h1{margin:20px 0 14px;font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-.055em}.hero-copy{max-width:650px;margin:0;color:#c6d5e9;font-size:16px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;font-weight:700;font-size:13px;transition:.2s}.btn-primary{background:white;color:var(--navy)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px #0003}.btn-outline{border:1px solid #ffffff55;color:white}
+    .portrait-card{max-width:410px;width:100%;justify-self:end;padding:12px;border:1px solid #ffffff30;border-radius:25px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 25px 70px #0003;text-align:center}.portrait-frame{height:340px;border-radius:17px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3779ad,#183b66 55%,#10213d);display:grid;place-items:center}.portrait-frame img{width:100%;height:100%;object-fit:cover;display:block}.portrait-fallback{display:none;color:#d7e8f8;padding:25px}.initials{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;font-size:28px;font-weight:800;color:white;border:1px solid #ffffff80;background:#ffffff18}.portrait-name{margin:12px 0 2px;color:white;font-size:19px;font-weight:800;letter-spacing:-.02em}
+    .section{padding:70px 0}.section-heading{max-width:770px;margin-bottom:30px}.kicker{color:var(--blue)}h2{margin:9px 0 12px;color:var(--navy);font-size:clamp(27px,4vw,39px);line-height:1.16;letter-spacing:-.04em}.lead{margin:0;color:var(--muted);font-size:15px}.grid-two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:27px;box-shadow:0 8px 30px #101e380a;min-width:0}.panel h3{margin:0 0 12px;color:var(--navy);font-size:18px}.panel p{color:#53637a;margin:0 0 13px}.panel p:last-child{margin-bottom:0}
+    .quote{background:linear-gradient(145deg,var(--navy),#1a477c);color:white;display:flex;flex-direction:column;justify-content:center}.quote .mark{font-size:55px;line-height:.8;color:#7bdcf4}.quote blockquote{margin:17px 0 20px;font-size:19px;line-height:1.55;font-weight:600}.quote small{color:#b9cce2}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{padding:23px;border-radius:17px;background:white;border:1px solid var(--line);transition:.22s;min-width:0}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d9ed}.icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--blue);background:#eaf3fc;font-size:14px;font-weight:800}.card h3{margin:15px 0 7px;color:var(--navy);font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}
+    .band{background:#eaf1f9;border-top:1px solid #dce7f3;border-bottom:1px solid #dce7f3}.band-inner{padding:60px 0;display:grid;grid-template-columns:1fr 1fr;gap:35px}.vision{padding-left:19px;border-left:3px solid var(--blue)}.vision h3{margin:0 0 8px;color:var(--navy);font-size:19px}.vision p{margin:0;color:var(--muted)}
+    .skills-intro{margin-bottom:20px}.skill-card{padding:21px;background:white;border:1px solid var(--line);border-radius:16px}.skill-card h3{margin:0 0 8px;color:var(--navy);font-size:15px}.skill-card p{margin:0;color:var(--muted);font-size:13px}.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}.tag{padding:7px 11px;border-radius:999px;background:#edf5fd;border:1px solid #dceafa;color:#245b91;font-size:12px;font-weight:700}
+    .social-list{display:flex;flex-wrap:wrap;gap:10px}.social-list a{padding:9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--navy);font-size:13px;font-weight:700;transition:.2s}.social-list a:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+    .leadership{padding:54px 0;color:white;background:linear-gradient(120deg,#101e38,#153e75)}.leadership h2{color:white}.leadership .lead{color:#c6d5e9}.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}.principle{padding:19px;border:1px solid #ffffff26;background:#ffffff0d;border-radius:15px}.principle h3{margin:0 0 7px;color:white;font-size:15px}.principle p{margin:0;color:#c6d5e9;font-size:13px}
+    .closing{text-align:center;color:white;background:linear-gradient(120deg,#101e38,#153e75);padding:52px 20px}.closing h2{color:white}.closing p{max-width:700px;margin:0 auto 20px;color:#c6d5e9}
+    footer{background:#0b1529;color:#aebed2}.footer-inner{padding:24px 0;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}.footer-inner strong{color:white}
+    @media(max-width:850px){.hero-inner,.grid-two,.band-inner{grid-template-columns:1fr}.hero-inner{gap:30px;padding:55px 0}.portrait-card{justify-self:start;max-width:430px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:580px){.wrap{width:calc(100% - 30px)}.nav{min-height:62px}.nav-links{gap:10px}.nav-links a:not(.nav-cta){display:none}.hero-inner{padding:45px 0}.hero-copy{font-size:14px}.portrait-frame{height:290px}.section{padding:52px 0}.cards,.principles{grid-template-columns:1fr}.panel{padding:21px}.band-inner{padding:45px 0}.leadership{padding:45px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="index.html" aria-label="Nexora Central Business home">
-        <span class="brand-mark">N</span>
-        <span>NEXORA<small>CENTRAL BUSINESS</small></span>
-      </a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#vision">Our Vision</a>
-        <a class="nav-cta" href="index.html#contact">Contact Nexora</a>
-      </div>
-    </nav>
-  </header>
+<header class="topbar">
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Nexora Central Business home"><span class="brand-mark">N</span><span>NEXORA<small>CENTRAL BUSINESS</small></span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="#leadership">Leadership</a><a href="#vision">Vision</a><a class="nav-cta" href="index.html#contact">Contact Nexora</a></div>
+  </nav>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div>
-          <span class="eyebrow">Leadership & Founding Vision</span>
-          <h1>Meet the Founder<br>Behind Nexora.</h1>
-          <p>Introducing the vision, leadership philosophy and long-term ambition guiding Nexora Central Business.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#leadership">Discover the Founder</a>
-            <a class="btn btn-outline" href="index.html">Back to Homepage</a>
-          </div>
+<main>
+  <section class="hero">
+    <div class="hero-inner wrap">
+      <div>
+        <span class="eyebrow">Leadership & founding vision</span>
+        <h1>Meet the Founder<br>Behind Nexora.</h1>
+        <p class="hero-copy">Discover the person, purpose and principles guiding Nexora Central Business — an organization being built around technology, practical solutions, opportunity and responsible growth.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#leadership">Discover the Founder</a><a class="btn btn-outline" href="index.html">Back to Homepage</a></div>
+      </div>
+      <div class="portrait-card">
+        <div class="portrait-frame">
+          <img src="assets/images/founder.jpg" alt="Portrait of Brian Ondieki" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="portrait-fallback"><div class="initials">BO</div><strong>Founder photograph</strong></div>
         </div>
-        <div class="portrait-card">
-          <div class="portrait-placeholder founder-photo">
-            <img src="assets/images/founder.jpg" alt="Brian Ondieki, Founder and CEO of Nexora Central Business"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="photo-fallback">
-              <div class="initials">BG</div>
-              <strong>Founder profile photograph</strong>
-              <span>Upload founder.jpg to your GitHub repository at assets/images/founder.jpg</span>
-            </div>
-          </div>
-        </div>
+        <p class="portrait-name">Brian Ondieki</p>
       </div>
-    </section>
-
-    <section class="section" id="leadership">
-      <div class="section-heading">
-        <span class="kicker">Founder & Chief Executive Officer</span>
-        <h2>Brian Ondieki</h2>
-        <p class="lead">Founder & Chief Executive Officer (CEO), Nexora Central Business.</p>
-      </div>
-      <div class="intro-grid">
-        <article class="panel">
-          <h3>About the Founder</h3>
-          <p>Nexora Central Business is guided by a vision to build an organization driven by innovation, technology, opportunity creation and sustainable business development.</p>
-          <p>As Founder and Chief Executive Officer, Brian Ondieki provides the overall vision and strategic direction for the organization. His ambition is to develop a business with the capacity to explore opportunities across multiple areas, build practical solutions and establish meaningful relationships with individuals, businesses and institutions.</p>
-          <p>The founding vision is grounded in the belief that ideas can become meaningful outcomes when supported by research, disciplined execution, responsible leadership and collaboration.</p>
-        </article>
-        <aside class="panel quote-panel">
-          <div class="quote-mark">“</div>
-          <blockquote>My vision for Nexora is to build more than an organization: a place where innovation becomes practical, opportunities are developed and ambitious ideas can grow into meaningful solutions.</blockquote>
-          <small>Brian Ondieki · Founder & CEO</small>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">The Story Behind Nexora</span>
-        <h2>What inspired the vision?</h2>
-        <p class="lead">A founder’s perspective on why Nexora was created and the kind of organization it aims to become.</p>
-      </div>
-      <article class="panel">
-        <p>The inspiration behind Nexora comes from a belief that technology, education and practical problem-solving can open doors that might otherwise remain out of reach. The growing role of digital tools in learning, communication, business operations and access to services showed the potential to solve everyday challenges in more efficient ways. This inspired the ambition to build an organization that does not simply follow technological change, but actively learns, develops and creates useful solutions.</p>
-        <p>Nexora is being developed with a long-term mindset: begin with a clear purpose, build useful capabilities, learn through practical experience and grow responsibly. The aim is to create an organization where innovation is connected to real-world value, people are encouraged to develop their abilities, and collaboration helps turn ideas into useful outcomes. The vision also reflects the determination to build something meaningful through consistency, self-development, responsible leadership and service.</p>
-        <p>This is an evolving journey. Nexora’s platforms, services and business initiatives are developed over time, with a focus on learning, improvement, responsible execution and creating long-term value for the people and organizations they serve.</p>
-      </article>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">Education & Development</span>
-        <h2>Learning that shaped the journey.</h2>
-        <p class="lead">Education and practical experience contribute to the founder’s approach to problem-solving, technology and organizational development.</p>
-      </div>
-      <div class="cards">
-        <article class="value-card"><div class="value-icon">01</div><h3>University of Nairobi</h3><p>Currently a second-year student pursuing Education Science. University study contributes to continued development in learning, communication, research, analysis and understanding people.</p></article>
-        <article class="value-card"><div class="value-icon">02</div><h3>Riooga Secondary School</h3><p>Attended from January 2019 to November 2024. Secondary education helped build an academic foundation and strengthen discipline, problem-solving and personal development.</p></article>
-        <article class="value-card"><div class="value-icon">03</div><h3>Mosobeti Primary School</h3><p>Attended from January 2013 to October 2018, building the foundation for continued learning and education.</p></article>
-      </div>
-      <p class="lead" style="font-size:13px;margin-top:18px">School names and dates are presented from the education details provided. Add qualifications, certificates and completion dates here as you wish to publish them.</p>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">Skills & Experience</span>
-        <h2>Capabilities developed through learning and practice.</h2>
-        <p class="lead">A combination of technical, operational and professional skills supports the work of building Nexora.</p>
-      </div>
-      <div class="cards">
-        <article class="value-card"><div class="value-icon">01</div><h3>Web & Full-Stack Development</h3><p>Building responsive websites and web applications, working across frontend interfaces and backend functionality.</p></article>
-        <article class="value-card"><div class="value-icon">02</div><h3>Python & Flask</h3><p>Developing application logic and backend services using Python and Flask.</p></article>
-        <article class="value-card"><div class="value-icon">03</div><h3>Databases & APIs</h3><p>Working with database structures, data handling and application programming interfaces.</p></article>
-        <article class="value-card"><div class="value-icon">04</div><h3>AI Systems & Automation</h3><p>Exploring AI-enabled applications, intelligent workflows and business process automation.</p></article>
-        <article class="value-card"><div class="value-icon">05</div><h3>Digital Operations</h3><p>Experience with client registration, eTIMS processes and administrative service workflows.</p></article>
-        <article class="value-card"><div class="value-icon">06</div><h3>Communication & Service</h3><p>Client communication, information handling, coordination and service-oriented problem-solving.</p></article>
-      </div>
-      <div class="panel" style="margin-top:20px">
-        <h3>Practical Experience & Project Work</h3>
-        <p>Alongside formal education, the Founder has gained practical experience through developing and deploying digital applications, working with client-facing registration and reception processes, and supporting administrative digital services.</p>
-        <p>This experience includes turning ideas into working web applications, handling information carefully, communicating with clients, and learning how digital systems can improve service delivery and business processes.</p>
-        <p><strong>Professional approach:</strong> Continuous learning, practical experimentation, attention to detail, user-focused development and a commitment to improving the quality of solutions.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">Profile & Connect</span>
-        <h2>Connect with the Founder.</h2>
-        <p class="lead">Professional and public profiles for updates, projects and professional engagement.</p>
-      </div>
-      <div class="intro-grid">
-        <article class="panel">
-          <h3>Founder Profile</h3>
-          <p><strong>Name:</strong> Brian Ondieki</p>
-          <p><strong>Position:</strong> Founder & Chief Executive Officer</p>
-          <p><strong>Organization:</strong> Nexora Central Business</p>
-          <p><strong>Location:</strong> Nairobi, Kenya</p><p><strong>Professional focus:</strong> Software development, AI-enabled systems, digital platforms, automation, education technology and business development.</p>
-          <p><strong>Areas of interest:</strong> Technology, software development, AI systems, education technology, automation and business development.</p><p><strong>Profile photograph:</strong> The image displayed in the header is loaded from <code>assets/images/founder.jpg</code>. Upload your chosen photograph to that exact location in the GitHub repository.</p>
-        </article>
-        <article class="panel">
-          <h3>Social & Professional Links</h3>
-          <p><a href="https://www.linkedin.com/in/brian-o-355551439" target="_blank" rel="noopener noreferrer">LinkedIn — Professional profile ↗</a></p>
-          <p><a href="https://github.com/brtjjg" target="_blank" rel="noopener noreferrer">GitHub — Projects and development ↗</a></p>
-          <p><a href="https://www.instagram.com/nexoraearn/" target="_blank" rel="noopener noreferrer">Instagram — Nexora updates ↗</a></p>
-          <p><a href="https://www.tiktok.com/@progra.mmer" target="_blank" rel="noopener noreferrer">TikTok — Technology content ↗</a></p>
-          <p><a href="https://www.youtube.com/@nex6250" target="_blank" rel="noopener noreferrer">YouTube — Videos and projects ↗</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">Leadership Philosophy</span>
-        <h2>Principles that guide our direction.</h2>
-        <p class="lead">The Founder’s approach to leadership is based on responsibility, long-term thinking and creating an environment where people can contribute to a shared purpose.</p>
-      </div>
-      <div class="cards">
-        <article class="value-card"><div class="value-icon">01</div><h3>Vision & Direction</h3><p>Setting clear objectives, making considered decisions and maintaining a consistent long-term direction.</p></article>
-        <article class="value-card"><div class="value-icon">02</div><h3>Integrity</h3><p>Promoting honesty, transparency, fairness and ethical conduct in business relationships and operations.</p></article>
-        <article class="value-card"><div class="value-icon">03</div><h3>Innovation</h3><p>Encouraging curiosity, research, creativity and continuous improvement in the way challenges are addressed.</p></article>
-        <article class="value-card"><div class="value-icon">04</div><h3>Accountability</h3><p>Taking responsibility for decisions, commitments, performance and organizational outcomes.</p></article>
-        <article class="value-card"><div class="value-icon">05</div><h3>Collaboration</h3><p>Valuing the contribution of employees, professionals, partners and stakeholders working toward shared goals.</p></article>
-        <article class="value-card"><div class="value-icon">06</div><h3>Sustainable Growth</h3><p>Building strong foundations, developing capabilities and pursuing growth with care and long-term purpose.</p></article>
-      </div>
-    </section>
-
-    <section class="vision-band" id="vision">
-      <div class="vision-inner">
-        <div class="vision-item">
-          <h3>A Vision Beyond Today</h3>
-          <p>The long-term ambition is to develop Nexora Central Business into a trusted, capable and forward-looking organization, with a strong commitment to technology, innovation, business development and strategic collaboration.</p>
-        </div>
-        <div class="vision-item">
-          <h3>Commitment to Development</h3>
-          <p>This includes strengthening organizational foundations, developing capable teams, establishing clear responsibilities and encouraging a professional culture built on learning, service and accountability.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="kicker">A Message from the Founder</span>
-        <h2>Building with purpose. Growing with responsibility.</h2>
-      </div>
-      <article class="panel">
-        <p>“I believe the future is shaped by people who are willing to learn, innovate, collaborate and take responsibility for the progress they want to create.</p>
-        <p>Our journey is one of continuous development. We are committed to building strong foundations today while preparing for the opportunities and responsibilities of tomorrow.</p>
-        <p>Nexora represents a vision of possibility, progress and the determination to build something meaningful.”</p>
-        <p><strong>Brian Ondieki</strong><br><span style="color:#64748b">Founder & Chief Executive Officer · Nexora Central Business</span></p>
-      </article>
-    </section>
-
-    <section class="closing">
-      <span class="eyebrow">Nexora Central Business</span>
-      <h2>Innovating Today. Empowering Tomorrow.</h2>
-      <p>Explore the ideas, people and partnerships contributing to Nexora’s journey.</p>
-      <a class="btn btn-primary" href="index.html">Return to Nexora Homepage</a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <span>© <span id="year"></span> Nexora Central Business. All rights reserved.</span>
-      <a href="index.html">Home</a>
-      <span>Innovating Today. Empowering Tomorrow.</span>
     </div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  </section>
+
+  <section class="section wrap" id="leadership">
+    <div class="section-heading"><span class="kicker">Founder & Chief Executive Officer</span><h2>Brian Ondieki</h2><p class="lead">Founder & Chief Executive Officer (CEO), Nexora Central Business · Nairobi, Kenya.</p></div>
+    <div class="grid-two">
+      <article class="panel">
+        <h3>About the Founder</h3>
+        <p>Brian Ondieki is the Founder and Chief Executive Officer of Nexora Central Business. He is building an organization with an interest in technology, digital services, education, business development and practical problem-solving.</p>
+        <p>His work combines university study with independent technical learning and hands-on project development. He has developed and deployed digital applications and has worked with web technologies, backend services, databases, APIs and digital workflows.</p>
+        <p>As Founder and CEO, he is responsible for the overall vision and strategic direction of the organization. His ambition is to grow Nexora into a multi-area business that develops useful platforms, services and opportunities through innovation, disciplined execution and collaboration.</p>
+      </article>
+      <aside class="panel quote">
+        <div class="mark">“</div><blockquote>My vision for Nexora is to build more than an organization: a place where innovation becomes practical, opportunities are developed and ambitious ideas can grow into meaningful solutions.</blockquote><small>Brian Ondieki · Founder & CEO</small>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading"><span class="kicker">The story behind Nexora</span><h2>What inspired the vision?</h2><p class="lead">A long-term commitment to learning, building and creating useful solutions.</p></div>
+    <article class="panel">
+      <p>The inspiration behind Nexora comes from the belief that technology, education and practical problem-solving can open doors and make everyday work more effective. The growing role of digital tools in learning, communication, business operations and access to services revealed opportunities to build solutions that respond to real needs.</p>
+      <p>Nexora is being developed with a long-term mindset: begin with a clear purpose, build useful capabilities, learn through practical experience and grow responsibly. The aim is to connect innovation with real-world value, encourage people to develop their abilities and use collaboration to turn ideas into useful outcomes.</p>
+      <p>This is an evolving journey. Nexora’s platforms, services and business initiatives are developed over time, with a focus on continuous improvement, responsible execution and creating long-term value.</p>
+    </article>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading"><span class="kicker">Education & development</span><h2>Learning that shaped the journey.</h2><p class="lead">Formal education and continuous independent learning contribute to the founder’s approach to problem-solving and development.</p></div>
+    <div class="cards">
+      <article class="card"><div class="icon">01</div><h3>University of Nairobi</h3><p>Currently pursuing a degree in Education Science. University study contributes to continued development in learning, communication, research and analysis.</p></article>
+      <article class="card"><div class="icon">02</div><h3>Riooga Secondary School</h3><p>Attended from January 2019 to November 2024, building an academic foundation and strengthening discipline and problem-solving.</p></article>
+      <article class="card"><div class="icon">03</div><h3>Mosobeti Primary School</h3><p>Attended from January 2013 to October 2018, building the foundation for continued learning and education.</p></article>
+    </div>
+  </section>
+
+  <section class="band" id="vision">
+    <div class="band-inner wrap">
+      <div class="vision"><span class="kicker">Our vision</span><h3>Build useful, future-ready solutions.</h3><p>To grow an innovative and sustainable organization that develops technology, services and opportunities that create meaningful value for people and businesses.</p></div>
+      <div class="vision"><span class="kicker">Our mission</span><h3>Turn ideas into practical outcomes.</h3><p>To identify real needs, apply technology thoughtfully, develop capable teams and deliver reliable solutions through integrity, learning and collaboration.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading"><span class="kicker">Technical skills & capabilities</span><h2>Skills developed through learning and practice.</h2><p class="lead">A broad set of technical, digital and professional capabilities used in building and operating digital projects.</p></div>
+    <div class="cards">
+      <article class="skill-card"><h3>Web development</h3><p>Creating websites and web applications, structuring pages and building responsive user interfaces.</p></article>
+      <article class="skill-card"><h3>Frontend technologies</h3><p>HTML, CSS and JavaScript for page structure, styling, interaction and responsive layouts.</p></article>
+      <article class="skill-card"><h3>Backend development</h3><p>Python and Flask for application logic, server-side functionality and backend services.</p></article>
+      <article class="skill-card"><h3>Databases & SQL</h3><p>Working with database structures, records, queries and application data management.</p></article>
+      <article class="skill-card"><h3>APIs & integrations</h3><p>Building and connecting application programming interfaces and integrating platform functionality.</p></article>
+      <article class="skill-card"><h3>Git & GitHub</h3><p>Using version control and GitHub repositories to manage, update and maintain project code.</p></article>
+      <article class="skill-card"><h3>Deployment & hosting</h3><p>Deploying web projects and managing live application environments and updates.</p></article>
+      <article class="skill-card"><h3>AI applications</h3><p>Developing AI-enabled digital solutions and exploring practical AI features for user-facing platforms.</p></article>
+      <article class="skill-card"><h3>Workflow automation</h3><p>Designing digital workflows that reduce repetitive steps and improve service and business processes.</p></article>
+      <article class="skill-card"><h3>Product & platform development</h3><p>Planning, building and improving digital products, platform features and user journeys.</p></article>
+      <article class="skill-card"><h3>Digital services & operations</h3><p>Supporting online service processes including KRA-related services, eTIMS, SHA/SHIF and digital portals.</p></article>
+      <article class="skill-card"><h3>SEO & digital analytics</h3><p>Working with website visibility, search performance and analytics tools to understand digital reach and engagement.</p></article>
+      <article class="skill-card"><h3>Education technology</h3><p>Developing digital learning concepts and education-focused platforms and services.</p></article>
+      <article class="skill-card"><h3>Branding & digital marketing</h3><p>Developing digital content, communicating product value and supporting online brand presence.</p></article>
+      <article class="skill-card"><h3>Business development</h3><p>Exploring service opportunities, product ideas, pricing, business operations and sustainable growth.</p></article>
+      <article class="skill-card"><h3>Client service & communication</h3><p>Client communication, customer support, information handling, registration and administrative workflows.</p></article>
+      <article class="skill-card"><h3>Research & problem-solving</h3><p>Learning independently, investigating technical challenges and developing practical solutions.</p></article>
+      <article class="skill-card"><h3>Project coordination</h3><p>Organizing project tasks, improving features, managing development priorities and following work through.</p></article>
+    </div>
+    <div class="tag-list" aria-label="Technology and capability keywords">
+      <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">APIs</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Web applications</span><span class="tag">AI systems</span><span class="tag">Automation</span><span class="tag">Deployment</span><span class="tag">Digital operations</span>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading"><span class="kicker">Practical experience & projects</span><h2>Learning by building.</h2><p class="lead">Practical work that connects technical development with service delivery and business operations.</p></div>
+    <div class="cards">
+      <article class="card"><div class="icon">01</div><h3>Digital platform development</h3><p>Building and deploying web applications, including education-focused platforms and digital service initiatives.</p></article>
+      <article class="card"><div class="icon">02</div><h3>Backend & data workflows</h3><p>Working with backend application logic, databases, APIs, user flows and platform functionality.</p></article>
+      <article class="card"><div class="icon">03</div><h3>Administrative service support</h3><p>Experience with client registration and reception processes, eTIMS and online administrative service workflows.</p></article>
+      <article class="card"><div class="icon">04</div><h3>Education & digital products</h3><p>Developing ideas and features for online learning, student support and education-related digital services.</p></article>
+      <article class="card"><div class="icon">05</div><h3>Content & publishing</h3><p>Creating digital content and working on online publishing and communication initiatives.</p></article>
+      <article class="card"><div class="icon">06</div><h3>Entrepreneurship</h3><p>Developing business concepts, service offerings, customer engagement and plans for sustainable digital ventures.</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-heading"><span class="kicker">Profile & connect</span><h2>Connect with the Founder.</h2><p class="lead">Professional and public profiles for projects, updates and professional engagement.</p></div>
+    <div class="grid-two">
+      <article class="panel"><h3>Founder profile</h3>
+        <p><strong>Name:</strong> Brian Ondieki</p><p><strong>Position:</strong> Founder & Chief Executive Officer</p><p><strong>Organization:</strong> Nexora Central Business</p><p><strong>Location:</strong> Nairobi, Kenya</p>
+        <p><strong>Professional focus:</strong> Software development, AI-enabled systems, digital platforms, automation, education technology and business development.</p>
+        <p><strong>Interests:</strong> Technology, continuous learning, entrepreneurship, education, innovation and practical problem-solving.</p>
+      </article>
+      <article class="panel"><h3>Social & professional links</h3><div class="social-list">
+        <a href="https://www.linkedin.com/in/brian-o-355551439/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/brtjjg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.instagram.com/nexoraearn/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.tiktok.com/@progra.mmer" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+        <a href="https://www.youtube.com/@nex6250" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      </div></article>
+    </div>
+  </section>
+
+  <section class="leadership">
+    <div class="wrap">
+      <span class="eyebrow">Leadership philosophy</span><h2>Principles that guide our direction.</h2>
+      <p class="lead">Leadership at Nexora is grounded in responsibility, continuous learning and meaningful work. The goal is to build an environment where people can contribute, grow and work toward a shared purpose.</p>
+      <div class="principles">
+        <article class="principle"><h3>Integrity</h3><p>Act honestly, communicate clearly and take responsibility for decisions.</p></article>
+        <article class="principle"><h3>Innovation</h3><p>Stay curious, test ideas and use technology thoughtfully to solve problems.</p></article>
+        <article class="principle"><h3>Collaboration</h3><p>Respect different skills and perspectives, and make progress through teamwork.</p></article>
+        <article class="principle"><h3>Excellence</h3><p>Pay attention to quality, keep improving and deliver work with purpose.</p></article>
+        <article class="principle"><h3>Accountability</h3><p>Own the work, learn from outcomes and follow through on commitments.</p></article>
+        <article class="principle"><h3>Growth</h3><p>Value learning, adaptability and the long-term development of people and ideas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing"><div class="wrap"><h2>Building today. Preparing for tomorrow.</h2><p>Nexora Central Business is an evolving journey of innovation, learning and responsible growth — turning ideas into practical opportunities and meaningful solutions.</p><a class="btn btn-primary" href="index.html">Explore Nexora Central Business</a></div></section>
+</main>
+<footer><div class="footer-inner wrap"><span><strong>Nexora Central Business</strong> · Innovating Today. Empowering Tomorrow.</span><span>© <span id="year"></span> Nexora Central Business. All rights reserved.</span></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
