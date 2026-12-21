@@ -60,5 +60,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => {
     console.log(`[Nexora Central API] Listening on port ${PORT}`);
-    console.log(`[Nexora Central API] Routes mounted: auth, dashboard, employees, employee, contracts, admin, meetings`);
+    console.log(`[Nexora Central API] Routes mounted: auth, dashboard, employees, employee, contracts, admin, meetings, newsletter`);
 });
