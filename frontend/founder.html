@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meet Brian Ondieki Gichana, Founder and Chief Executive Officer of Nexora Central Business.">
+  <meta name="description" content="Meet Brian Ondieki, Founder and Chief Executive Officer of Nexora Central Business.">
   <meta name="theme-color" content="#101e38">
   <title>Founder & CEO | Nexora Central Business</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,10 @@
     }
     .portrait-placeholder strong { display: block; font-size: 15px; color: white; }
     .portrait-placeholder span { font-size: 12px; color: #c2d4e9; }
-    .initials { width: 94px; height: 94px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 18px; font-size: 28px; font-weight: 800; color: white; border: 1px solid #ffffff80; background: #ffffff18; }
+    .founder-photo { position: relative; padding: 0; overflow: hidden; }
+    .founder-photo img { width: 100%; height: 315px; object-fit: cover; display: block; border-radius: 17px; }
+    .photo-fallback { padding: 24px; display: none; }
+    .photo-fallback .initials { width: 94px; height: 94px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 18px; font-size: 28px; font-weight: 800; color: white; border: 1px solid #ffffff80; background: #ffffff18; }
     .section { max-width: 1180px; margin: auto; padding: 76px 24px; }
     .section-heading { max-width: 760px; margin-bottom: 34px; }
     .kicker { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
@@ -94,6 +97,8 @@
     .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; }
     .panel { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 29px; box-shadow: 0 8px 30px rgba(16,30,56,.04); }
     .panel p { color: #53637a; margin: 0 0 15px; }
+    .panel p a { color: var(--blue); font-weight: 600; }
+    .panel p a:hover { text-decoration: underline; }
     .quote-panel { background: linear-gradient(145deg,var(--navy),#1a477c); color: white; display: flex; flex-direction: column; justify-content: center; }
     .quote-panel .quote-mark { font-size: 55px; line-height: .8; color: #7bdcf4; }
     .quote-panel blockquote { margin: 17px 0 20px; font-size: 19px; line-height: 1.55; font-weight: 600; }
@@ -163,11 +168,13 @@
           </div>
         </div>
         <div class="portrait-card">
-          <div class="portrait-placeholder">
-            <div>
-              <div class="initials">BOG</div>
-              <strong>Founder portrait</strong>
-              <span>Replace this area with an approved professional photograph.</span>
+          <div class="portrait-placeholder founder-photo">
+            <img src="assets/images/founder.jpg" alt="Brian Ondieki, Founder and CEO of Nexora Central Business"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="photo-fallback">
+              <div class="initials">BG</div>
+              <strong>Founder profile photograph</strong>
+              <span>Upload founder.jpg to your GitHub repository at assets/images/founder.jpg</span>
             </div>
           </div>
         </div>
@@ -177,21 +184,96 @@
     <section class="section" id="leadership">
       <div class="section-heading">
         <span class="kicker">Founder & Chief Executive Officer</span>
-        <h2>Brian Ondieki Gichana</h2>
+        <h2>Brian Ondieki</h2>
         <p class="lead">Founder & Chief Executive Officer (CEO), Nexora Central Business.</p>
       </div>
       <div class="intro-grid">
         <article class="panel">
           <h3>About the Founder</h3>
           <p>Nexora Central Business is guided by a vision to build an organization driven by innovation, technology, opportunity creation and sustainable business development.</p>
-          <p>As Founder and Chief Executive Officer, Brian Ondieki Gichana provides the overall vision and strategic direction for the organization. His ambition is to develop a business with the capacity to explore opportunities across multiple areas, build practical solutions and establish meaningful relationships with individuals, businesses and institutions.</p>
+          <p>As Founder and Chief Executive Officer, Brian Ondieki provides the overall vision and strategic direction for the organization. His ambition is to develop a business with the capacity to explore opportunities across multiple areas, build practical solutions and establish meaningful relationships with individuals, businesses and institutions.</p>
           <p>The founding vision is grounded in the belief that ideas can become meaningful outcomes when supported by research, disciplined execution, responsible leadership and collaboration.</p>
         </article>
         <aside class="panel quote-panel">
           <div class="quote-mark">“</div>
           <blockquote>My vision for Nexora is to build more than an organization: a place where innovation becomes practical, opportunities are developed and ambitious ideas can grow into meaningful solutions.</blockquote>
-          <small>Brian Ondieki Gichana · Founder & CEO</small>
+          <small>Brian Ondieki · Founder & CEO</small>
         </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span class="kicker">The Story Behind Nexora</span>
+        <h2>What inspired the vision?</h2>
+        <p class="lead">A founder’s perspective on why Nexora was created and the kind of organization it aims to become.</p>
+      </div>
+      <article class="panel">
+        <p>The inspiration behind Nexora comes from a belief that technology, education and practical problem-solving can open doors that might otherwise remain out of reach. The growing role of digital tools in learning, communication, business operations and access to services showed the potential to solve everyday challenges in more efficient ways. This inspired the ambition to build an organization that does not simply follow technological change, but actively learns, develops and creates useful solutions.</p>
+        <p>Nexora is being developed with a long-term mindset: begin with a clear purpose, build useful capabilities, learn through practical experience and grow responsibly. The aim is to create an organization where innovation is connected to real-world value, people are encouraged to develop their abilities, and collaboration helps turn ideas into useful outcomes. The vision also reflects the determination to build something meaningful through consistency, self-development, responsible leadership and service.</p>
+        <p>This is an evolving journey. Nexora’s platforms, services and business initiatives are developed over time, with a focus on learning, improvement, responsible execution and creating long-term value for the people and organizations they serve.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span class="kicker">Education & Development</span>
+        <h2>Learning that shaped the journey.</h2>
+        <p class="lead">Education and practical experience contribute to the founder’s approach to problem-solving, technology and organizational development.</p>
+      </div>
+      <div class="cards">
+        <article class="value-card"><div class="value-icon">01</div><h3>University of Nairobi</h3><p>Currently a second-year student pursuing Education Science. University study contributes to continued development in learning, communication, research, analysis and understanding people.</p></article>
+        <article class="value-card"><div class="value-icon">02</div><h3>Riooga Secondary School</h3><p>Attended from January 2019 to November 2024. Secondary education helped build an academic foundation and strengthen discipline, problem-solving and personal development.</p></article>
+        <article class="value-card"><div class="value-icon">03</div><h3>Mosobeti Primary School</h3><p>Attended from January 2013 to October 2018, building the foundation for continued learning and education.</p></article>
+      </div>
+      <p class="lead" style="font-size:13px;margin-top:18px">School names and dates are presented from the education details provided. Add qualifications, certificates and completion dates here as you wish to publish them.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span class="kicker">Skills & Experience</span>
+        <h2>Capabilities developed through learning and practice.</h2>
+        <p class="lead">A combination of technical, operational and professional skills supports the work of building Nexora.</p>
+      </div>
+      <div class="cards">
+        <article class="value-card"><div class="value-icon">01</div><h3>Web & Full-Stack Development</h3><p>Building responsive websites and web applications, working across frontend interfaces and backend functionality.</p></article>
+        <article class="value-card"><div class="value-icon">02</div><h3>Python & Flask</h3><p>Developing application logic and backend services using Python and Flask.</p></article>
+        <article class="value-card"><div class="value-icon">03</div><h3>Databases & APIs</h3><p>Working with database structures, data handling and application programming interfaces.</p></article>
+        <article class="value-card"><div class="value-icon">04</div><h3>AI Systems & Automation</h3><p>Exploring AI-enabled applications, intelligent workflows and business process automation.</p></article>
+        <article class="value-card"><div class="value-icon">05</div><h3>Digital Operations</h3><p>Experience with client registration, eTIMS processes and administrative service workflows.</p></article>
+        <article class="value-card"><div class="value-icon">06</div><h3>Communication & Service</h3><p>Client communication, information handling, coordination and service-oriented problem-solving.</p></article>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <h3>Practical Experience & Project Work</h3>
+        <p>Alongside formal education, the Founder has gained practical experience through developing and deploying digital applications, working with client-facing registration and reception processes, and supporting administrative digital services.</p>
+        <p>This experience includes turning ideas into working web applications, handling information carefully, communicating with clients, and learning how digital systems can improve service delivery and business processes.</p>
+        <p><strong>Professional approach:</strong> Continuous learning, practical experimentation, attention to detail, user-focused development and a commitment to improving the quality of solutions.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span class="kicker">Profile & Connect</span>
+        <h2>Connect with the Founder.</h2>
+        <p class="lead">Professional and public profiles for updates, projects and professional engagement.</p>
+      </div>
+      <div class="intro-grid">
+        <article class="panel">
+          <h3>Founder Profile</h3>
+          <p><strong>Name:</strong> Brian Ondieki</p>
+          <p><strong>Position:</strong> Founder & Chief Executive Officer</p>
+          <p><strong>Organization:</strong> Nexora Central Business</p>
+          <p><strong>Location:</strong> Nairobi, Kenya</p><p><strong>Professional focus:</strong> Software development, AI-enabled systems, digital platforms, automation, education technology and business development.</p>
+          <p><strong>Areas of interest:</strong> Technology, software development, AI systems, education technology, automation and business development.</p><p><strong>Profile photograph:</strong> The image displayed in the header is loaded from <code>assets/images/founder.jpg</code>. Upload your chosen photograph to that exact location in the GitHub repository.</p>
+        </article>
+        <article class="panel">
+          <h3>Social & Professional Links</h3>
+          <p><a href="https://www.linkedin.com/in/brian-o-355551439" target="_blank" rel="noopener noreferrer">LinkedIn — Professional profile ↗</a></p>
+          <p><a href="https://github.com/brtjjg" target="_blank" rel="noopener noreferrer">GitHub — Projects and development ↗</a></p>
+          <p><a href="https://www.instagram.com/nexoraearn/" target="_blank" rel="noopener noreferrer">Instagram — Nexora updates ↗</a></p>
+          <p><a href="https://www.tiktok.com/@progra.mmer" target="_blank" rel="noopener noreferrer">TikTok — Technology content ↗</a></p>
+          <p><a href="https://www.youtube.com/@nex6250" target="_blank" rel="noopener noreferrer">YouTube — Videos and projects ↗</a></p>
+        </article>
       </div>
     </section>
 
@@ -233,7 +315,7 @@
         <p>“I believe the future is shaped by people who are willing to learn, innovate, collaborate and take responsibility for the progress they want to create.</p>
         <p>Our journey is one of continuous development. We are committed to building strong foundations today while preparing for the opportunities and responsibilities of tomorrow.</p>
         <p>Nexora represents a vision of possibility, progress and the determination to build something meaningful.”</p>
-        <p><strong>Brian Ondieki Gichana</strong><br><span style="color:#64748b">Founder & Chief Executive Officer · Nexora Central Business</span></p>
+        <p><strong>Brian Ondieki</strong><br><span style="color:#64748b">Founder & Chief Executive Officer · Nexora Central Business</span></p>
       </article>
     </section>
 
