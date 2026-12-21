@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://nexora-central-business-frontend.vercel.app/sitemap.xml
