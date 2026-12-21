@@ -367,26 +367,28 @@ function buildWelcomeEmail() {
                     Nairobi, Kenya
                 </p>
                 
-            <!-- SINGLE FULL-WIDTH NEWSLETTER BANNER -->
+            <!-- CLICKABLE NEWSLETTER BANNER -->
 ${banner ? `
-<div style="
-    width:100%;
-    margin:0;
-    padding:0;
-    line-height:0;
-">
-    <img
-        src="${escapeHtml(BANNER_URL)}"
-        alt="Students studying and professionals working online"
-        style="
-            display:block;
-            width:100%;
-            max-width:100%;
-            height:auto;
-            margin:0;
-            border:0;
-        "
+<div style="width:100%; margin:0; padding:0; line-height:0;">
+    <a
+        href="${escapeHtml(BANNER_URL)}"
+        target="_blank"
+        style="display:block; text-decoration:none;"
     >
+        <img
+            src="${escapeHtml(BANNER_URL)}"
+            alt="Nexora Insights Newsletter"
+            style="
+                display:block;
+                width:100%;
+                max-width:100%;
+                height:auto;
+                margin:0;
+                border:0;
+                cursor:pointer;
+            "
+        >
+    </a>
 </div>
 ` : ''}
 
