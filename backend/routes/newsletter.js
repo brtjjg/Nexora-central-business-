@@ -18,7 +18,10 @@ const NEWSLETTER_FREQUENCY =
 const SENDER_NAME =
     process.env.BREVO_SENDER_NAME || 'Nexora Central Business';
 
-// Escape dynamic text before inserting it into HTML.
+// Set these two variables in Render after uploading your images.
+const LOGO_URL = process.env.NEWSLETTER_LOGO_URL || '';
+const BANNER_URL = process.env.NEWSLETTER_BANNER_URL || '';
+
 function escapeHtml(value) {
     return String(value)
         .replace(/&/g, '&amp;')
@@ -28,11 +31,41 @@ function escapeHtml(value) {
         .replace(/'/g, '&#039;');
 }
 
+// Only display images when a public HTTPS URL is configured.
+function emailImage(url, alt, width) {
+    if (
+        !url ||
+        !/^https:\/\//i.test(url)
+    ) return '';
+
+    return `
+      <img
+        src="${escapeHtml(url)}"
+        alt="${escapeHtml(alt)}"
+        width="${width}"
+        style="display:block;width:100%;max-width:${width}px;
+        height:auto;margin:0 auto;border:0;border-radius:10px;"
+      >
+    `;
+}
+
 // Professional Nexora Insights welcome email.
 function buildWelcomeEmail() {
     const newsletterName = escapeHtml(NEWSLETTER_NAME);
     const frequency = escapeHtml(NEWSLETTER_FREQUENCY);
     const senderName = escapeHtml(SENDER_NAME);
+
+    const logo = emailImage(
+        LOGO_URL,
+        'Nexora Central Business logo',
+        190
+    );
+
+    const banner = emailImage(
+        BANNER_URL,
+        'Students studying and professionals working online',
+        560
+    );
 
     return `
     <div style="margin:0;padding:30px 12px;background:#f1f5f9;
@@ -44,9 +77,15 @@ function buildWelcomeEmail() {
         <!-- HEADER -->
         <div style="background:#101e38;padding:38px 30px;color:#ffffff;">
 
+          ${logo ? `
+          <div style="margin-bottom:22px;">
+            ${logo}
+          </div>
+          ` : `
           <h1 style="margin:0;font-size:32px;letter-spacing:3px;">
             NEXORA
           </h1>
+          `}
 
           <p style="color:#55d6f5;font-size:12px;
               font-weight:bold;letter-spacing:2px;">
@@ -205,6 +244,13 @@ function buildWelcomeEmail() {
             Nairobi, Kenya
           </p>
 
+          <!-- BOTTOM IMAGE -->
+          ${banner ? `
+          <div style="margin:30px 0 5px;">
+            ${banner}
+          </div>
+          ` : ''}
+
         </div>
 
         <!-- FOOTER -->
@@ -304,7 +350,6 @@ Nairobi, Kenya.
 
 // =============================================
 // POST /api/newsletter/subscribe
-// Website newsletter subscription
 // =============================================
 
 router.post('/subscribe', async (req, res) => {
@@ -314,7 +359,6 @@ router.post('/subscribe', async (req, res) => {
             : '';
 
     const email = rawEmail.trim().toLowerCase();
-
     const consent = req.body?.consent === true;
 
     const source =
@@ -409,7 +453,6 @@ router.post('/subscribe', async (req, res) => {
 
 // =============================================
 // POST /api/newsletter/send-existing-welcome
-// Existing employees and active subscribers
 // =============================================
 
 router.post('/send-existing-welcome', async (req, res) => {
@@ -426,7 +469,6 @@ router.post('/send-existing-welcome', async (req, res) => {
             });
         }
 
-        // Fetch active newsletter subscribers.
         const { data: subscribers, error: subError } =
             await supabase
                 .from('newsletter_subscribers')
@@ -436,7 +478,6 @@ router.post('/send-existing-welcome', async (req, res) => {
 
         if (subError) throw subError;
 
-        // Fetch existing employees.
         const { data: employees, error: empError } =
             await supabase
                 .from('employees')
@@ -445,7 +486,6 @@ router.post('/send-existing-welcome', async (req, res) => {
 
         if (empError) throw empError;
 
-        // Combine and remove duplicate email addresses.
         const recipients = new Set([
             ...(subscribers || [])
                 .map(x => x.email?.trim().toLowerCase())
@@ -464,11 +504,7 @@ router.post('/send-existing-welcome', async (req, res) => {
             errors: []
         };
 
-        // Process recipients sequentially to avoid
-        // overwhelming the email provider.
         for (const email of recipients) {
-
-            // Check whether a welcome email was already logged.
             const { data: previous, error: logError } =
                 await supabase
                     .from('newsletter_email_logs')
@@ -495,7 +531,6 @@ router.post('/send-existing-welcome', async (req, res) => {
             try {
                 await sendWelcomeEmail(email);
 
-                // Record successful Brevo acceptance.
                 const { error: saveError } = await supabase
                     .from('newsletter_email_logs')
                     .insert({
@@ -504,9 +539,7 @@ router.post('/send-existing-welcome', async (req, res) => {
                         delivery_status: 'sent'
                     });
 
-                if (saveError) {
-                    throw saveError;
-                }
+                if (saveError) throw saveError;
 
                 results.sent++;
 
@@ -535,6 +568,5 @@ router.post('/send-existing-welcome', async (req, res) => {
         });
     }
 });
-
 
 module.exports = router;
