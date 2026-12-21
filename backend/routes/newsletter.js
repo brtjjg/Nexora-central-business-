@@ -79,7 +79,7 @@ function buildWelcomeEmail() {
     const banner = emailImage(
         BANNER_URL,
         'Students studying and professionals working online',
-        560
+        620
     );
 
     return `
@@ -376,6 +376,20 @@ function buildWelcomeEmail() {
                 ` : ''}
 
             </div>
+            <!-- FULL-WIDTH NEWSLETTER BANNER -->
+${banner ? `
+    <div style="
+        width:100%;
+        margin:0;
+        padding:0;
+        line-height:0;
+    ">
+        ${banner.replace(
+            'max-width:620px',
+            'max-width:100%'
+        )}
+    </div>
+` : ''}
 
 
             <!-- FOOTER -->
