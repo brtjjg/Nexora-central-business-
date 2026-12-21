@@ -178,4 +178,112 @@ router.post('/subscribe', async (req, res) => {
     }
 });
 
+// POST /api/newsletter/send-existing-welcome
+// Sends welcome emails to previously registered recipients.
+
+router.post('/send-existing-welcome', async (req, res) => {
+    try {
+        const secret = process.env.NEWSLETTER_CAMPAIGN_SECRET;
+
+        if (!secret || req.headers['x-campaign-secret'] !== secret) {
+            return res.status(401).json({
+                success: false,
+                error: 'Unauthorized'
+            });
+        }
+
+        // Fetch existing active subscribers
+        const { data: subscribers, error: subError } =
+            await supabase
+                .from('newsletter_subscribers')
+                .select('email')
+                .eq('status', 'active')
+                .not('email', 'is', null);
+
+        if (subError) throw subError;
+
+        // Fetch existing employees
+        const { data: employees, error: empError } =
+            await supabase
+                .from('employees')
+                .select('email')
+                .not('email', 'is', null);
+
+        if (empError) throw empError;
+
+        // Combine recipients and remove duplicates
+        const recipients = new Set([
+            ...(subscribers || []).map(x => x.email.trim().toLowerCase()),
+            ...(employees || []).map(x => x.email.trim().toLowerCase())
+        ]);
+
+        const results = {
+            total: recipients.size,
+            sent: 0,
+            skipped: 0,
+            failed: 0,
+            errors: []
+        };
+
+        for (const email of recipients) {
+            if (!email) continue;
+
+            // Prevent duplicate welcome emails
+            const { data: previous, error: logError } =
+                await supabase
+                    .from('newsletter_email_logs')
+                    .select('recipient_email')
+                    .eq('recipient_email', email)
+                    .eq('email_type', 'welcome')
+                    .in('delivery_status', ['sent', 'delivered'])
+                    .limit(1);
+
+            if (logError) throw logError;
+
+            if (previous && previous.length > 0) {
+                results.skipped++;
+                continue;
+            }
+
+            try {
+                const sent = await sendWelcomeEmail(email);
+
+                const { error: saveError } = await supabase
+                    .from('newsletter_email_logs')
+                    .insert({
+                        recipient_email: email,
+                        email_type: 'welcome',
+                        delivery_status: 'sent'
+                    });
+
+                if (saveError) throw saveError;
+
+                results.sent++;
+
+            } catch (error) {
+                results.failed++;
+                results.errors.push({
+                    email,
+                    error: error.message
+                });
+            }
+        }
+
+        return res.json({
+            success: true,
+            message: 'Existing welcome campaign processed.',
+            ...results
+        });
+
+    } catch (error) {
+        console.error('[Existing Welcome Campaign]', error);
+
+        return res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+
 module.exports = router;
