@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers | Nexora Central Business</title>
+<meta name="description" content="Careers at Nexora Central Business — browse open vacancies across Technology, Finance, Human Resources, Business Development, Operations and Creative. Apply online.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101E38;--navy-2:#0B162A;--blue:#153E75;--blue-2:#1D4F93;
+  --cyan:#22D3EE;--cyan-soft:#67E8F9;--bg:#F1F5F9;--card:#FFFFFF;
+  --text:#0F172A;--text-2:#334155;--muted:#64748B;
+  --border:rgba(15,23,42,.09);
+  --success:#065F46;--success-bg:#ECFDF5;--success-line:#A7F3D0;
+  --danger:#7F1D1D;--danger-bg:#FEF2F2;--danger-line:#FECACA;
+  --info:#1E3A8A;--info-bg:#EFF6FF;--info-line:#BFDBFE;
+  --shadow-sm:0 6px 20px rgba(16,30,56,.06);
+  --shadow-md:0 16px 40px rgba(16,30,56,.10);
+  --shadow-lg:0 30px 70px rgba(16,30,56,.22);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 1.25rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(16,30,56,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{color:#fff;font-weight:800;letter-spacing:1.4px;font-size:1.05rem}
+.brand-sub{color:#9DB4D6;font-size:.5rem;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;margin-top:2px}
+.primary-nav{display:flex;align-items:center;gap:1.2rem}
+.primary-nav a{color:#CBD5E1;font-size:.84rem;font-weight:500;padding:.45rem 0;position:relative;white-space:nowrap}
+.primary-nav a:hover{color:#fff;text-decoration:none}
+.primary-nav a.active{color:#fff}
+.primary-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),#4F8FF7)}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:1.2rem;cursor:pointer;place-items:center}
+
+/* Hero */
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden}
+.page-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 260px at 85% 18%,rgba(34,211,238,.24),transparent 70%);pointer-events:none}
+.page-hero .container{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.7rem}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;font-weight:800;margin-bottom:.8rem}
+.page-hero p{color:#C7D5EA;max-width:780px;font-size:.97rem;margin-bottom:.65rem}
+.page-hero p:last-child{margin-bottom:0}
+
+/* Main */
+main{flex:1;padding:2rem 0 3.5rem}
+.section{margin-bottom:2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm)}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy);margin-bottom:.4rem}
+.section-lead{color:var(--muted);margin-bottom:1.4rem;max-width:840px}
+.list{margin:.6rem 0 1rem 1.25rem;color:var(--text-2);font-size:.92rem}
+.list li{margin-bottom:.45rem}
+.note{font-size:.82rem;color:var(--muted);margin-top:1rem}
+
+/* Department table */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px}
+table.dept-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+table.dept-table th,table.dept-table td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+table.dept-table th{background:#F1F5F9;color:var(--navy);font-weight:700}
+table.dept-table tr:last-child td{border-bottom:0}
+
+/* Filters */
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:1.2rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:600;color:var(--navy)}
+.field .hint{font-size:.74rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:.72rem .85rem;font:inherit;font-size:.9rem;color:var(--text);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(34,211,238,.26);outline-offset:0}
+.field textarea{resize:vertical;min-height:100px}
+.req{color:#DC2626}
+
+/* Vacancies */
+.vacancy-count{font-size:.84rem;color:var(--muted);margin-bottom:.75rem}
+.vacancy-list{display:grid;gap:1rem}
+.vacancy-card{border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.35rem;background:#fff;box-shadow:var(--shadow-sm);display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;cursor:pointer;transition:.2s;text-align:left;width:100%;font:inherit;color:inherit}
+.vacancy-card:hover{border-color:rgba(21,62,117,.35);box-shadow:0 12px 28px rgba(21,62,117,.12);transform:translateY(-2px)}
+.vacancy-card.is-closed{opacity:.75;cursor:default}
+.vacancy-card.is-closed:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--border)}
+.vc-main{flex:1;min-width:0}
+.vc-title{font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:.15rem}
+.vc-ref{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.2px}
+.vc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}
+.tag{font-size:.72rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;background:#E0F2FE;color:#075985;border:1px solid rgba(2,132,199,.2);white-space:nowrap}
+.tag.status-open{background:#DCFCE7;color:#166534;border-color:rgba(22,101,52,.25)}
+.tag.status-closed{background:#FEE2E2;color:#991B1B;border-color:rgba(153,27,27,.25)}
+.vc-side{display:flex;flex-direction:column;align-items:flex-end;gap:.45rem;flex-shrink:0}
+.vc-deadline{font-size:.75rem;color:var(--muted);text-align:right}
+.vc-cta{font-size:.8rem;font-weight:700;color:var(--blue)}
+.empty-state{border:1px dashed #CBD5E1;border-radius:16px;padding:2rem;text-align:center;color:var(--muted);background:#F8FAFC}
+.empty-state h3{color:var(--navy);font-size:1rem;margin-bottom:.4rem}
+
+/* Job detail modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;z-index:200;padding:1.25rem;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.job-modal{background:#fff;border-radius:20px;max-width:820px;width:100%;box-shadow:var(--shadow-lg);margin:2rem auto;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 4rem)}
+.jm-head{padding:1.6rem 1.75rem 1.2rem;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;position:relative}
+.jm-head .jm-dept{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.35rem}
+.jm-head h2{font-size:1.45rem;font-weight:800;line-height:1.15;margin-bottom:.5rem;padding-right:3rem}
+.jm-head .jm-meta{display:flex;flex-wrap:wrap;gap:.45rem}
+.jm-head .jm-meta .tag{background:rgba(255,255,255,.12);color:#E0F2FE;border-color:rgba(255,255,255,.22)}
+.jm-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.jm-close:hover{background:rgba(255,255,255,.22)}
+.jm-body{padding:1.5rem 1.75rem 1.75rem;overflow-y:auto}
+.jm-body h3{font-size:1.02rem;color:var(--navy);margin:1.25rem 0 .4rem}
+.jm-body h3:first-child{margin-top:0}
+.jm-body p,.jm-body li{font-size:.9rem;color:var(--text-2);line-height:1.65}
+.jm-body ul{margin:.25rem 0 .5rem 1.25rem}
+.jm-body ul li{margin-bottom:.28rem}
+.jm-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .9rem;background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.25rem}
+.jm-facts div{font-size:.85rem;color:var(--text-2)}
+.jm-facts strong{color:var(--navy);display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:.15rem}
+.jm-foot{padding:1rem 1.75rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;background:#F8FAFC}
+.jm-foot p{font-size:.85rem;color:var(--muted);margin:0}
+.jm-foot strong{color:var(--navy)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s;text-decoration:none;font-family:inherit}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;box-shadow:0 10px 24px rgba(21,62,117,.28)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(21,62,117,.36)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-outline{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+.btn-sm{padding:.6rem 1rem;font-size:.8rem}
+
+/* Application form */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.checkbox-row{display:flex;gap:.6rem;align-items:flex-start;font-size:.84rem;color:var(--text-2);font-weight:400}
+.checkbox-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex-shrink:0}
+.form-status{margin-top:1.2rem}
+.status-box{border-radius:14px;padding:1rem 1.15rem;font-size:.9rem}
+.status-box h3{font-size:1rem;margin-bottom:.35rem}
+.status-box p{margin-bottom:.4rem}
+.status-box p:last-child{margin-bottom:0}
+.status-box.success{background:var(--success-bg);border:1px solid var(--success-line);color:var(--success)}
+.status-box.error{background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger)}
+.status-box.info{background:var(--info-bg);border:1px solid var(--info-line);color:var(--info)}
+.ref-line{margin-top:.5rem;font-size:.95rem}
+.prefill-bar{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:.7rem 1rem;font-size:.85rem;color:#1E3A8A;margin-bottom:1rem;display:none;align-items:center;gap:.6rem;flex-wrap:wrap}
+.prefill-bar.visible{display:flex}
+.prefill-bar strong{color:#0C4A6E}
+.prefill-bar button{margin-left:auto;background:none;border:0;color:var(--blue);font-weight:700;font-size:.8rem;cursor:pointer;text-decoration:underline}
+
+/* Recruitment process */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;counter-reset:step}
+.step{position:relative;border:1px solid var(--border);border-radius:14px;background:#F8FAFC;padding:1rem 1.1rem 1rem 3.4rem}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1.05rem;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.step h4{font-size:.92rem;color:var(--navy);margin-bottom:.2rem}
+.step p{font-size:.84rem;color:var(--muted)}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+.faq details{background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:0 1rem}
+.faq summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:700;color:var(--navy);font-size:.93rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:1.2rem;font-weight:800;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 1rem;color:var(--muted);font-size:.88rem;margin:0}
+
+/* Footer */
+.site-footer{background:var(--navy);color:#9DB4D6;border-top:3px solid var(--cyan);padding:2.6rem 0 0;margin-top:auto}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem;padding-bottom:2rem}
+.footer-col h4{color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.4px;margin-bottom:.9rem}
+.footer-links{list-style:none;display:grid;gap:.45rem}
+.footer-links a,.footer-links span{color:#B8C7DE;font-size:.8rem}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.footer-about p{color:#9DB4D6;font-size:.82rem;line-height:1.7;max-width:340px;margin-top:.9rem}
+.brand-footer .brand-name{font-size:.98rem}
+.brand-footer .brand-sub{font-size:.46rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#8FA3C4}
+
+/* Responsive */
+@media(max-width:960px){
+  .form-grid,.steps,.filters{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .menu-toggle{display:grid}
+  .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(16,30,56,.995);border-bottom:1px solid rgba(255,255,255,.1);padding:.6rem 1.25rem 1rem;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+  .primary-nav.open{display:flex}
+  .primary-nav a{padding:.8rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+  .primary-nav a.active::after{display:none}
+  .vacancy-card{flex-direction:column}
+  .vc-side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+  .jm-facts{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .card{padding:1.3rem}
+  .form-grid,.steps,.filters{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+  .page-hero{padding:2.4rem 0 2rem}
+  .job-modal{margin:1rem auto;max-height:calc(100vh - 2rem)}
+  .jm-head{padding:1.2rem 1.25rem 1rem}
+  .jm-body{padding:1.2rem 1.25rem 1.4rem}
+  .jm-foot{padding:.9rem 1.25rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Nexora Central Business Home">
+      <span class="brand-mark">N</span>
+      <span class="brand-text"><span class="brand-name">NEXORA</span><span class="brand-sub">Central Business</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="partnerships.html">Partnerships</a>
+      <a class="active" href="careers.html" aria-current="page">Careers</a>
+      <a href="index.html#platforms">Other Platforms</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Careers</span>
+    <h1>Your Talent. Our Future. Together.</h1>
+    <p>Nexora Central Business believes that talented, responsible and committed people play an important role in organisational development.</p>
+    <p>We seek to establish a professional working environment where individuals can contribute their knowledge, develop their capabilities, collaborate across departments and participate in meaningful organisational activities.</p>
+    <p>Browse our current openings across Technology, Finance, Human Resources, Business Development, Operations, and Creative &amp; Communications.</p>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+
+    <!-- Departments -->
+    <section class="section card" id="career-areas">
+      <h2 class="section-title">Departments and career areas</h2>
+      <p class="section-lead">Nexora is being developed across several professional areas.</p>
+      <div class="table-wrap">
+        <table class="dept-table">
+          <thead><tr><th>Department</th><th>Career areas</th></tr></thead>
+          <tbody>
+            <tr><td>Technology</td><td>Software development, IT, systems, cybersecurity and AI</td></tr>
+            <tr><td>Finance</td><td>Accounting, financial management and administration</td></tr>
+            <tr><td>Human Resources</td><td>Recruitment, employee relations and HR administration</td></tr>
+            <tr><td>Business Development</td><td>Sales, marketing, partnerships and business analysis</td></tr>
+            <tr><td>Operations</td><td>Administration, coordination and operations management</td></tr>
+            <tr><td>Creative and Communications</td><td>Design, content, media and communication</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Live vacancies -->
+    <section class="section card" id="vacancies">
+      <h2 class="section-title">Available vacancies</h2>
+      <p class="section-lead">All currently published and approved vacancies appear below. Click a position to view its full description and apply.</p>
+
+      <div class="filters" aria-label="Vacancy filters">
+        <div class="field">
+          <label for="vacancySearch">Search job titles or references</label>
+          <input id="vacancySearch" type="search" placeholder="e.g. Software Developer, NX-TECH-001">
+        </div>
+        <div class="field">
+          <label for="filterDepartment">Department</label>
+          <select id="filterDepartment">
+            <option value="">All departments</option>
+            <option>Technology</option>
+            <option>Finance</option>
+            <option>Human Resources</option>
+            <option>Business Development</option>
+            <option>Operations</option>
+            <option>Creative and Communications</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterType">Employment type</label>
+          <select id="filterType">
+            <option value="">All types</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Contract</option>
+            <option>Internship</option>
+            <option>Temporary</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterLocation">Location</label>
+          <select id="filterLocation">
+            <option value="">All locations</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterArrangement">Work arrangement</label>
+          <select id="filterArrangement">
+            <option value="">All arrangements</option>
+            <option>On-site</option>
+            <option>Hybrid</option>
+            <option>Remote</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="">All statuses</option>
+            <option>Open</option>
+            <option>Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vacancy-count" id="vacancyCount" aria-live="polite"></div>
+      <div class="vacancy-list" id="vacancyList"></div>
+      <div class="empty-state" id="vacancyEmpty" hidden>
+        <h3>No vacancies match your filters</h3>
+        <p>Try adjusting the filters above, or check back later for new opportunities.</p>
+      </div>
+    </section>
+
+    <!-- Application requirements -->
+    <section class="section card" id="requirements">
+      <h2 class="section-title">Application requirements</h2>
+      <p class="section-lead">Applicants should be prepared to provide the following, where applicable to the vacancy.</p>
+      <ul class="list">
+        <li>A complete CV or résumé.</li>
+        <li>A cover letter.</li>
+        <li>Relevant academic qualifications.</li>
+        <li>Professional certifications, where required.</li>
+        <li>Evidence of relevant work experience.</li>
+        <li>Portfolio or project examples, where applicable.</li>
+        <li>References, where requested.</li>
+      </ul>
+      <p class="note">Please submit only documents relevant to the vacancy. Identity and other sensitive documents should only be collected when justified and through a secure process.</p>
+    </section>
+
+    <!-- Application form -->
+    <section class="section card" id="apply">
+      <h2 class="section-title">Submit an application</h2>
+      <p class="section-lead">Select a vacancy above, or complete the form below. A unique application reference will be generated after successful submission.</p>
+
+      <div class="prefill-bar" id="prefillBar" role="status">
+        <span>Applying for: <strong id="prefillPosition">—</strong> (<span id="prefillRef">—</span>)</span>
+        <button type="button" id="clearPrefill">Clear</button>
+      </div>
+
+      <form id="careerForm">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="telephone">Telephone</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="location">Country and location <span class="req">*</span></label>
+            <input id="location" name="location" type="text" autocomplete="address-level2" required>
+          </div>
+
+          <div class="field">
+            <label for="vacancyRef">Vacancy reference</label>
+            <input id="vacancyRef" name="vacancyRef" type="text" placeholder="e.g. NX-TECH-001">
+            <span class="hint">Quote the job reference for an advertised vacancy.</span>
+          </div>
+
+          <div class="field">
+            <label for="position">Position <span class="req">*</span></label>
+            <input id="position" name="position" type="text" required>
+          </div>
+
+          <div class="field">
+            <label for="department">Department <span class="req">*</span></label>
+            <select id="department" name="department" required>
+              <option value="">Select department</option>
+              <option>Technology</option>
+              <option>Finance</option>
+              <option>Human Resources</option>
+              <option>Business Development</option>
+              <option>Operations</option>
+              <option>Creative and Communications</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="employmentType">Employment type <span class="req">*</span></label>
+            <select id="employmentType" name="employmentType" required>
+              <option value="">Select type</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+              <option>Temporary</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="education">Academic qualifications <span class="req">*</span></label>
+            <textarea id="education" name="education" rows="3" required placeholder="Relevant academic qualifications and institutions."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="experience">Professional experience <span class="req">*</span></label>
+            <textarea id="experience" name="experience" rows="4" required placeholder="Summarise relevant roles, responsibilities and achievements."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="coverLetterText">Cover letter <span class="req">*</span></label>
+            <textarea id="coverLetterText" name="coverLetterText" rows="5" required placeholder="Briefly explain your interest in the role and your suitability for the position."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="cv">CV upload <span class="req">*</span></label>
+            <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx" required>
+            <span class="hint">PDF or Word document. Attach only documents relevant to the vacancy.</span>
+          </div>
+
+          <div class="field full">
+            <label for="portfolio">Portfolio / project examples</label>
+            <input id="portfolio" name="portfolio" type="url" placeholder="https://">
+            <span class="hint">Optional link to portfolio or project examples.</span>
+          </div>
+
+          <div class="field full">
+            <label for="references">References</label>
+            <textarea id="references" name="references" rows="3" placeholder="Names, roles and contact details of professional referees, where requested."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="availability">Availability <span class="req">*</span></label>
+            <input id="availability" name="availability" type="text" required placeholder="e.g. Immediately / 2 weeks">
+          </div>
+
+          <div class="field full">
+            <label class="checkbox-row" for="declaration">
+              <input id="declaration" name="declaration" type="checkbox" required>
+              <span>I declare that the information provided in this application is true and complete to the best of my knowledge, and I acknowledge the <a href="privacy-policy.html">Privacy Policy</a> and the application privacy notice. <span class="req">*</span></span>
+            </label>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit Application</button>
+          </div>
+        </div>
+        <div class="form-status" id="formStatus" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Recruitment process -->
+    <section class="section card" id="recruitment">
+      <h2 class="section-title">Recruitment and selection</h2>
+      <p class="section-lead">The stages of the Nexora recruitment process.</p>
+      <div class="steps">
+        <div class="step"><h4>Vacancy publication</h4><p>Approved positions are published on this page.</p></div>
+        <div class="step"><h4>Application submission</h4><p>Candidates submit their applications through the approved form.</p></div>
+        <div class="step"><h4>Application acknowledgement</h4><p>Receipt of the application is confirmed.</p></div>
+        <div class="step"><h4>Initial application review</h4><p>Applications are reviewed against the vacancy requirements.</p></div>
+        <div class="step"><h4>Candidate shortlisting</h4><p>Candidates whose applications best match the requirements are shortlisted.</p></div>
+        <div class="step"><h4>Interview invitation</h4><p>Shortlisted candidates are invited to the next stage.</p></div>
+        <div class="step"><h4>Interview or assessment</h4><p>Interviews or assessments are conducted as appropriate.</p></div>
+        <div class="step"><h4>Reference and qualification verification</h4><p>Where applicable, references and qualifications are verified.</p></div>
+        <div class="step"><h4>Selection decision</h4><p>A selection decision is made by authorised representatives.</p></div>
+        <div class="step"><h4>Employment offer</h4><p>A formal offer may be made to the selected candidate.</p></div>
+        <div class="step"><h4>Contract signing</h4><p>The employment contract is prepared and signed.</p></div>
+        <div class="step"><h4>Employee onboarding</h4><p>The new employee is onboarded into the organisation.</p></div>
+      </div>
+    </section>
+
+    <!-- Workplace principles -->
+    <section class="section card" id="workplace">
+      <h2 class="section-title">Employee benefits and workplace</h2>
+      <p class="section-lead">Nexora's intended workplace principles.</p>
+      <ul class="list">
+        <li>Professional development.</li>
+        <li>Team collaboration.</li>
+        <li>Equal and fair consideration.</li>
+        <li>Responsible leadership.</li>
+        <li>Innovation and creativity.</li>
+        <li>Performance and accountability.</li>
+        <li>Professional respect.</li>
+        <li>A safe and appropriate working environment.</li>
+      </ul>
+      <p class="note">Specific salaries, insurance benefits, leave allowances, bonuses or other employment benefits are not advertised here unless they have been formally approved and can actually be provided.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section card" id="faq">
+      <h2 class="section-title">Career FAQs</h2>
+      <p class="section-lead">Common questions about applications and recruitment.</p>
+      <div class="faq">
+        <details>
+          <summary>Can I apply without an advertised vacancy?</summary>
+          <p>Candidates may submit an expression of interest if Nexora provides that facility. This does not constitute an application for an existing vacancy.</p>
+        </details>
+        <details>
+          <summary>Can I apply for more than one position?</summary>
+          <p>Applicants should submit separate applications when the positions have different requirements, unless the recruitment instructions say otherwise.</p>
+        </details>
+        <details>
+          <summary>Can I update my application?</summary>
+          <p>This should be supported through a secure applicant portal or by contacting the recruitment team through an approved channel.</p>
+        </details>
+        <details>
+          <summary>Does submitting an application guarantee employment?</summary>
+          <p>No. All applications are subject to the relevant recruitment and selection process.</p>
+        </details>
+        <details>
+          <summary>How will I know whether I have been shortlisted?</summary>
+          <p>Nexora communicates with applicants through their registered contact details when a recruitment decision or next step is available.</p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Job detail modal -->
+<div class="modal-overlay" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jmTitle">
+  <div class="job-modal" id="jobModalContent">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">N</span>
+        <span class="brand-text"><span class="brand-name">NEXORA</span><span class="brand-sub">Central Business</span></span>
+      </a>
+      <p>Nexora Central Business is an emerging, innovation-driven business organization committed to developing technology, advancing entrepreneurship, creating opportunities, and delivering solutions for the modern business environment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:contact@nexoracentralbusiness.com">contact@nexoracentralbusiness.com</a></li>
+        <li><a href="mailto:careers@nexoracentralbusiness.com">careers@nexoracentralbusiness.com</a></li>
+        <li><a href="contact.html">Contact form</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Website Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="partnerships.html">Partnerships</a></li>
+        <li><a href="index.html#platforms">Other Platforms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal &amp; Help</h4>
+      <ul class="footer-links">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+        <li><a href="guide.html">Account Guide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Nexora Central Business. All rights reserved.</span>
+    <span>Innovating Today. Empowering Tomorrow.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =====================================================
+     VACANCY DATA — HR controls this via the HR dashboard
+     Each object uses the approved schema.
+     ===================================================== */
+  var VACANCIES = [
+    {
+      title: 'Software Developer',
+      department: 'Technology',
+      reference: 'NX-TECH-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Full-time',
+      arrangement: 'On-site',
+      status: 'Open',
+      positions: 2,
+      description: "The Software Developer will participate in designing, developing, maintaining and improving Nexora's software applications, internal systems and digital platforms.",
+      responsibilities: [
+        'Develop and maintain web applications.',
+        'Build backend services and APIs.',
+        'Manage database integrations.',
+        'Identify and resolve technical issues.',
+        'Maintain software documentation.',
+        'Collaborate with other departments.'
+      ],
+      qualifications: [
+        'Relevant software development knowledge.',
+        'Understanding of programming languages.',
+        'Database management knowledge.',
+        'Problem-solving abilities.'
+      ],
+      experience: 'Relevant software development experience, with evidence of projects or contributions to production software.',
+      skills: ['Web development', 'API design', 'Database management', 'Version control', 'Documentation', 'Collaboration'],
+      salary: 'Not published',
+      deadline: '2027-01-30',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-TECH-001.'
+    },
+    {
+      title: 'Accountant',
+      department: 'Finance',
+      reference: 'NX-FIN-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Full-time',
+      arrangement: 'Hybrid',
+      status: 'Open',
+      positions: 1,
+      description: "The Accountant will support Nexora's financial operations, including bookkeeping, reconciliation, reporting and compliance with applicable financial standards.",
+      responsibilities: [
+        'Maintain accurate financial records and ledgers.',
+        'Prepare reconciliations and financial reports.',
+        'Support budgeting and financial planning.',
+        'Ensure compliance with internal financial policies.',
+        'Assist with audits and financial reviews.'
+      ],
+      qualifications: [
+        'Degree or diploma in Accounting, Finance, or related field.',
+        'Familiarity with accounting software and standards.',
+        'Strong attention to detail and numerical accuracy.',
+        'Knowledge of tax and compliance requirements.'
+      ],
+      experience: 'Prior experience in accounting, bookkeeping or financial administration.',
+      skills: ['Financial reporting', 'Bookkeeping', 'Reconciliation', 'Tax compliance', 'Spreadsheets', 'Accounting software'],
+      salary: 'Not published',
+      deadline: '2027-01-25',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-FIN-001.'
+    },
+    {
+      title: 'HR Assistant',
+      department: 'Human Resources',
+      reference: 'NX-HR-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Part-time',
+      arrangement: 'On-site',
+      status: 'Open',
+      positions: 1,
+      description: 'The HR Assistant will support recruitment coordination, employee records, onboarding and general HR administration.',
+      responsibilities: [
+        'Coordinate recruitment schedules and communications.',
+        'Maintain accurate employee records.',
+        'Support onboarding and employee orientation.',
+        'Assist with HR reporting and documentation.',
+        'Respond to routine HR enquiries.'
+      ],
+      qualifications: [
+        'Diploma or degree in HR, Business Administration, or related field.',
+        'Understanding of HR administration practices.',
+        'Strong organisational and communication skills.'
+      ],
+      experience: 'Prior experience in HR administration or coordination is an advantage.',
+      skills: ['HR administration', 'Recruitment coordination', 'Employee records', 'Communication', 'Documentation'],
+      salary: 'Not published',
+      deadline: '2027-01-20',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-HR-001.'
+    },
+    {
+      title: 'Marketing Officer',
+      department: 'Business Development',
+      reference: 'NX-BD-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Contract',
+      arrangement: 'Remote',
+      status: 'Open',
+      positions: 1,
+      description: "The Marketing Officer will support Nexora's marketing, communication and outreach activities to build brand awareness and engage target audiences.",
+      responsibilities: [
+        'Plan and execute marketing campaigns.',
+        'Manage social media and digital outreach.',
+        'Prepare marketing materials and communications.',
+        'Track campaign performance and report results.',
+        'Coordinate with design and business development teams.'
+      ],
+      qualifications: [
+        'Degree or diploma in Marketing, Communications, or related field.',
+        'Familiarity with digital marketing channels.',
+        'Strong writing and communication skills.'
+      ],
+      experience: 'Prior experience in marketing, communications or campaign management.',
+      skills: ['Digital marketing', 'Content creation', 'Analytics', 'Social media', 'Communication'],
+      salary: 'Not published',
+      deadline: '2027-01-31',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-BD-001.'
+    },
+    {
+      title: 'Graphic Designer',
+      department: 'Creative and Communications',
+      reference: 'NX-CR-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Full-time',
+      arrangement: 'Remote',
+      status: 'Open',
+      positions: 1,
+      description: "The Graphic Designer will create visual content for Nexora's products, marketing materials and digital communications.",
+      responsibilities: [
+        'Design graphics for digital and print materials.',
+        'Maintain visual consistency across brand communications.',
+        'Collaborate with marketing and product teams.',
+        'Prepare files for digital and print production.',
+        'Support creative concept development.'
+      ],
+      qualifications: [
+        'Degree or diploma in Graphic Design, Visual Arts, or related field.',
+        'Proficiency with design tools.',
+        'Strong visual and typographic skills.'
+      ],
+      experience: 'Prior experience designing for digital products, marketing or brand communications.',
+      skills: ['Graphic design', 'Typography', 'Brand visual identity', 'Layout', 'Image editing'],
+      salary: 'Not published',
+      deadline: '2027-01-28',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-CR-001.'
+    },
+    {
+      title: 'Customer Support Officer',
+      department: 'Operations',
+      reference: 'NX-OPS-001',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Full-time',
+      arrangement: 'Hybrid',
+      status: 'Open',
+      positions: 2,
+      description: "The Customer Support Officer will respond to customer enquiries, resolve issues and ensure a positive customer experience across Nexora's services.",
+      responsibilities: [
+        'Respond to customer enquiries and issues.',
+        'Document customer interactions and resolutions.',
+        'Escalate complex issues to relevant teams.',
+        'Provide feedback on recurring customer concerns.',
+        'Maintain service standards and response times.'
+      ],
+      qualifications: [
+        'Diploma or degree in Business, Communication, or related field.',
+        'Strong communication and problem-solving skills.',
+        'Familiarity with customer support tools.'
+      ],
+      experience: 'Prior experience in customer support, service delivery or related role.',
+      skills: ['Customer service', 'Communication', 'Issue resolution', 'Documentation', 'Empathy'],
+      salary: 'Not published',
+      deadline: '2027-01-26',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-OPS-001.'
+    },
+    {
+      title: 'Data Analyst',
+      department: 'Technology',
+      reference: 'NX-TECH-002',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Internship',
+      arrangement: 'On-site',
+      status: 'Open',
+      positions: 2,
+      description: "The Data Analyst (Internship) will support data analysis, reporting and insight generation across Nexora's platforms and business operations.",
+      responsibilities: [
+        'Collect and clean data for analysis.',
+        'Prepare reports and dashboards.',
+        'Support data-driven decision making.',
+        'Document analysis processes and findings.',
+        'Collaborate with technology and business teams.'
+      ],
+      qualifications: [
+        'Degree or diploma in Data Science, Statistics, Computer Science, or related field.',
+        'Familiarity with data analysis tools.',
+        'Analytical thinking and attention to detail.'
+      ],
+      experience: 'No prior experience required; academic projects or coursework in data analysis are an advantage.',
+      skills: ['Data analysis', 'Spreadsheets', 'Basic statistics', 'Reporting', 'Documentation'],
+      salary: 'Not published',
+      deadline: '2027-01-22',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-TECH-002.'
+    },
+    {
+      title: 'Finance Assistant',
+      department: 'Finance',
+      reference: 'NX-FIN-002',
+      location: 'Nairobi, Kenya',
+      employmentType: 'Internship',
+      arrangement: 'On-site',
+      status: 'Open',
+      positions: 2,
+      description: 'The Finance Assistant (Internship) will support financial administration, documentation and reporting tasks under the supervision of the Finance department.',
+      responsibilities: [
+        'Support bookkeeping and data entry.',
+        'Assist with financial documentation and filing.',
+        'Prepare routine financial reports.',
+        'Support reconciliation tasks.',
+        'Respond to routine financial enquiries.'
+      ],
+      qualifications: [
+        'Degree or diploma in Accounting, Finance, or related field.',
+        'Attention to detail and numerical accuracy.',
+        'Familiarity with spreadsheets and financial tools.'
+      ],
+      experience: 'No prior experience required; academic coursework in accounting or finance is an advantage.',
+      skills: ['Bookkeeping', 'Data entry', 'Financial documentation', 'Spreadsheets', 'Attention to detail'],
+      salary: 'Not published',
+      deadline: '2027-01-24',
+      instructions: 'Submit using the application form on this page. Quote the job reference NX-FIN-002.'
+    }
+  ];
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('primaryNav');
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+      });
+    });
+  }
+
+  /* ---------- Helpers ---------- */
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function effectiveStatus(v) {
+    if (v.status === 'Closed') return 'Closed';
+    if (v.deadline && v.deadline < todayISO()) return 'Closed';
+    return v.status || 'Open';
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    try {
+      var parts = iso.split('-');
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) { return iso; }
+  }
+
+  /* ---------- Filters ---------- */
+  var vacancyList = document.getElementById('vacancyList');
+  var vacancyEmpty = document.getElementById('vacancyEmpty');
+  var vacancyCount = document.getElementById('vacancyCount');
+  var filters = {
+    search: document.getElementById('vacancySearch'),
+    department: document.getElementById('filterDepartment'),
+    type: document.getElementById('filterType'),
+    location: document.getElementById('filterLocation'),
+    arrangement: document.getElementById('filterArrangement'),
+    status: document.getElementById('filterStatus')
+  };
+
+  // Populate location filter dynamically
+  (function () {
+    if (!filters.location) return;
+    var seen = {};
+    VACANCIES.forEach(function (v) {
+      if (v.location && !seen[v.location]) {
+        seen[v.location] = true;
+        var opt = document.createElement('option');
+        opt.textContent = v.location;
+        opt.value = v.location;
+        filters.location.appendChild(opt);
+      }
+    });
+  })();
+
+  function applyFilters() {
+    var search = filters.search ? filters.search.value.trim().toLowerCase() : '';
+    var dep = filters.department ? filters.department.value : '';
+    var type = filters.type ? filters.type.value : '';
+    var loc = filters.location ? filters.location.value : '';
+    var arr = filters.arrangement ? filters.arrangement.value : '';
+    var status = filters.status ? filters.status.value : '';
+
+    var list = VACANCIES.filter(function (v) {
+      if (search && ((v.title || '') + ' ' + (v.reference || '')).toLowerCase().indexOf(search) === -1) return false;
+      if (dep && v.department !== dep) return false;
+      if (type && v.employmentType !== type) return false;
+      if (loc && v.location !== loc) return false;
+      if (arr && v.arrangement !== arr) return false;
+      if (status && effectiveStatus(v) !== status) return false;
+      return true;
+    });
+
+    renderVacancies(list);
+  }
+
+  function renderVacancies(list) {
+    if (!vacancyList || !vacancyEmpty || !vacancyCount) return;
+
+    vacancyCount.textContent = 'Showing ' + list.length + ' of ' + VACANCIES.length + ' published vacancies';
+
+    if (!list.length) {
+      vacancyList.innerHTML = '';
+      vacancyEmpty.hidden = false;
+      return;
+    }
+    vacancyEmpty.hidden = true;
+
+    vacancyList.innerHTML = list.map(function (v, idx) {
+      var status = effectiveStatus(v);
+      var isClosed = status === 'Closed';
+      var dataIndex = VACANCIES.indexOf(v);
+      return '<button type="button" class="vacancy-card' + (isClosed ? ' is-closed' : '') + '" data-vacancy-index="' + dataIndex + '" aria-haspopup="dialog"' + (isClosed ? ' aria-disabled="true"' : '') + '>' +
+        '<div class="vc-main">' +
+          '<div class="vc-title">' + escapeHtml(v.title) + '</div>' +
+          '<div class="vc-ref">Ref: ' + escapeHtml(v.reference) + '</div>' +
+          '<div class="vc-tags">' +
+            '<span class="tag">' + escapeHtml(v.department) + '</span>' +
+            '<span class="tag">' + escapeHtml(v.employmentType) + '</span>' +
+            '<span class="tag">' + escapeHtml(v.location) + '</span>' +
+            '<span class="tag">' + escapeHtml(v.arrangement) + '</span>' +
+            '<span class="tag status-' + status.toLowerCase() + '">' + escapeHtml(status) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vc-side">' +
+          (v.deadline ? '<div class="vc-deadline">Deadline<br><strong>' + escapeHtml(formatDate(v.deadline)) + '</strong></div>' : '') +
+          '<span class="vc-cta">' + (isClosed ? 'View details →' : 'View &amp; Apply →') + '</span>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+
+    vacancyList.querySelectorAll('.vacancy-card').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = Number(btn.getAttribute('data-vacancy-index'));
+        openJobModal(VACANCIES[i]);
+      });
+    });
+  }
+
+  Object.keys(filters).forEach(function (k) {
+    var el = filters[k];
+    if (!el) return;
+    el.addEventListener('input', applyFilters);
+    el.addEventListener('change', applyFilters);
+  });
+
+  applyFilters();
+
+  /* ---------- Job detail modal ---------- */
+  var jobModal = document.getElementById('jobModal');
+  var jobModalContent = document.getElementById('jobModalContent');
+  var lastFocused = null;
+
+  function openJobModal(v) {
+    if (!jobModal || !jobModalContent) return;
+    var status = effectiveStatus(v);
+    var isClosed = status === 'Closed';
+
+    var responsHtml = (v.responsibilities || []).length
+      ? '<h3>Responsibilities</h3><ul>' + v.responsibilities.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>'
+      : '';
+    var qualHtml = (v.qualifications || []).length
+      ? '<h3>Qualifications</h3><ul>' + v.qualifications.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>'
+      : '';
+    var skillsHtml = (v.skills || []).length
+      ? '<h3>Required skills</h3><ul>' + v.skills.map(function (x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('') + '</ul>'
+      : '';
+
+    jobModalContent.innerHTML =
+      '<div class="jm-head">' +
+        '<button type="button" class="jm-close" aria-label="Close">✕</button>' +
+        '<div class="jm-dept">' + escapeHtml(v.department) + '</div>' +
+        '<h2 id="jmTitle">' + escapeHtml(v.title) + '</h2>' +
+        '<div class="jm-meta">' +
+          '<span class="tag">' + escapeHtml(v.reference) + '</span>' +
+          '<span class="tag">' + escapeHtml(v.location) + '</span>' +
+          '<span class="tag">' + escapeHtml(v.employmentType) + '</span>' +
+          '<span class="tag">' + escapeHtml(v.arrangement) + '</span>' +
+          '<span class="tag">' + escapeHtml(status) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jm-body">' +
+        '<h3>Job overview</h3>' +
+        '<p>' + escapeHtml(v.description || '') + '</p>' +
+        '<div class="jm-facts">' +
+          '<div><strong>Department</strong>' + escapeHtml(v.department) + '</div>' +
+          '<div><strong>Job reference</strong>' + escapeHtml(v.reference) + '</div>' +
+          '<div><strong>Employment type</strong>' + escapeHtml(v.employmentType) + '</div>' +
+          '<div><strong>Work arrangement</strong>' + escapeHtml(v.arrangement) + '</div>' +
+          '<div><strong>Location</strong>' + escapeHtml(v.location) + '</div>' +
+          (v.positions ? '<div><strong>Available positions</strong>' + escapeHtml(v.positions) + '</div>' : '') +
+          '<div><strong>Salary</strong>' + escapeHtml(v.salary || 'Not published') + '</div>' +
+          (v.deadline ? '<div><strong>Application deadline</strong>' + escapeHtml(formatDate(v.deadline)) + '</div>' : '') +
+        '</div>' +
+        responsHtml +
+        qualHtml +
+        (v.experience ? '<h3>Required experience</h3><p>' + escapeHtml(v.experience) + '</p>' : '') +
+        skillsHtml +
+        (v.instructions ? '<h3>Application instructions</h3><p>' + escapeHtml(v.instructions) + '</p>' : '') +
+      '</div>' +
+      '<div class="jm-foot">' +
+        (isClosed
+          ? '<p><strong>This vacancy is closed.</strong> Applications are no longer accepted. You may still review the description.</p>' +
+            '<button type="button" class="btn btn-outline btn-sm" disabled>Closed</button>'
+          : '<p><strong>Interested in this position?</strong> Submit your application through the Nexora recruitment portal.</p>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="jmApply">Apply for this position →</button>') +
+      '</div>';
+
+    jobModal.classList.add('open');
+    jobModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lastFocused = document.activeElement;
+
+    var closeBtn = jobModalContent.querySelector('.jm-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeJobModal);
+
+    var applyBtn = jobModalContent.querySelector('#jmApply');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', function () {
+        prefillApplication(v);
+        closeJobModal();
+      });
+    }
+  }
+
+  function closeJobModal() {
+    if (!jobModal) return;
+    jobModal.classList.remove('open');
+    jobModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  if (jobModal) {
+    jobModal.addEventListener('click', function (e) {
+      if (e.target === jobModal) closeJobModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && jobModal.classList.contains('open')) closeJobModal();
+    });
+  }
+
+  /* ---------- Prefill application form ---------- */
+  var prefillBar = document.getElementById('prefillBar');
+  var prefillPosition = document.getElementById('prefillPosition');
+  var prefillRef = document.getElementById('prefillRef');
+  var clearPrefill = document.getElementById('clearPrefill');
+
+  function prefillApplication(v) {
+    var posEl = document.getElementById('position');
+    var refEl = document.getElementById('vacancyRef');
+    var deptEl = document.getElementById('department');
+    var typeEl = document.getElementById('employmentType');
+
+    if (posEl) posEl.value = v.title || '';
+    if (refEl) refEl.value = v.reference || '';
+    if (deptEl) {
+      var targetDept = (v.department || '').toLowerCase();
+      for (var i = 0; i < deptEl.options.length; i++) {
+        if (deptEl.options[i].text.toLowerCase() === targetDept) { deptEl.selectedIndex = i; break; }
+      }
+    }
+    if (typeEl) {
+      var targetType = (v.employmentType || '').toLowerCase();
+      for (var j = 0; j < typeEl.options.length; j++) {
+        if (typeEl.options[j].text.toLowerCase() === targetType) { typeEl.selectedIndex = j; break; }
+      }
+    }
+
+    if (prefillBar && prefillPosition && prefillRef) {
+      prefillPosition.textContent = v.title || '';
+      prefillRef.textContent = v.reference || '';
+      prefillBar.classList.add('visible');
+    }
+
+    var applySection = document.getElementById('apply');
+    if (applySection) applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  if (clearPrefill) {
+    clearPrefill.addEventListener('click', function () {
+      ['position', 'vacancyRef'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      var deptEl = document.getElementById('department');
+      var typeEl = document.getElementById('employmentType');
+      if (deptEl) deptEl.selectedIndex = 0;
+      if (typeEl) typeEl.selectedIndex = 0;
+      if (prefillBar) prefillBar.classList.remove('visible');
+    });
+  }
+
+  /* ---------- Application form submission ---------- */
+  var API_URL = 'https://nexora-central-business.onrender.com/api';
+  var ENDPOINT = API_URL + '/careers/applications';
+  var FALLBACK_EMAIL = 'careers@nexoracentralbusiness.com';
+
+  var form = document.getElementById('careerForm');
+  var statusBox = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+  if (!form || !statusBox || !submitBtn) return;
+
+  function makeApplicationReference() {
+    var year = new Date().getFullYear();
+    // NX-APP-YYYY-XXXXXX
+    var seq = String(Math.floor(Math.random() * 999999) + 1).padStart(6, '0');
+    return 'NX-APP-' + year + '-' + seq;
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusBox.innerHTML = '<div class="status-box info" role="status">Submitting your application...</div>';
+
+    var fd = new FormData(form);
+
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        body: fd,
+        credentials: 'include'
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      var ref = makeApplicationReference();
+      statusBox.innerHTML =
+        '<div class="status-box success" role="status">' +
+          '<h3>Application submitted successfully</h3>' +
+          '<p>Thank you for applying to Nexora Central Business. Your application has been received and will be reviewed according to the recruitment process for the vacancy.</p>' +
+          '<p class="ref-line">Application reference: <strong>' + ref + '</strong></p>' +
+          '<p>Please retain your application reference for future communication.</p>' +
+        '</div>';
+      form.reset();
+      if (prefillBar) prefillBar.classList.remove('visible');
+    } catch (err) {
+      var subject = encodeURIComponent('Job application: ' + (fd.get('position') || ''));
+      var lines = [
+        'Name: ' + (fd.get('fullName') || ''),
+        'Email: ' + (fd.get('email') || ''),
+        'Telephone: ' + (fd.get('telephone') || ''),
+        'Country and location: ' + (fd.get('location') || ''),
+        'Vacancy reference: ' + (fd.get('vacancyRef') || ''),
+        'Position: ' + (fd.get('position') || ''),
+        'Department: ' + (fd.get('department') || ''),
+        'Employment type: ' + (fd.get('employmentType') || ''),
+        '',
+        'Academic qualifications:',
+        (fd.get('education') || ''),
+        '',
+        'Professional experience:',
+        (fd.get('experience') || ''),
+        '',
+        'Cover letter:',
+        (fd.get('coverLetterText') || ''),
+        '',
+        'Portfolio: ' + (fd.get('portfolio') || ''),
+        'References:',
+        (fd.get('references') || ''),
+        'Availability: ' + (fd.get('availability') || '')
+      ];
+      var mailto = 'mailto:' + FALLBACK_EMAIL + '?subject=' + subject + '&body=' + encodeURIComponent(lines.join('\n'));
+      mailto = mailto.replace(/&/g, '&amp;');
+      statusBox.innerHTML =
+        '<div class="status-box error" role="alert">' +
+          '<h3>Online submission is currently unavailable</h3>' +
+          '<p>We could not complete the online submission. Your details remain in the form. Please try again, or send your application using your email application and attach your CV separately.</p>' +
+          '<p><a class="btn btn-outline btn-sm" href="' + mailto + '">Send via Email</a></p>' +
+        '</div>';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+})();
+</script>
+</body>
+</html>
