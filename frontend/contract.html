@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employment Contract | Nexora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', light: '#F1F5F9' }, fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Georgia', 'serif'] } } }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .page-break { page-break-before: always; }
+            .contract-paper { box-shadow: none !important; border: none !important; margin: 0 !important; max-width: 100% !important; }
+        }
+        .contract-paper {
+            background: white;
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .canvas-container {
+            position: relative;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        #signature-pad { width: 100%; height: 200px; touch-action: none; }
+        .pen-hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #94a3b8; pointer-events: none; font-size: 1rem; }
+    </style>
+</head>
+<body class="bg-light font-sans text-slate-800 pb-20">
+
+    <div class="bg-navy text-white py-3 px-6 no-print flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <div class="font-bold tracking-widest text-lg">NEXORA <span class="text-xs font-normal text-slate-300 ml-2">Legal Portal</span></div>
+        <div class="flex gap-3">
+            <button onclick="window.print()" class="bg-white text-navy px-4 py-1.5 rounded text-sm font-bold hover:bg-slate-100 transition">Download PDF</button>
+            <button onclick="openSignModal()" id="signBtn" class="bg-green-600 text-white px-4 py-1.5 rounded text-sm font-bold hover:bg-green-700 transition">Accept & Sign</button>
+        </div>
+    </div>
+
+    <div class="contract-paper font-serif leading-relaxed text-sm text-justify">
+        <div class="text-center mb-8 border-b-2 border-navy pb-4">
+            <h1 class="text-3xl font-bold tracking-widest font-sans text-navy">NEXORA</h1>
+            <h2 class="text-lg font-bold font-sans mt-2">EMPLOYMENT CONTRACT SUMMARY | KENYA</h2>
+        </div>
+
+        <h3 class="font-bold font-sans text-navy mt-6 mb-2">EMPLOYMENT PARTICULARS</h3>
+        <p><strong>Employee:</strong> <span id="empName">Loading...</span></p>
+        <p><strong>National ID:</strong> <span id="empId">Loading...</span></p>
+        <p><strong>Job Title:</strong> <span id="jobTitle">Loading...</span></p>
+        <p><strong>Department:</strong> <span id="department">Loading...</span></p>
+        <p><strong>Commencement Date:</strong> <span id="startDate">Loading...</span></p>
+        <p><strong>Remuneration:</strong> KES <span id="salary">Loading...</span> per month</p>
+        <p><strong>Payment Method:</strong> <span id="paymentMethod">Loading...</span></p>
+        <p><strong>Notice Period:</strong> <span id="noticePeriod">Loading...</span></p>
+
+        <div class="page-break"></div>
+        <h3 class="font-bold font-sans text-navy mt-8 mb-4 border-t-2 border-navy pt-4">SIGNATURES</h3>
+        <p class="mb-6">By signing below, you confirm that you have read, understood and agree to the full 21-page employment contract.</p>
+
+        <div class="grid grid-cols-2 gap-8 mt-8">
+            <div class="border border-slate-300 p-4">
+                <h4 class="font-bold font-sans border-b pb-2 mb-2">FOR THE EMPLOYER (NEXORA)</h4>
+                <p>Name: <strong>Nexora HR Department</strong></p>
+                <p>Title: <strong>Authorized Representative</strong></p>
+                <div class="mt-4 h-16 border-b border-dashed border-slate-400 relative"></div>
+                <p class="mt-2">Date: <strong id="employerSignDate">...</strong></p>
+            </div>
+
+            <div class="border border-slate-300 p-4 bg-slate-50 relative">
+                <h4 class="font-bold font-sans border-b pb-2 mb-2">EMPLOYEE</h4>
+                <p>Full name: <strong id="empNameSign">Loading...</strong></p>
+                <p>ID/Passport: <strong id="empIdSign">Loading...</strong></p>
+                
+                <div class="mt-4 h-20 border-b border-dashed border-slate-400 relative flex items-end justify-center">
+                    <img id="contractSignatureImage" src="" alt="Signature" class="max-h-16 hidden">
+                    <span class="absolute bottom-1 text-xs text-slate-400" id="signPlaceholder">Signature (Pending)</span>
+                </div>
+                <p class="mt-2">Date: <strong id="employeeSignDate">Pending</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="signModal" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-fade-in">
+            <h3 class="text-xl font-bold text-navy mb-2">Sign Employment Contract</h3>
+            <p class="text-sm text-slate-500 mb-4">By drawing your signature below, you agree to the terms of this contract.</p>
+            
+            <div class="canvas-container" id="canvasContainer">
+                <div class="pen-hint" id="penHint">✒️ Draw your signature here</div>
+                <canvas id="signature-pad"></canvas>
+            </div>
+            
+            <div class="flex justify-between items-center mt-4">
+                <button type="button" onclick="clearSignature()" class="text-sm text-slate-500 hover:text-red-500 font-medium">Clear</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeSignModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="button" onclick="submitSignature()" id="confirmSignBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold">Confirm & Sign</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        const urlParams = new URLSearchParams(window.location.search);
+        const contractToken = urlParams.get('token');
+
+        async function loadContract() {
+            try {
+                const endpoint = contractToken 
+                    ? `${API_URL}/employees/contract/${contractToken}` 
+                    : `${API_URL}/employees/contract/demo`;
+
+                const res = await fetch(endpoint);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+
+                const c = data.contract;
+                
+                document.getElementById('empName').textContent = c.employeeName || 'Not Provided';
+                document.getElementById('empId').textContent = c.nationalId || 'Not Provided';
+                document.getElementById('startDate').textContent = c.startDate !== 'Pending' ? new Date(c.startDate).toLocaleDateString('en-GB') : 'Pending Approval';
+                document.getElementById('jobTitle').textContent = c.jobTitle || 'Pending Approval';
+                document.getElementById('department').textContent = c.department || 'Pending Approval';
+                document.getElementById('salary').textContent = c.salary > 0 ? Number(c.salary).toLocaleString() : 'Pending Approval';
+                document.getElementById('paymentMethod').textContent = c.paymentMethod || 'Pending';
+                document.getElementById('noticePeriod').textContent = c.noticePeriod || '30 Days';
+                
+                document.getElementById('empNameSign').textContent = c.employeeName || 'Not Provided';
+                document.getElementById('empIdSign').textContent = c.nationalId || 'Not Provided';
+                document.getElementById('employerSignDate').textContent = new Date().toLocaleDateString('en-GB');
+                
+                if (c.signature && c.signature.startsWith('data:image')) {
+                    const sigImg = document.getElementById('contractSignatureImage');
+                    sigImg.src = c.signature;
+                    sigImg.classList.remove('hidden');
+                    document.getElementById('signPlaceholder').classList.add('hidden');
+                    document.getElementById('employeeSignDate').textContent = new Date().toLocaleDateString('en-GB');
+                    
+                    const btn = document.getElementById('signBtn');
+                    btn.textContent = "Contract Signed";
+                    btn.disabled = true;
+                    btn.classList.replace('bg-green-600', 'bg-slate-400');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function openSignModal() {
+            if (!contractToken) return alert("This is a demo view. Please use the link from your email to sign.");
+            document.getElementById('signModal').classList.remove('hidden');
+            setTimeout(resizeCanvas, 100);
+        }
+
+        function closeSignModal() {
+            document.getElementById('signModal').classList.add('hidden');
+        }
+
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        const penHint = document.getElementById('penHint');
+        let isDrawing = false;
+        let hasSigned = false;
+
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * ratio;
+            canvas.height = rect.height * ratio;
+            ctx.scale(ratio, ratio);
+            ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.strokeStyle = '#101E38';
+        }
+
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            let clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        function startDrawing(e) { e.preventDefault(); isDrawing = true; hasSigned = true; penHint.style.display = 'none'; const { x, y } = getCoordinates(e); ctx.beginPath(); ctx.moveTo(x, y); }
+        function draw(e) { if (!isDrawing) return; e.preventDefault(); const { x, y } = getCoordinates(e); ctx.lineTo(x, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y); }
+        function stopDrawing(e) { if (e) e.preventDefault(); isDrawing = false; ctx.beginPath(); }
+        function clearSignature() { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSigned = false; penHint.style.display = 'block'; }
+
+        canvas.addEventListener('mousedown', startDrawing); canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing); canvas.addEventListener('mouseout', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, { passive: false }); canvas.addEventListener('touchmove', draw, { passive: false }); canvas.addEventListener('touchend', stopDrawing, { passive: false });
+
+        async function submitSignature() {
+            if (!hasSigned) return alert("Please draw your signature first.");
+            const btn = document.getElementById('confirmSignBtn');
+            btn.textContent = "Saving..."; btn.disabled = true;
+            const signatureDataUrl = canvas.toDataURL('image/png');
+
+            try {
+                const res = await fetch(`${API_URL}/contracts/${contractToken}/sign`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ signatureDataUrl })
+                });
+                
+                if (res.ok) {
+                    alert("Signature recorded! Waiting for HR to execute.");
+                    window.location.reload(); 
+                } else {
+                    const err = await res.json();
+                    alert("Error: " + err.error);
+                    btn.textContent = "Confirm & Sign"; btn.disabled = false;
+                }
+            } catch (err) {
+                alert("Network error."); btn.textContent = "Confirm & Sign"; btn.disabled = false;
+            }
+        }
+
+        loadContract();
+    </script>
+</body>
+</html>
