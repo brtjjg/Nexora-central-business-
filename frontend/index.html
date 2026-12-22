@@ -1438,26 +1438,73 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .promo-art { min-height: 140px; flex-basis: 46%; }
         }
 
-        @media (max-width: 860px) {
-            .split-layout {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
+        
+@media (max-width: 860px) {
 
-            .split-head p { max-width: none; }
+    .split-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
 
-            .service-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
+    .split-head p {
+        max-width: none;
+    }
 
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
 
-            .footer-services-col {
-                grid-column: 1 / -1;
-            }
-        }
+    .service-row {
+        min-width: 0;
+    }
+
+    .service-name {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .footer-services-col {
+        grid-column: 1 / -1;
+    }
+
+    .footer-services-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 20px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-services-col {
+        grid-column: auto;
+    }
+
+    .footer-services-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .service-row {
+        width: 100%;
+    }
+}
+
 
         @media (max-width: 720px) {
             .google-wrap {
@@ -2942,23 +2989,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
         </section>
 
-        <footer class="site-footer" id="contact">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col footer-services-col">
-                    <h4>Our Services</h4>
-                    <div class="footer-services-list">
-                        <button type="button" data-coming-soon="Web Development">Web Development</button>
-                        <button type="button" data-coming-soon="AI Solutions">AI Solutions</button>
-                        <button type="button" data-coming-soon="Business Automation">Business Automation</button>
-                        <button type="button" data-coming-soon="Education Technology">Education Technology</button>
-                        <button type="button" data-coming-soon="Digital Commerce">Digital Commerce</button>
-                        <button type="button" data-coming-soon="Creative Production">Creative Production</button>
-                        <button type="button" data-coming-soon="Software Development">Software Development</button>
-                        <button type="button" data-coming-soon="Professional Services">Professional Services</button>
-                        <button type="button" data-coming-soon="Database Systems">Database Systems</button>
-                    </div>
+        
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-col footer-services-col">
+                <h4>Our Services</h4>
+
+                <div class="footer-services-list">
+
+                    <a href="divisions/area-web-development.html">
+                        Web Development
+                    </a>
+
+                    <a href="divisions/area-ai-solutions.html">
+                        AI Solutions
+                    </a>
+
+                    <a href="divisions/area-business-automation.html">
+                        Business Automation
+                    </a>
+
+                    <a href="divisions/area-education-technology.html">
+                        Education Technology
+                    </a>
+
+                    <a href="divisions/area-digital-commerce.html">
+                        Digital Commerce
+                    </a>
+
+                    <a href="divisions/area-creative-production.html">
+                        Creative Production
+                    </a>
+
+                    <a href="divisions/area-software-development.html">
+                        Software Development
+                    </a>
+
+                    <a href="divisions/area-professional-services.html">
+                        Professional Services
+                    </a>
+
+                    <button type="button"
+                            data-coming-soon="Database Systems">
+                        Database Systems
+                    </button>
+
                 </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
 
                 <div class="footer-col">
                     <h4>Our Platforms</h4>
