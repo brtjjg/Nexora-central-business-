@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Professional Services at Nexora Central Business, including business consultancy, digital support, technical guidance and professional assistance.">
+  <meta name="theme-color" content="#101E38">
+  <title>Professional Services | Nexora Central Business</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101e38;
+      --blue: #153e75;
+      --cyan: #22c7e8;
+      --ink: #17243a;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --soft: #f1f5f9;
+      --line: #e2e8f0;
+      --shadow: 0 18px 50px rgba(16, 30, 56, .10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      font-size: 17px;
+      letter-spacing: -.06em;
+    }
+    .brand-name { font-size: 15px; line-height: 1.2; }
+    .brand-name small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a {
+      color: #42516a;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: #087eaa; }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--blue);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .nav-cta:hover, .button:hover {
+      transform: translateY(-2px);
+      background: #0d6392;
+      box-shadow: 0 10px 24px rgba(21,62,117,.18);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 104px 0 92px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(34,199,232,.22), transparent 28%),
+        radial-gradient(circle at 10% 90%, rgba(49,112,190,.28), transparent 32%),
+        linear-gradient(125deg, #0c1830 0%, #153e75 62%, #075d7e 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -160px;
+      bottom: -260px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: #a8f0ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 2px;
+      background: var(--cyan);
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero p {
+      max-width: 670px;
+      margin: 24px 0 30px;
+      color: #d7e5f5;
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button-light { color: var(--navy); background: #fff; }
+    .button-light:hover { color: var(--navy); background: #e9f8fc; }
+    .button-outline {
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.42);
+    }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+
+    .intro { padding: 82px 0 54px; }
+    .section-heading { max-width: 760px; margin-bottom: 34px; }
+    .kicker {
+      color: #087eaa;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 10px 0 13px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -.045em;
+    }
+    .section-heading p, .body-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .intro-panel {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .intro-panel h3 { margin: 0 0 12px; color: var(--navy); font-size: 21px; }
+    .intro-panel p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .principle-panel {
+      padding: 30px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(145deg, var(--navy), var(--blue));
+    }
+    .principle-panel .mini-label {
+      color: #8deaff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .principle-panel h3 { margin: 12px 0; font-size: 25px; line-height: 1.25; }
+    .principle-panel p { margin: 0; color: #d5e2f2; font-size: 14px; }
+
+    .services { padding: 70px 0 84px; background: var(--soft); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      padding: 25px;
+      border: 1px solid #e4eaf1;
+      border-radius: 17px;
+      background: #fff;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #a9ddea;
+      box-shadow: 0 15px 34px rgba(16,30,56,.08);
+    }
+    .service-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: 13px;
+      color: #087eaa;
+      background: #e8f8fc;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .service-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 17px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .service-card ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      margin: 17px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .service-card li {
+      position: relative;
+      padding-left: 15px;
+      color: #43516a;
+      font-size: 12px;
+    }
+    .service-card li::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a6c8;
+    }
+
+    .approach { padding: 82px 0; }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .step {
+      padding: 23px 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .step-number {
+      color: #0796b9;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .step h3 { margin: 10px 0 7px; color: var(--navy); font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .standards { padding: 70px 0; background: #f7fafc; }
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .standard {
+      padding: 23px;
+      border-radius: 15px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .standard h3 { margin: 0 0 7px; color: var(--navy); font-size: 15px; }
+    .standard p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .cta-section { padding: 78px 0; }
+    .cta-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 42px;
+      border-radius: 22px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(34,199,232,.25), transparent 30%),
+        linear-gradient(120deg, var(--navy), var(--blue));
+    }
+    .cta-box h2 { max-width: 620px; margin: 0 0 10px; color: #fff; font-size: clamp(25px, 4vw, 34px); }
+    .cta-box p { max-width: 620px; margin: 0; color: #d5e2f2; font-size: 14px; }
+
+    footer { padding: 30px 0; color: #c6d2e1; background: #0b162b; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand { color: #fff; font-size: 14px; font-weight: 800; }
+    .footer-note { margin-top: 5px; color: #8fa1b8; font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #c6d2e1; font-size: 12px; }
+    .footer-links a:hover { color: #8deaff; }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .hero { padding: 78px 0 70px; }
+      .service-grid, .standards-grid { grid-template-columns: 1fr; }
+      .service-card ul { grid-template-columns: 1fr; }
+      .approach-grid { grid-template-columns: 1fr 1fr; }
+      .intro, .approach { padding: 60px 0; }
+      .services, .standards { padding: 58px 0; }
+      .cta-box { padding: 28px 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html" aria-label="Nexora Central Business home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">Nexora Central Business<small>Innovating today. Empowering tomorrow.</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="business-areas.html">Business Areas</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+
+      <a class="nav-cta" href="../contact.html">Contact Us <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">Nexora Central Business · Business Division</div>
+        <h1>Professional Services</h1>
+        <p>
+          Practical expertise, business guidance and dependable professional support
+          to help individuals and organisations work with greater clarity, confidence
+          and efficiency.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-light" href="../contact.html">Discuss a Service <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="business-areas.html">Explore Our Divisions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">What we do</span>
+          <h2>Professional support for real business needs.</h2>
+          <p>
+            We help clients understand challenges, organise their work and make
+            informed progress through practical guidance and service support.
+          </p>
+        </div>
+
+        <div class="intro-grid">
+          <article class="intro-panel">
+            <h3>About the division</h3>
+            <p>
+              The Professional Services Division provides specialised business,
+              technical, administrative and digital support to individuals,
+              entrepreneurs, organisations and institutions. It brings together
+              advisory and implementation-oriented services for clients who need
+              professional assistance with their operations and digital activities.
+            </p>
+            <p>
+              Every engagement begins by understanding the client's needs, the
+              intended outcome and the scope of work. Based on that assessment,
+              Nexora can recommend an appropriate service, explain the process and
+              agree on the deliverables before work begins.
+            </p>
+            <p>
+              Services are delivered within the division's capabilities and
+              applicable legal and professional requirements. Where a matter
+              requires a licensed specialist, the client should engage an
+              appropriately qualified professional.
+            </p>
+          </article>
+
+          <aside class="principle-panel">
+            <span class="mini-label">Our objective</span>
+            <h3>Helping people and organisations move forward with confidence.</h3>
+            <p>
+              We aim to make professional support understandable, organised and
+              useful, with clear communication, defined responsibilities and
+              practical outcomes.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Our service areas</span>
+          <h2>How we can support you</h2>
+          <p>
+            The division covers a range of professional support areas. The exact
+            scope, timeline and deliverables are agreed with the client before a
+            service begins.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">01</div>
+            <h3>Business and Technology Consultancy</h3>
+            <p>Guidance to help clients assess business needs and identify suitable digital or operational approaches.</p>
+            <ul>
+              <li>Business needs assessment</li>
+              <li>Technology recommendations</li>
+              <li>Digital transformation guidance</li>
+              <li>Operational improvement advice</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">02</div>
+            <h3>Digital Setup and Support</h3>
+            <p>Assistance with establishing, organising and using digital tools and business platforms.</p>
+            <ul>
+              <li>Digital platform setup</li>
+              <li>Website and software guidance</li>
+              <li>Account and system assistance</li>
+              <li>Technical troubleshooting</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">03</div>
+            <h3>Business Documentation</h3>
+            <p>Support in preparing clear business and administrative documents based on information supplied by the client.</p>
+            <ul>
+              <li>Business profiles</li>
+              <li>Letters and formal documents</li>
+              <li>Reports and presentations</li>
+              <li>Document formatting</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">04</div>
+            <h3>Professional Career Support</h3>
+            <p>Practical assistance for individuals preparing professional materials and organising their job search.</p>
+            <ul>
+              <li>CV and résumé preparation</li>
+              <li>Cover letter assistance</li>
+              <li>Professional profile development</li>
+              <li>Job application guidance</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">05</div>
+            <h3>Digital Administrative Assistance</h3>
+            <p>Support with selected digital administrative tasks that help clients keep information organised.</p>
+            <ul>
+              <li>Digital record organisation</li>
+              <li>Online form assistance</li>
+              <li>Information preparation</li>
+              <li>Administrative workflow support</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">06</div>
+            <h3>Project Planning and Implementation Support</h3>
+            <p>Assistance in structuring projects, defining activities and coordinating practical implementation steps.</p>
+            <ul>
+              <li>Project planning support</li>
+              <li>Task and milestone definition</li>
+              <li>Progress documentation</li>
+              <li>Implementation coordination</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">07</div>
+            <h3>Training and Capacity Development</h3>
+            <p>Learning and guidance activities designed to strengthen practical digital and professional skills.</p>
+            <ul>
+              <li>Digital skills orientation</li>
+              <li>Software use guidance</li>
+              <li>Workplace technology training</li>
+              <li>Professional development support</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">08</div>
+            <h3>Organisational Technology Support</h3>
+            <p>Support for organisations seeking to improve how their teams use and manage technology.</p>
+            <ul>
+              <li>System-use guidance</li>
+              <li>Workflow documentation</li>
+              <li>Basic technology reviews</li>
+              <li>Support process improvement</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Our working approach</span>
+          <h2>A clear process from enquiry to delivery.</h2>
+          <p>
+            We use a structured approach so clients understand what is being
+            provided, what information is required and what to expect.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+          <article class="step">
+            <span class="step-number">STEP 01</span>
+            <h3>Understand</h3>
+            <p>We receive the enquiry and clarify the client's needs and desired outcome.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">STEP 02</span>
+            <h3>Define</h3>
+            <p>We establish the service scope, required information, timeline and deliverables.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">STEP 03</span>
+            <h3>Deliver</h3>
+            <p>Work proceeds according to the agreed scope, with communication where needed.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">STEP 04</span>
+            <h3>Review</h3>
+            <p>The completed work is reviewed against the agreed requirements and handed over.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="standards">
+      <div class="container">
+        <div class="section-heading">
+          <span class="kicker">Our service standards</span>
+          <h2>Professionalism in every engagement.</h2>
+          <p>
+            We aim to build trust through responsible service delivery and clear
+            expectations.
+          </p>
+        </div>
+
+        <div class="standards-grid">
+          <article class="standard">
+            <h3>Clear communication</h3>
+            <p>Clients should receive understandable information about the service, process and expected outcome.</p>
+          </article>
+          <article class="standard">
+            <h3>Confidential handling</h3>
+            <p>Information supplied by clients should be handled responsibly and in line with applicable privacy requirements.</p>
+          </article>
+          <article class="standard">
+            <h3>Defined scope</h3>
+            <p>Work, fees and deliverables should be agreed before a service is undertaken.</p>
+          </article>
+          <article class="standard">
+            <h3>Responsible practice</h3>
+            <p>Services are provided within our competence and applicable legal and professional boundaries.</p>
+          </article>
+          <article class="standard">
+            <h3>Quality and care</h3>
+            <p>We seek to provide accurate, useful and carefully prepared work that addresses the agreed requirements.</p>
+          </article>
+          <article class="standard">
+            <h3>Client-focused delivery</h3>
+            <p>We consider each client's objectives and communicate when requirements or circumstances change.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Looking for professional support?</h2>
+            <p>
+              Tell us what you need help with. Our team can review your enquiry,
+              clarify the requirements and guide you towards an appropriate service.
+            </p>
+          </div>
+          <a class="button button-light" href="../contact.html">Contact Nexora <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Nexora Central Business</div>
+        <div class="footer-note">Innovating Today. Empowering Tomorrow.</div>
+        <div class="footer-note">© <span id="current-year">2026</span> Nexora Central Business. All rights reserved.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="business-areas.html">Business Areas</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
