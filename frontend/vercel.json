@@ -1,0 +1,36 @@
+{
+  "rewrites": [
+    {
+      "source": "/web-development.html",
+      "destination": "/divisions/web-development.html"
+    },
+    {
+      "source": "/ai-solutions.html",
+      "destination": "/divisions/ai-solutions.html"
+    },
+    {
+      "source": "/business-automation.html",
+      "destination": "/divisions/business-automation.html"
+    },
+    {
+      "source": "/education-technology.html",
+      "destination": "/divisions/education-technology.html"
+    },
+    {
+      "source": "/digital-commerce.html",
+      "destination": "/divisions/digital-commerce.html"
+    },
+    {
+      "source": "/creative-production.html",
+      "destination": "/divisions/creative-production.html"
+    },
+    {
+      "source": "/software-development.html",
+      "destination": "/divisions/software-development.html"
+    },
+    {
+      "source": "/professional-services.html",
+      "destination": "/divisions/professional-services.html"
+    }
+  ]
+}
