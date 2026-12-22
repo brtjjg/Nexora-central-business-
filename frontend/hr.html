@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Central | HR Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { navy: '#101E38', bg: '#F3F6FA', blue: '#2563EB', green: '#159B68', amber: '#D97706', red: '#DC2626', purple: '#7C3AED' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        aside::-webkit-scrollbar { width: 5px; }
+        aside::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-active { background-color: rgba(37, 99, 235, 0.2) !important; color: #60A5FA !important; border-right: 4px solid #2563EB; font-weight: 600; }
+        .canvas-container { position: relative; border: 2px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; overflow: hidden; cursor: crosshair; }
+        #hrSignaturePad { width: 100%; height: 150px; touch-action: none; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.open { display: flex; }
+        @media print { body { height:auto; overflow:visible; } main { overflow:visible; position:static; } body * { visibility:hidden; } .view.active .print-area, .view.active .print-area * { visibility:visible; } .view.active .print-area { position:absolute; left:0; top:0; width:100%; border:0; } .no-print { display:none !important; } }
+    </style>
+</head>
+<body class="bg-bg font-sans text-slate-800 flex h-screen overflow-hidden">
+
+    <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <aside id="sidebar" class="w-64 bg-navy text-white flex flex-col h-full shadow-lg z-30 fixed md:static transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <div class="h-16 flex items-center justify-between px-6 border-b border-slate-700">
+            <span class="text-xl font-bold tracking-widest"><img src="assets/images/nexora-logo.png" alt="Nexora" class="inline h-8 mr-1" onerror="this.remove()">NEXORA <span class="text-xs font-normal text-slate-400">HR</span></span>
+            <button class="md:hidden text-slate-400 hover:text-white" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4 text-sm">
+            <nav class="space-y-1" id="sidebarNav">
+                <a href="#" onclick="switchView('overview', this)" class="nav-active flex items-center px-6 py-3 transition"><span class="mr-3">📊</span> Dashboard</a>
+                <a href="#" onclick="switchView('employees', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">👥</span> Employee Directory</a>
+                <a href="#" onclick="switchView('onboarding', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🚀</span> HR Approvals</a>
+                <a href="#" onclick="switchView('contracts', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📝</span> Pending Signatures</a>
+                <a href="#" onclick="switchView('leave', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🌴</span> Leave Requests</a>
+                <a href="#" onclick="switchView('attendance', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">⏱️</span> Attendance</a>
+                <a href="#" onclick="switchView('payroll', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">💰</span> Payroll</a>
+                <a href="#" onclick="switchView('support', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🛟</span> Support Tickets</a>
+                <a href="#" onclick="switchView('announcements', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📢</span> Announcements</a>
+                <a href="#" onclick="switchView('audit', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📋</span> Audit Logs</a>
+            <a href="#" onclick="switchView('contact', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">✉️</span> Contact Messages</a>
+<a href="#" onclick="switchView('application', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">📄</span> Job Applications</a>
+<a href="#" onclick="switchView('partnership', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">🤝</span> Partnerships</a>
+<a href="#" onclick="switchView('jobs', this)" class="flex items-center px-6 py-3 text-slate-300 hover:bg-white/5 hover:text-white transition"><span class="mr-3">💼</span> Job Vacancies</a>
+</nav>
+        </div>
+        <div class="p-4 border-t border-slate-700">
+            <button onclick="logout()" class="w-full bg-slate-800 hover:bg-red-600 text-white py-2 rounded-lg transition text-sm font-medium">Log Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative w-full">
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-4 md:px-8 z-10 border-b border-slate-200">
+            <div class="flex items-center gap-4 w-full md:w-1/2">
+                <button class="md:hidden text-navy text-2xl" onclick="toggleSidebar()">☰</button>
+                <h1 class="text-lg md:text-xl font-semibold text-navy" id="pageTitle">HR Overview</h1>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="document.querySelector('[onclick*=\'contact\']').click()" class="relative text-xl" title="New contact messages">🔔<span id="bellCount" class="hidden absolute -top-1 -right-2 bg-red-600 text-white text-xs rounded-full px-1.5"></span></button>
+                <button onclick="loadAll()" class="text-slate-400 hover:text-blue transition" title="Refresh">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </button>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-600 transition flex items-center gap-1 text-sm font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+                <div class="flex items-center gap-3 pl-3 border-l border-slate-200">
+                    <div class="text-right hidden sm:block"><p class="text-sm font-semibold text-navy" id="userName">Loading...</p><p class="text-xs text-slate-500" id="userRole">HR</p></div>
+                    <div class="w-10 h-10 bg-blue text-white rounded-full flex items-center justify-center font-bold" id="userInitial">H</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+
+            <!-- OVERVIEW -->
+            <div id="view-overview" class="view active">
+                <h2 class="text-2xl font-bold text-navy mb-6">HR Overview</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="kpiGrid"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200"><h3 class="font-semibold text-navy mb-4">Workforce by Department</h3><canvas id="deptChart" height="150"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200"><h3 class="font-semibold text-navy mb-4">Recent Activity</h3><div id="recentActivity" class="text-sm text-slate-500">No recent activity.</div></div>
+                </div>
+            </div>
+
+            <!-- EMPLOYEES -->
+            <div id="view-employees" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Employee Directory</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4 font-medium">Name</th><th class="p-4 font-medium">Email</th><th class="p-4 font-medium">Status</th></tr></thead>
+                        <tbody id="allEmployeesTableBody"><tr><td colspan="3" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- HR APPROVALS (existing flow) -->
+            <div id="view-onboarding" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Onboarding Approvals</h2>
+                    <button onclick="loadAll()" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Refresh</button>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4 font-medium">Name</th><th class="p-4 font-medium">Email</th><th class="p-4 font-medium">Status</th><th class="p-4 font-medium">Action</th></tr></thead>
+                        <tbody id="pendingTableBody"><tr><td colspan="4" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CONTRACTS (existing flow with HR signature) -->
+            <div id="view-contracts" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Pending Contract Signatures</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200"><th class="p-4 font-medium">Employee</th><th class="p-4 font-medium">Status</th><th class="p-4 font-medium">Action</th></tr></thead>
+                        <tbody id="contractsTableBody"><tr><td colspan="3" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- LEAVE REQUESTS -->
+            <div id="view-leave" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Leave Requests</h2>
+                <div id="leaveList" class="space-y-3"><div class="bg-white p-5 rounded-xl border text-slate-500">Loading...</div></div>
+            </div>
+
+            <!-- ATTENDANCE -->
+            <div id="view-attendance" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Attendance Records</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b border-slate-200"><th class="p-3">Employee</th><th class="p-3">Date</th><th class="p-3">Clock In</th><th class="p-3">Clock Out</th><th class="p-3">Status</th></tr></thead>
+                        <tbody id="attendanceTableBody"><tr><td colspan="5" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAYROLL -->
+            <div id="view-payroll" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Payroll Records</h2>
+                <div id="payrollList" class="space-y-3"><div class="bg-white p-5 rounded-xl border text-slate-500">Loading...</div></div>
+            </div>
+
+            <!-- SUPPORT TICKETS -->
+            <div id="view-support" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Support Tickets</h2>
+                <div id="supportList" class="space-y-3"><div class="bg-white p-5 rounded-xl border text-slate-500">Loading...</div></div>
+            </div>
+
+            <!-- ANNOUNCEMENTS -->
+            <div id="view-announcements" class="view">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-navy">Announcements</h2>
+                    <button onclick="openModal('announcementModal')" class="bg-blue text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">+ New Announcement</button>
+                </div>
+                <div id="announcementsList" class="space-y-3"><div class="bg-white p-5 rounded-xl border text-slate-500">Loading...</div></div>
+            </div>
+
+            <!-- AUDIT LOGS -->
+            <div id="view-contact" class="view"><div id="list-contact" class="space-y-3"></div></div>
+<div id="view-application" class="view"><div id="list-application" class="space-y-3"></div></div>
+<div id="view-partnership" class="view"><div id="list-partnership" class="space-y-3"></div></div>
+<div id="view-jobs" class="view"><form id="jobForm" onsubmit="saveJob(event)" class="bg-white rounded-xl shadow-sm p-4 grid md:grid-cols-2 gap-3 mb-4"><input name="reference" placeholder="Reference, e.g. NX-TECH-003" class="border rounded-lg p-2" required><input name="title" placeholder="Job title" class="border rounded-lg p-2" required><select name="department" class="border rounded-lg p-2"><option>Technology</option><option>Finance</option><option>Human Resources</option><option>Business Development</option><option>Operations</option><option>Creative and Communications</option></select><input name="location" placeholder="Location" class="border rounded-lg p-2" required><select name="employmentType" class="border rounded-lg p-2"><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option><option>Temporary</option></select><select name="arrangement" class="border rounded-lg p-2"><option>On-site</option><option>Hybrid</option><option>Remote</option></select><select name="status" class="border rounded-lg p-2"><option>Open</option><option>Closed</option><option>Draft</option></select><input name="deadline" type="date" class="border rounded-lg p-2"><textarea name="description" placeholder="Job overview" rows="3" class="border rounded-lg p-2 md:col-span-2"></textarea><textarea name="responsibilities" placeholder="Responsibilities, one per line" rows="3" class="border rounded-lg p-2 md:col-span-2"></textarea><textarea name="qualifications" placeholder="Qualifications, one per line" rows="3" class="border rounded-lg p-2 md:col-span-2"></textarea><label class="flex items-center gap-2 text-sm md:col-span-2"><input type="checkbox" name="notify"> Email newsletter subscribers about this job (Open jobs only)</label><button class="bg-blue text-white rounded-lg py-2 md:col-span-2">Save vacancy</button></form><div id="list-jobs" class="space-y-2"></div></div>
+<div id="view-audit" class="view">
+                <h2 class="text-2xl font-bold text-navy mb-6">Audit Logs</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead><tr class="bg-slate-50 text-slate-500 border-b"><th class="p-3">Action</th><th class="p-3">Entity</th><th class="p-3">Details</th><th class="p-3">Time</th></tr></thead>
+                        <tbody id="auditTableBody"><tr><td colspan="4" class="p-4 text-center text-slate-500">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    <footer class="bg-white border-t border-slate-200 text-center text-xs text-slate-500 py-3 px-4"><b class="text-navy">Nexora Central Business</b> | Innovating Today. Empowering Tomorrow.</footer>
+    </main>
+
+    <!-- HR SIGNATURE MODAL (existing) -->
+    <div id="hrSignModal" class="modal">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6">
+            <h3 class="text-xl font-bold text-navy mb-2">Authorize Contract Execution</h3>
+            <p class="text-sm text-slate-500 mb-4">Sign below to finalize the contract and generate the PDF.</p>
+            <div class="mb-4"><label class="block text-sm font-medium mb-1">Your Name</label><input type="text" id="hrSignerName" class="w-full border rounded-lg p-2" placeholder="e.g., Jane Doe"></div>
+            <div class="canvas-container"><canvas id="hrSignaturePad"></canvas></div>
+            <div class="flex justify-between items-center mt-4">
+                <button type="button" onclick="clearHRSignature()" class="text-sm text-slate-500 hover:text-red-500">Clear</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeHRModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+                    <button type="button" onclick="executeContract()" id="confirmHRBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold">Execute Contract</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANNOUNCEMENT MODAL -->
+    <div id="announcementModal" class="modal">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-xl font-bold text-navy mb-4">New Announcement</h3>
+            <form onsubmit="createAnnouncement(event)" class="space-y-3">
+                <div><label class="block text-sm font-medium mb-1">Title</label><input id="aTitle" required class="w-full border rounded-lg p-2"></div>
+                <div><label class="block text-sm font-medium mb-1">Content</label><textarea id="aContent" rows="4" required class="w-full border rounded-lg p-2"></textarea></div>
+                <div><label class="block text-sm font-medium mb-1">Department</label><input id="aDepartment" class="w-full border rounded-lg p-2" placeholder="All"></div>
+                <div class="flex justify-end gap-3">
+                    <button type="button" onclick="closeModal('announcementModal')" class="px-4 py-2">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue text-white rounded-lg">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://nexora-central-business.onrender.com/api';
+        let currentUser = null;
+        let allEmployees = [];
+        let currentContractId = null;
+        let cachedLeaves = [];
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('mobileOverlay').classList.toggle('hidden'); }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-GB') : '—'; }
+        function fmtTime(t) { return t ? new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'; }
+
+        function switchView(viewId, el) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const t = document.getElementById('view-' + viewId);
+            if (t) t.classList.add('active');
+            document.querySelectorAll('#sidebarNav a').forEach(a => { a.classList.remove('nav-active'); a.classList.add('text-slate-300'); });
+            if (el) { el.classList.remove('text-slate-300'); el.classList.add('nav-active'); document.getElementById('pageTitle').textContent = el.innerText.trim(); }
+            if (window.innerWidth < 768) toggleSidebar();
+            loadSectionData(viewId);
+        }
+
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+        async function api(path, options) {
+            const r = await fetch(API_URL + path, { credentials: 'include', ...options });
+            if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'HTTP ' + r.status);
+            return r.json();
+        }
+        const sendJson = (method, body) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const subs = {};
+        const kinds = { contact: ['Contact Messages', 'Enquiries from your website visitors', '✉️'], application: ['Job Applications', 'Candidates who applied online', '📄'], partnership: ['Partnerships', 'Proposals from organisations', '🤝'] };
+        const longKeys = ['message', 'description', 'benefits', 'contribution', 'coverLetterText', 'education', 'experience', 'references'];
+        const label = k => esc(k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase()));
+        const who = i => esc(i.data.fullName || i.data.email);
+        const badge = s => `<span class="px-3 py-1 rounded-full text-xs font-semibold ${{ new: 'bg-green-100 text-green-700', reviewed: 'bg-amber-100 text-amber-700', replied: 'bg-blue-100 text-blue-700' }[s] || 'bg-slate-100'}">${esc(s[0].toUpperCase() + s.slice(1))}</span>`;
+        const card = (i, type) => `<button onclick="showSub('${type}',${i.id})" class="w-full flex items-center gap-3 text-left bg-white border border-slate-200 rounded-xl p-4 hover:border-blue">
+            <span class="text-2xl">${kinds[type][2]}</span><span class="flex-1 min-w-0"><b class="block text-navy">${who(i)}</b><span class="block text-xs text-slate-500 break-words">${esc(i.reference)}, ${fmtDate(i.created_at)}</span></span>${badge(i.status)}</button>`;
+        const banner = type => `<div class="rounded-2xl p-5 text-white flex items-center gap-4" style="background:linear-gradient(120deg,#101E38,#1D4ED8)"><span class="text-3xl">${kinds[type][2]}</span><div><h2 class="text-xl font-bold">${kinds[type][0]}</h2><p class="text-sm text-blue-100">${kinds[type][1]}</p></div></div>`;
+        const actionBtn = (text, action, extra = 'bg-white border border-slate-200 text-navy') => `<button onclick="${action}" class="px-4 py-2 rounded-lg text-sm font-semibold ${extra}">${text}</button>`;
+
+        async function loadSubmissions(type, openId) {
+            const box = document.getElementById('list-' + type);
+            try {
+                subs[type] = (await api('/hr/submissions/' + type)).items;
+                if (type === 'contact') updateBell();
+                if (openId) return showSub(type, openId);
+                box.innerHTML = banner(type) + (subs[type].map(i => card(i, type)).join('') || '<p class="text-slate-500">No submissions yet.</p>');
+            } catch (e) { box.textContent = 'Could not load: ' + e.message; }
+        }
+        function updateBell() {
+            const n = (subs.contact || []).filter(i => i.status === 'new').length, el = document.getElementById('bellCount');
+            el.textContent = n; el.classList.toggle('hidden', !n);
+        }
+        function showSub(type, id) {
+            const i = subs[type].find(x => x.id === id);
+            if (!i) return loadSubmissions(type);
+            const entries = Object.entries(i.data).filter(([k, v]) => k !== 'privacy' && v);
+            const isLong = k => longKeys.includes(k);
+            const others = subs[type].filter(x => x.id !== id).slice(0, 4);
+            document.getElementById('list-' + type).innerHTML = banner(type) + `
+            <div class="print-area bg-white rounded-2xl border border-slate-200 p-4 md:p-6 space-y-4">
+                <div class="flex justify-between gap-2 no-print">${actionBtn('← Back', `loadSubmissions('${type}')`)}${i.status === 'new' ? actionBtn('✓ Mark as read', `markReviewed(${id},'${type}')`, 'bg-green-100 text-green-700') : ''}</div>
+                <div class="flex flex-wrap items-center gap-3 bg-blue-50 rounded-xl p-4"><span class="w-12 h-12 rounded-full bg-blue text-white flex items-center justify-center text-xl font-bold">${who(i)[0]}</span>
+                    <div class="flex-1 min-w-0"><h3 class="font-bold text-navy text-lg">${who(i)}</h3><a class="text-blue text-sm break-all" href="mailto:${esc(i.data.email)}">${esc(i.data.email)}</a></div>
+                    <span class="text-sm text-slate-500">${new Date(i.created_at).toLocaleString('en-GB')}</span>${badge(i.status)}</div>
+                <dl class="grid sm:grid-cols-2 gap-3 text-sm">${entries.filter(([k]) => !isLong(k)).map(([k, v]) => `<div class="break-words"><dt class="font-semibold text-navy">${label(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt class="font-semibold text-navy">Reference</dt><dd>${esc(i.reference)}</dd></div></dl>
+                ${entries.filter(([k]) => isLong(k)).map(([k, v]) => `<section class="border border-slate-200 rounded-xl overflow-hidden"><h4 class="bg-blue-50 px-4 py-2 font-semibold text-navy">${label(k)}</h4><p class="p-4 whitespace-pre-wrap break-words">${esc(v)}</p></section>`).join('')}
+                ${i.file_name ? `<a class="text-blue underline text-sm break-all" href="${API_URL}/hr/files/${id}">Download ${esc(i.file_name)}</a>` : ''}
+                <div class="flex flex-wrap gap-2 no-print">${actionBtn('↩ Reply', "document.getElementById('replyForm').classList.toggle('hidden')", 'bg-blue text-white')}${actionBtn('➤ Forward', `forwardSub('${type}',${id})`)}${actionBtn('🗑 Delete', `deleteSub('${type}',${id})`, 'bg-white border border-red-200 text-red-600')}${actionBtn('🖨 Print', 'window.print()')}</div>
+                <form id="replyForm" onsubmit="sendReply(event,${id},'${type}')" class="hidden space-y-2 no-print">
+                    <input name="subject" required value="Your submission ${esc(i.reference)}" class="w-full border rounded-lg p-2 text-sm">
+                    <textarea name="message" required rows="5" placeholder="Write your reply" class="w-full border rounded-lg p-2 text-sm"></textarea>
+                    <button class="bg-blue text-white px-4 py-2 rounded-lg text-sm">Send email</button></form>
+            </div>${others.length ? `<h3 class="font-bold text-navy pt-2">Other submissions</h3>` + others.map(x => card(x, type)).join('') : ''}`;
+            document.getElementById('list-' + type).scrollIntoView();
+        }
+        function forwardSub(type, id) {
+            const i = subs[type].find(x => x.id === id);
+            const body = Object.entries(i.data).map(([k, v]) => k + ': ' + v).join('\n').slice(0, 1500);
+            location.href = `mailto:?subject=${encodeURIComponent('Fwd: ' + i.reference)}&body=${encodeURIComponent(body)}`;
+        }
+        async function deleteSub(type, id) {
+            if (!confirm('Delete this submission permanently?')) return;
+            try { await api('/hr/submissions/' + id, { method: 'DELETE' }); loadSubmissions(type); }
+            catch (e) { alert(e.message); }
+        }
+        async function markReviewed(id, type) {
+            try { await api('/hr/submissions/' + id, sendJson('PATCH', { status: 'reviewed' })); loadSubmissions(type, id); }
+            catch (e) { alert(e.message); }
+        }
+        async function sendReply(e, id, type) {
+            e.preventDefault();
+            const form = e.target, button = form.querySelector('button');
+            button.disabled = true;
+            try {
+                await api('/hr/submissions/' + id + '/reply', sendJson('POST', Object.fromEntries(new FormData(form))));
+                alert('Email sent'); loadSubmissions(type, id);
+            } catch (err) { alert(err.message); button.disabled = false; }
+        }
+        let jobs = [];
+        async function loadJobs() {
+            const box = document.getElementById('list-jobs');
+            try {
+                jobs = (await api('/hr/vacancies')).vacancies;
+                box.innerHTML = jobs.map((v, n) => `<button onclick="editJob(${n})" class="block w-full text-left bg-white rounded-lg shadow-sm p-3">${esc(v.reference)}: ${esc(v.title)} (${esc(v.status)})</button>`).join('');
+            } catch (e) { box.textContent = 'Could not load: ' + e.message; }
+        }
+        function editJob(n) {
+            for (const el of document.getElementById('jobForm').elements) {
+                if (el.type === 'checkbox') el.checked = false;
+                else if (el.name) el.value = [].concat(jobs[n][el.name] ?? '').join('\n');
+            }
+        }
+        async function saveJob(e) {
+            e.preventDefault();
+            const form = e.target, v = Object.fromEntries(new FormData(form));
+            for (const k of ['responsibilities', 'qualifications']) v[k] = v[k].split('\n').map(x => x.trim()).filter(Boolean);
+            try {
+                const r = await api('/hr/vacancies', sendJson('POST', v));
+                if (r.warning) alert(r.warning);
+                else if ('notifying' in r) alert(`Saved. Emailing ${r.notifying} subscribers.` + (r.left ? ` ${r.left} not included because of the daily limit.` : ''));
+                form.reset(); loadJobs();
+            }
+            catch (err) { alert(err.message); }
+        }
+
+        async function loadSectionData(section) {
+            try {
+                if (['contact','application','partnership'].includes(section)) return loadSubmissions(section);
+                if (section === 'jobs') return loadJobs();
+                if (section === 'leave') return loadLeaves();
+                if (section === 'attendance') return loadAttendance();
+                if (section === 'payroll') return loadPayroll();
+                if (section === 'support') return loadSupport();
+                if (section === 'announcements') return loadAnnouncements();
+                if (section === 'audit') return loadAudit();
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadAll() {
+            try {
+                const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Not logged in');
+                const data = await res.json();
+                currentUser = data.user;
+
+                document.getElementById('userName').textContent = currentUser.email;
+                document.getElementById('userRole').textContent = currentUser.role;
+                document.getElementById('userInitial').textContent = currentUser.email[0].toUpperCase();
+
+                await fetchEmployees();
+                await loadAnalytics();
+                api('/hr/submissions/contact').then(d => { subs.contact = d.items; updateBell(); }).catch(() => {});
+            } catch (err) { window.location.href = 'index.html'; }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const r = await fetch(`${API_URL}/admin/analytics/overview`, { credentials: 'include' }).then(x => x.json()).catch(() => ({}));
+                const taskStats = await fetch(`${API_URL}/admin/tasks`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ tasks: [] }));
+
+                const kpis = [
+                    { label: 'Total Employees', value: r.activeEmployees || 0, color: 'border-blue' },
+                    { label: 'Pending Approvals', value: allEmployees.filter(e => e.status === 'pending_approval').length, color: 'border-amber' },
+                    { label: 'Pending Leaves', value: r.pendingLeaves || 0, color: 'border-purple' },
+                    { label: 'Open Tickets', value: r.openTickets || 0, color: 'border-red' }
+                ];
+                document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 ${k.color}">
+                        <p class="text-sm text-slate-500 font-medium mb-1">${k.label}</p>
+                        <h3 class="text-3xl font-bold text-navy">${k.value}</h3>
+                    </div>
+                `).join('');
+
+                // Dept chart (approximate)
+                new Chart(document.getElementById('deptChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: { labels: ['Technology','Finance','HR','Operations'], datasets: [{ data: [45,20,15,20], backgroundColor: ['#7C3AED','#159B68','#DC2626','#2563EB'], borderWidth: 0 }] },
+                    options: { responsive: true, cutout: '70%', plugins: { legend: { position: 'bottom' } } }
+                });
+
+                // Recent activity from tasks
+                const t = taskStats.tasks || [];
+                document.getElementById('recentActivity').innerHTML = t.length === 0
+                    ? 'No recent activity.'
+                    : t.slice(0, 5).map(x => `<div class="mb-2"><strong>${x.title}</strong><br><span class="text-xs text-slate-500">${x.status} · ${fmtDate(x.created_at)}</span></div>`).join('');
+
+            } catch (e) { console.error(e); }
+        }
+
+        async function fetchEmployees() {
+            try {
+                const res = await fetch(`${API_URL}/employees`, { credentials: 'include' });
+                if (!res.ok) throw new Error('Failed to fetch employees');
+                const data = await res.json();
+                allEmployees = data.employees || [];
+                renderPendingTable();
+                renderContractsTable();
+                renderAllEmployeesTable();
+            } catch (err) { console.error(err); }
+        }
+
+        function renderPendingTable() {
+            const tbody = document.getElementById('pendingTableBody');
+            const pendingEmps = allEmployees.filter(e => e.status === 'pending_approval');
+            if (pendingEmps.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">No employees awaiting approval.</td></tr>`; return; }
+            tbody.innerHTML = pendingEmps.map(emp => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                    <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                    <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold bg-amber-100 text-amber-700">PENDING</span></td>
+                    <td class="p-4"><button onclick="approveEmployee('${emp.id}')" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">Approve</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderContractsTable() {
+            const signedEmps = allEmployees.filter(e => e.contract_status === 'employee_signed');
+            const tbody = document.getElementById('contractsTableBody');
+            if (signedEmps.length === 0) { tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No contracts awaiting execution. (Employee must sign first).</td></tr>`; return; }
+            tbody.innerHTML = signedEmps.map(emp => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                    <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold bg-blue-100 text-blue-700">EMPLOYEE SIGNED</span></td>
+                    <td class="p-4"><button onclick="openHRModal('${emp.id}')" class="bg-green text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-700">Sign & Execute</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAllEmployeesTable() {
+            const tbody = document.getElementById('allEmployeesTableBody');
+            if (allEmployees.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-500">No employees found.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = allEmployees.map(emp => `
+                <tr class="border-b border-slate-100 hover:bg-slate-50">
+                    <td class="p-4 font-medium text-navy">${emp.full_name}</td>
+                    <td class="p-4 text-sm text-slate-600">${emp.email}</td>
+                    <td class="p-4"><span class="px-2 py-1 rounded text-xs font-semibold ${emp.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}">${(emp.status || '').toUpperCase()}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        async function approveEmployee(id) {
+            if (!confirm("Approve this employee? This will activate their account and send them an email.")) return;
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Approving..."; btn.disabled = true;
+            try {
+                const res = await fetch(`${API_URL}/employees/${id}/approve`, { method: 'POST', credentials: 'include' });
+                const data = await res.json();
+                if (res.ok) { alert(data.message || "Approved!"); fetchEmployees(); }
+                else { alert("Failed: " + (data.error || 'Unknown')); btn.innerText = originalText; btn.disabled = false; }
+            } catch (err) { alert("Network error."); btn.innerText = originalText; btn.disabled = false; }
+        }
+
+        // ============ HR SIGNATURE MODAL (existing) ============
+        const hrCanvas = document.getElementById('hrSignaturePad');
+        const hrCtx = hrCanvas.getContext('2d');
+        let hrDrawing = false, hrHasSigned = false;
+
+        function openHRModal(id) {
+            currentContractId = id;
+            openModal('hrSignModal');
+            setTimeout(initHRCanvas, 100);
+        }
+        function closeHRModal() { closeModal('hrSignModal'); clearHRSignature(); }
+
+        function initHRCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            const rect = hrCanvas.getBoundingClientRect();
+            hrCanvas.width = rect.width * ratio; hrCanvas.height = rect.height * ratio;
+            hrCtx.scale(ratio, ratio); hrCtx.lineWidth = 3; hrCtx.lineCap = 'round'; hrCtx.strokeStyle = '#142B4A';
+        }
+        function getHRCoords(e) {
+            const rect = hrCanvas.getBoundingClientRect();
+            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            let clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+        hrCanvas.addEventListener('mousedown', (e) => { hrDrawing = true; hrHasSigned = true; const {x,y} = getHRCoords(e); hrCtx.beginPath(); hrCtx.moveTo(x,y); });
+        hrCanvas.addEventListener('mousemove', (e) => { if(!hrDrawing) return; const {x,y} = getHRCoords(e); hrCtx.lineTo(x,y); hrCtx.stroke(); hrCtx.beginPath(); hrCtx.moveTo(x,y); });
+        hrCanvas.addEventListener('mouseup', () => hrDrawing = false);
+        hrCanvas.addEventListener('mouseout', () => hrDrawing = false);
+        hrCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); hrDrawing = true; hrHasSigned = true; const {x,y} = getHRCoords(e); hrCtx.beginPath(); hrCtx.moveTo(x,y); }, { passive: false });
+        hrCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); if(!hrDrawing) return; const {x,y} = getHRCoords(e); hrCtx.lineTo(x,y); hrCtx.stroke(); hrCtx.beginPath(); hrCtx.moveTo(x,y); }, { passive: false });
+        hrCanvas.addEventListener('touchend', (e) => { e.preventDefault(); hrDrawing = false; }, { passive: false });
+
+        function clearHRSignature() { hrCtx.clearRect(0, 0, hrCanvas.width, hrCanvas.height); hrHasSigned = false; }
+
+        async function executeContract() {
+            const hrName = document.getElementById('hrSignerName').value;
+            if (!hrName) return alert("Enter your name.");
+            if (!hrHasSigned) return alert("Please draw your signature.");
+            const btn = document.getElementById('confirmHRBtn');
+            btn.textContent = "Processing..."; btn.disabled = true;
+            const hrSignatureDataUrl = hrCanvas.toDataURL('image/png');
+            try {
+                const res = await fetch(`${API_URL}/contracts/${currentContractId}/execute`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    body: JSON.stringify({ hrSignatureDataUrl, hrName })
+                });
+                if (res.ok) { alert("Contract executed! Final PDF generated and emailed."); closeHRModal(); fetchEmployees(); }
+                else { const err = await res.json(); alert("Error: " + (err.error || "Unknown")); btn.textContent = "Execute Contract"; btn.disabled = false; }
+            } catch (err) { alert("Network error."); btn.textContent = "Execute Contract"; btn.disabled = false; }
+        }
+
+        // ============ LEAVE REQUESTS ============
+        async function loadLeaves() {
+            const r = await fetch(`${API_URL}/admin/leave`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ leaves: [] }));
+            cachedLeaves = r.leaves || [];
+            const box = document.getElementById('leaveList');
+            if (cachedLeaves.length === 0) {
+                box.innerHTML = '<div class="bg-white p-5 rounded-xl border text-slate-500">No leave requests yet.</div>';
+                return;
+            }
+            box.innerHTML = cachedLeaves.map(l => `
+                <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-navy text-sm">${l.leave_type} · ${fmtDate(l.start_date)} → ${fmtDate(l.end_date)}</h4>
+                        <p class="text-xs text-slate-500">${l.reason || ''}</p>
+                    </div>
+                    <div class="flex gap-2 items-center">
+                        <span class="px-2 py-0.5 text-xs font-semibold rounded ${l.status === 'approved' ? 'bg-green-100 text-green-700' : l.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${l.status}</span>
+                        ${l.status === 'pending' ? `
+                            <button onclick="reviewLeave('${l.id}','approved')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Approve</button>
+                            <button onclick="reviewLeave('${l.id}','rejected')" class="bg-red-500 text-white px-3 py-1 rounded text-xs">Reject</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function reviewLeave(id, status) {
+            try {
+                await fetch(`${API_URL}/admin/leave/${id}`, {
+                    method: 'PATCH', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    body: JSON.stringify({ status })
+                });
+                loadLeaves();
+            } catch (e) { alert('Failed to update leave.'); }
+        }
+
+        // ============ ATTENDANCE ============
+        async function loadAttendance() {
+            const r = await fetch(`${API_URL}/admin/attendance`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ attendance: [] }));
+            const tbody = document.getElementById('attendanceTableBody');
+            if ((r.attendance || []).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-500">No attendance records yet.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = r.attendance.slice(0, 100).map(a => `
+                <tr class="border-b hover:bg-slate-50">
+                    <td class="p-3 font-medium text-navy">${a.employee_id?.substring(0, 8) || '—'}</td>
+                    <td class="p-3 text-sm">${fmtDate(a.work_date)}</td>
+                    <td class="p-3 text-sm">${fmtTime(a.clock_in)}</td>
+                    <td class="p-3 text-sm">${fmtTime(a.clock_out)}</td>
+                    <td class="p-3 text-sm"><span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded">${a.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // ============ PAYROLL ============
+        async function loadPayroll() {
+            const r = await fetch(`${API_URL}/admin/payroll`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ payroll: [] }));
+            const box = document.getElementById('payrollList');
+            if ((r.payroll || []).length === 0) {
+                box.innerHTML = '<div class="bg-white p-5 rounded-xl border text-slate-500">No payroll records yet. Finance generates payroll records.</div>';
+                return;
+            }
+            box.innerHTML = r.payroll.map(p => `
+                <div class="bg-white p-4 rounded-xl shadow-sm border flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-navy text-sm">${p.month}</h4>
+                        <p class="text-xs text-slate-500">Employee ${p.employee_id?.substring(0, 8)}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-navy">KES ${Number(p.net_salary || 0).toLocaleString()}</p>
+                        <p class="text-xs text-slate-500">${p.status}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ SUPPORT TICKETS ============
+        async function loadSupport() {
+            const r = await fetch(`${API_URL}/admin/support`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ tickets: [] }));
+            const box = document.getElementById('supportList');
+            if ((r.tickets || []).length === 0) {
+                box.innerHTML = '<div class="bg-white p-5 rounded-xl border text-slate-500">No support tickets yet.</div>';
+                return;
+            }
+            box.innerHTML = r.tickets.map(t => `
+                <div class="bg-white p-4 rounded-xl shadow-sm border">
+                    <div class="flex justify-between items-start mb-2">
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">${t.ticket_ref} · ${t.subject}</h4>
+                            <p class="text-xs text-slate-500">${t.category}</p>
+                        </div>
+                        <span class="px-2 py-0.5 text-xs font-semibold rounded ${t.status === 'open' ? 'bg-amber-100 text-amber-700' : t.status === 'resolved' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700'}">${t.status}</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-3">${t.description}</p>
+                    <div class="flex gap-2">
+                        ${t.status === 'open' ? `
+                            <button onclick="updateTicket('${t.id}','in_progress')" class="bg-blue-600 text-white px-3 py-1 rounded text-xs">In Progress</button>
+                            <button onclick="updateTicket('${t.id}','resolved')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Resolve</button>
+                        ` : ''}
+                        ${t.status === 'in_progress' ? `
+                            <button onclick="updateTicket('${t.id}','resolved')" class="bg-green-600 text-white px-3 py-1 rounded text-xs">Resolve</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function updateTicket(id, status) {
+            await fetch(`${API_URL}/admin/support/${id}`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                body: JSON.stringify({ status })
+            });
+            loadSupport();
+        }
+
+        // ============ ANNOUNCEMENTS ============
+        async function loadAnnouncements() {
+            const r = await fetch(`${API_URL}/admin/announcements`, { credentials: 'include' }).then(x => x.json()).catch(() => ({ announcements: [] }));
+            const box = document.getElementById('announcementsList');
+            if ((r.announcements || []).length === 0) {
+                box.innerHTML = '<div class="bg-white p-5 rounded-xl border text-slate-500">No announcements yet.</div>';
+                return;
+            }
+            box.innerHTML = r.announcements.map(a => `
+                <div class="bg-white p-5 rounded-xl shadow-sm border">
+                    <h4 class="font-bold text-navy">${a.title}</h4>
+                    <p class="text-sm text-slate-600 mt-1">${a.content}</p>
+                    <p class="text-xs text-slate-400 mt-2">${fmtDate(a.created_at)} · ${a.department || 'All'}</p>
+                </div>
+            `).join('');
+        }
+
+        async function createAnnouncement(e) {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_URL}/admin/announcements`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
+                    body: JSON.stringify({ title: aTitle.value, content: aContent.value, department: aDepartment.value || 'All' })
+                });
+                if (res.ok) {
+                    alert('Announcement published!');
+                    closeModal('announcementModal');
+                    e.target.reset();
+                    loadAnnouncements();
+                } else { alert('Failed to publish.'); }
+            } catch (err) { alert('Network error.'); }
+        }
+
+        // ============ AUDIT LOGS ============
+        async function loadAudit() {
+            const res = await fetch(`${API_URL}/admin/audit-logs`, { credentials: 'include' });
+            const tbody = document.getElementById('auditTableBody');
+            if (!res.ok) {
+                tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-500">You do not have permission to view audit logs (CEO / Director access required).</td></tr>';
+                return;
+            }
+            const r = await res.json();
+            if ((r.logs || []).length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-500">No audit logs.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = r.logs.slice(0, 100).map(l => `
+                <tr class="border-b hover:bg-slate-50">
+                    <td class="p-3 text-xs font-medium">${l.action}</td>
+                    <td class="p-3 text-xs">${l.entity_type || '—'}</td>
+                    <td class="p-3 text-xs text-slate-500">${JSON.stringify(l.details || {}).substring(0, 50)}</td>
+                    <td class="p-3 text-xs text-slate-400">${fmtDate(l.created_at)}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function logout() {
+            try { await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' }); } catch (e) {}
+            window.location.href = 'index.html';
+        }
+
+        loadAll();
+    </script>
+</body>
+</html>
