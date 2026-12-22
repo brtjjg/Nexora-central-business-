@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partnerships | Nexora Central Business</title>
+<meta name="description" content="Partner with Nexora Central Business — strategic, technology, educational, commercial, innovation and community partnerships.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101E38;--navy-2:#0B162A;--blue:#153E75;--blue-2:#1D4F93;
+  --cyan:#22D3EE;--cyan-soft:#67E8F9;--bg:#F1F5F9;--card:#FFFFFF;
+  --text:#0F172A;--text-2:#334155;--muted:#64748B;
+  --border:rgba(15,23,42,.09);
+  --shadow-sm:0 6px 20px rgba(16,30,56,.06);
+  --shadow-md:0 16px 40px rgba(16,30,56,.10);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:100%;max-width:1160px;margin:0 auto;padding:0 1.25rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+.site-header{position:sticky;top:0;z-index:100;background:rgba(16,30,56,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{color:#fff;font-weight:800;letter-spacing:1.4px;font-size:1.05rem}
+.brand-sub{color:#9DB4D6;font-size:.5rem;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;margin-top:2px}
+.primary-nav{display:flex;align-items:center;gap:1.2rem}
+.primary-nav a{color:#CBD5E1;font-size:.84rem;font-weight:500;padding:.45rem 0;position:relative;white-space:nowrap}
+.primary-nav a:hover{color:#fff;text-decoration:none}
+.primary-nav a.active{color:#fff}
+.primary-nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),#4F8FF7)}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:1.2rem;cursor:pointer;place-items:center}
+
+.page-hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden}
+.page-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 260px at 85% 18%,rgba(34,211,238,.24),transparent 70%);pointer-events:none}
+.page-hero .container{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--cyan-soft);margin-bottom:.7rem}
+.page-hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;font-weight:800;margin-bottom:.8rem}
+.page-hero p{color:#C7D5EA;max-width:780px;font-size:.97rem;margin-bottom:.65rem}
+.page-hero p:last-child{margin-bottom:0}
+
+main{flex:1;padding:2rem 0 3.5rem}
+.section{margin-bottom:2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm)}
+.section-title{font-size:1.45rem;font-weight:800;color:var(--navy);margin-bottom:.4rem}
+.section-lead{color:var(--muted);margin-bottom:1.4rem;max-width:840px}
+.list{margin:.6rem 0 1rem 1.25rem;color:var(--text-2);font-size:.92rem}
+.list li{margin-bottom:.45rem}
+.note{font-size:.82rem;color:var(--muted);margin-top:1rem}
+
+.opp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.opp-card{border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.25rem;background:#F8FAFC}
+.opp-card h3{font-size:1rem;color:var(--navy);margin-bottom:.4rem}
+.opp-card p,.opp-card li{font-size:.88rem;color:var(--text-2)}
+.opp-card ul{margin:.45rem 0 0 1.15rem}
+.opp-card ul li{margin-bottom:.3rem}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.why-card{border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.2rem;background:#fff;box-shadow:var(--shadow-sm)}
+.why-card h3{font-size:.96rem;color:var(--navy);margin-bottom:.35rem}
+.why-card p{font-size:.86rem;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;counter-reset:step}
+.step{position:relative;border:1px solid var(--border);border-radius:14px;background:#F8FAFC;padding:1rem 1.1rem 1rem 3.4rem}
+.step::before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1.05rem;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.step h4{font-size:.92rem;color:var(--navy);margin-bottom:.2rem}
+.step p{font-size:.84rem;color:var(--muted)}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:600;color:var(--navy)}
+.field .hint{font-size:.74rem;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:.72rem .85rem;font:inherit;font-size:.9rem;color:var(--text);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(34,211,238,.26);outline-offset:0}
+.field textarea{resize:vertical;min-height:110px}
+.req{color:#DC2626}
+.checkbox-row{display:flex;gap:.6rem;align-items:flex-start;font-size:.84rem;color:var(--text-2);font-weight:400}
+.checkbox-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s;text-decoration:none;font-family:inherit}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;box-shadow:0 10px 24px rgba(21,62,117,.28)}
+.btn-primary:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-outline{background:#fff;border:1px solid var(--blue);color:var(--blue)}
+.btn-sm{padding:.6rem 1rem;font-size:.8rem}
+.form-status{margin-top:1.2rem}
+.status-box{border-radius:14px;padding:1rem 1.15rem;font-size:.9rem}
+.status-box h3{font-size:1rem;margin-bottom:.35rem}
+.status-box p{margin-bottom:.4rem}
+.status-box p:last-child{margin-bottom:0}
+.status-box.success{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+.status-box.error{background:#FEF2F2;border:1px solid #FECACA;color:#7F1D1D}
+.status-box.info{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A}
+.ref-line{margin-top:.5rem;font-size:.95rem}
+
+.terms-list{margin:.4rem 0 0 1.25rem;color:var(--text-2);font-size:.9rem}
+.terms-list li{margin-bottom:.55rem}
+
+.faq{display:grid;gap:.75rem}
+.faq details{background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:0 1rem}
+.faq summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:700;color:var(--navy);font-size:.93rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:1.2rem;font-weight:800;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 1rem;color:var(--muted);font-size:.88rem;margin:0}
+
+.site-footer{background:var(--navy);color:#9DB4D6;border-top:3px solid var(--cyan);padding:2.6rem 0 0;margin-top:auto}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem;padding-bottom:2rem}
+.footer-col h4{color:#fff;font-size:.82rem;font-weight:700;letter-spacing:.4px;margin-bottom:.9rem}
+.footer-links{list-style:none;display:grid;gap:.45rem}
+.footer-links a,.footer-links span{color:#B8C7DE;font-size:.8rem}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.footer-about p{color:#9DB4D6;font-size:.82rem;line-height:1.7;max-width:340px;margin-top:.9rem}
+.brand-footer .brand-name{font-size:.98rem}
+.brand-footer .brand-sub{font-size:.46rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#8FA3C4}
+
+@media(max-width:960px){
+  .opp-grid,.form-grid,.steps,.why-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .menu-toggle{display:grid}
+  .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(16,30,56,.995);border-bottom:1px solid rgba(255,255,255,.1);padding:.6rem 1.25rem 1rem;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+  .primary-nav.open{display:flex}
+  .primary-nav a{padding:.8rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem}
+  .primary-nav a.active::after{display:none}
+}
+@media(max-width:640px){
+  .card{padding:1.3rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+  .page-hero{padding:2.4rem 0 2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Nexora Central Business Home">
+      <span class="brand-mark">N</span>
+      <span class="brand-text"><span class="brand-name">NEXORA</span><span class="brand-sub">Central Business</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="active" href="partnerships.html" aria-current="page">Partnerships</a>
+      <a href="careers.html">Careers</a>
+      <a href="index.html#platforms">Other Platforms</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Partnerships</span>
+    <h1>Let's Build the Future Together.</h1>
+    <p>Nexora Central Business recognises the importance of strategic cooperation in creating sustainable business opportunities, advancing innovation and delivering meaningful results.</p>
+    <p>We welcome discussions with businesses, institutions, technology organisations, entrepreneurs, professionals, investors and other potential collaborators who share an interest in responsible development and mutual growth.</p>
+    <p>Our partnership approach is based on professionalism, transparency, shared objectives, accountability and measurable outcomes.</p>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+
+    <!-- Partnership opportunities -->
+    <section class="section card" id="opportunities">
+      <h2 class="section-title">Partnership opportunities</h2>
+      <p class="section-lead">Nexora is open to different forms of cooperation, depending on the objectives, capabilities and needs of each party.</p>
+      <div class="opp-grid">
+
+        <div class="opp-card">
+          <h3>A. Strategic business partnerships</h3>
+          <p>Long-term relationships designed to support business development, organisational growth and shared objectives.</p>
+        </div>
+
+        <div class="opp-card">
+          <h3>B. Technology partnerships</h3>
+          <p>Collaboration involving:</p>
+          <ul>
+            <li>Software development.</li>
+            <li>Digital infrastructure.</li>
+            <li>Artificial intelligence.</li>
+            <li>Business automation.</li>
+            <li>Cybersecurity.</li>
+            <li>Technology research.</li>
+            <li>Digital transformation.</li>
+          </ul>
+        </div>
+
+        <div class="opp-card">
+          <h3>C. Educational and institutional partnerships</h3>
+          <p>Cooperation with educational institutions, professional organisations, training centres, research institutions and other relevant bodies.</p>
+        </div>
+
+        <div class="opp-card">
+          <h3>D. Commercial partnerships</h3>
+          <p>Potential cooperation involving:</p>
+          <ul>
+            <li>Business services.</li>
+            <li>Product distribution.</li>
+            <li>Supplier relationships.</li>
+            <li>Joint ventures.</li>
+            <li>Market development.</li>
+            <li>Commercial projects.</li>
+          </ul>
+        </div>
+
+        <div class="opp-card">
+          <h3>E. Innovation and research partnerships</h3>
+          <p>Opportunities to research, develop and test innovative ideas, products, technologies and business solutions.</p>
+        </div>
+
+        <div class="opp-card">
+          <h3>F. Community and development partnerships</h3>
+          <p>Cooperation on initiatives that support professional development, knowledge sharing, entrepreneurship and community advancement.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Why partner -->
+    <section class="section card" id="why-partner">
+      <h2 class="section-title">Why partner with Nexora?</h2>
+      <p class="section-lead">Our organisational commitments to every potential partner.</p>
+      <div class="why-grid">
+        <div class="why-card"><h3>Innovation</h3><p>We encourage creative thinking and practical solutions.</p></div>
+        <div class="why-card"><h3>Professionalism</h3><p>We value responsible business relationships and clear communication.</p></div>
+        <div class="why-card"><h3>Collaboration</h3><p>We recognise the value of combining different capabilities and experiences.</p></div>
+        <div class="why-card"><h3>Transparency</h3><p>We aim to establish clear expectations, responsibilities and agreements.</p></div>
+        <div class="why-card"><h3>Sustainable growth</h3><p>We seek partnerships that can produce lasting value.</p></div>
+        <div class="why-card"><h3>Accountability</h3><p>We believe commitments should be supported by measurable responsibilities and appropriate oversight.</p></div>
+      </div>
+      <p class="note">These are Nexora's organisational commitments, not claims of already-established partnerships or achievements.</p>
+    </section>
+
+    <!-- Partnership process -->
+    <section class="section card" id="process">
+      <h2 class="section-title">Partnership process</h2>
+      <p class="section-lead">How a partnership proposal moves through review and implementation.</p>
+      <div class="steps">
+        <div class="step"><h4>Discover</h4><p>An organisation reviews Nexora's business profile and partnership interests.</p></div>
+        <div class="step"><h4>Submit</h4><p>The interested party submits a partnership proposal.</p></div>
+        <div class="step"><h4>Acknowledgement</h4><p>Nexora confirms receipt.</p></div>
+        <div class="step"><h4>Assessment</h4><p>The relevant department reviews the proposal.</p></div>
+        <div class="step"><h4>Discussion</h4><p>Potential partners discuss the objectives and requirements.</p></div>
+        <div class="step"><h4>Due diligence</h4><p>Relevant information, legal considerations and risks are assessed.</p></div>
+        <div class="step"><h4>Approval</h4><p>Authorised Nexora representatives make a decision.</p></div>
+        <div class="step"><h4>Agreement</h4><p>The parties prepare and approve the relevant written agreement.</p></div>
+        <div class="step"><h4>Implementation</h4><p>The approved partnership begins.</p></div>
+        <div class="step"><h4>Monitoring</h4><p>Progress and responsibilities are reviewed.</p></div>
+      </div>
+    </section>
+
+    <!-- Partnership application -->
+    <section class="section card" id="application">
+      <h2 class="section-title">Submit a partnership proposal</h2>
+      <p class="section-lead">Complete the form below. A unique proposal reference will be generated after successful submission.</p>
+      <form id="partnershipForm">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="fullName">Applicant's full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Official email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="telephone">Telephone</label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="organisation">Organisation name <span class="req">*</span></label>
+            <input id="organisation" name="organisation" type="text" autocomplete="organization" required>
+          </div>
+
+          <div class="field">
+            <label for="orgType">Organisation type <span class="req">*</span></label>
+            <select id="orgType" name="orgType" required>
+              <option value="">Select type</option>
+              <option>Business</option>
+              <option>Educational Institution</option>
+              <option>Technology Organisation</option>
+              <option>Government / Public Institution</option>
+              <option>Non-profit Organisation</option>
+              <option>Individual Professional</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="position">Position held <span class="req">*</span></label>
+            <input id="position" name="position" type="text" autocomplete="organization-title" required>
+          </div>
+
+          <div class="field">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" placeholder="https://">
+          </div>
+
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <input id="country" name="country" type="text" autocomplete="country-name" required>
+          </div>
+
+          <div class="field full">
+            <label for="category">Partnership category <span class="req">*</span></label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option>Strategic business partnerships</option>
+              <option>Technology partnerships</option>
+              <option>Educational and institutional partnerships</option>
+              <option>Commercial partnerships</option>
+              <option>Innovation and research partnerships</option>
+              <option>Community and development partnerships</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="proposalTitle">Proposal title <span class="req">*</span></label>
+            <input id="proposalTitle" name="proposalTitle" type="text" required>
+          </div>
+
+          <div class="field full">
+            <label for="description">Proposal description <span class="req">*</span></label>
+            <textarea id="description" name="description" rows="6" required placeholder="Describe the proposed partnership, its scope, objectives and how the parties would work together."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="benefits">Expected benefits <span class="req">*</span></label>
+            <textarea id="benefits" name="benefits" rows="4" required placeholder="What value or outcomes are expected from the proposed cooperation?"></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="contribution">Proposed contribution <span class="req">*</span></label>
+            <textarea id="contribution" name="contribution" rows="4" required placeholder="What the applicant or organisation proposes to contribute."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="documents">Supporting documents (optional)</label>
+            <input id="documents" name="documents" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg">
+            <span class="hint">Where supported. Attach only documents relevant to the proposal.</span>
+          </div>
+
+          <div class="field full">
+            <label class="checkbox-row" for="privacy">
+              <input id="privacy" name="privacy" type="checkbox" required>
+              <span>I confirm that the information provided is accurate to the best of my knowledge, and I acknowledge the <a href="privacy-policy.html">Privacy Policy</a> and the partnership terms above. <span class="req">*</span></span>
+            </label>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit Partnership Proposal</button>
+          </div>
+        </div>
+        <div class="form-status" id="formStatus" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Partnership terms -->
+    <section class="section card" id="terms">
+      <h2 class="section-title">Partnership terms</h2>
+      <p class="section-lead">Please read the following notices carefully before submitting a proposal.</p>
+      <ul class="terms-list">
+        <li>Submission does not guarantee approval.</li>
+        <li>Nexora may request additional information.</li>
+        <li>Both parties must complete appropriate due diligence.</li>
+        <li>Confidential information must be handled under agreed confidentiality requirements.</li>
+        <li>Financial obligations must be documented.</li>
+        <li>Intellectual property ownership must be established.</li>
+        <li>No partnership becomes binding merely because a proposal was submitted.</li>
+        <li>Formal cooperation requires the necessary authorised approvals and agreements.</li>
+      </ul>
+    </section>
+
+    <!-- Partnership FAQs -->
+    <section class="section card" id="faq">
+      <h2 class="section-title">Partnership FAQs</h2>
+      <p class="section-lead">Common questions about partnership proposals and evaluation.</p>
+      <div class="faq">
+        <details>
+          <summary>Who can apply for a partnership?</summary>
+          <p>Businesses, institutions, technology organisations, entrepreneurs, professionals, investors and other potential collaborators may submit a partnership proposal through the form on this page.</p>
+        </details>
+        <details>
+          <summary>Does Nexora accept international proposals?</summary>
+          <p>Yes. Nexora welcomes proposals from organisations in different countries. International proposals are reviewed through the same process as local proposals.</p>
+        </details>
+        <details>
+          <summary>Can an individual submit a proposal?</summary>
+          <p>Yes. An individual professional may submit a proposal, provided the required information is supplied and the proposal falls within an applicable partnership category.</p>
+        </details>
+        <details>
+          <summary>How long does evaluation take?</summary>
+          <p>Evaluation periods depend on the nature, completeness and complexity of each proposal. Nexora does not publish fixed timelines until an operational service standard is established.</p>
+        </details>
+        <details>
+          <summary>Can I submit supporting documents?</summary>
+          <p>Yes. Where supported, relevant supporting documents may be attached to the proposal form. Please attach only files relevant to the proposal.</p>
+        </details>
+        <details>
+          <summary>Does submitting a proposal guarantee approval?</summary>
+          <p>No. Submission does not guarantee approval. Each proposal is reviewed and may require discussion, due diligence and authorised approval before any partnership is agreed.</p>
+        </details>
+        <details>
+          <summary>How will Nexora communicate its decision?</summary>
+          <p>Nexora will communicate with the contact details provided in the proposal once a decision or next step is available.</p>
+        </details>
+        <details>
+          <summary>Can existing partners propose additional projects?</summary>
+          <p>Yes. Existing partners may submit additional proposals for consideration, following the same process described on this page.</p>
+        </details>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col footer-about">
+      <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">N</span>
+        <span class="brand-text"><span class="brand-name">NEXORA</span><span class="brand-sub">Central Business</span></span>
+      </a>
+      <p>Nexora Central Business is an emerging, innovation-driven business organization committed to developing technology, advancing entrepreneurship, creating opportunities, and delivering solutions for the modern business environment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:contact@nexoracentralbusiness.com">contact@nexoracentralbusiness.com</a></li>
+        <li><a href="mailto:partnerships@nexoracentralbusiness.com">partnerships@nexoracentralbusiness.com</a></li>
+        <li><a href="contact.html">Contact form</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Website Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="index.html#platforms">Other Platforms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal &amp; Help</h4>
+      <ul class="footer-links">
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+        <li><a href="guide.html">Account Guide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Nexora Central Business. All rights reserved.</span>
+    <span>Innovating Today. Empowering Tomorrow.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Mobile navigation ---------- */
+  var navToggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('primaryNav');
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+      });
+    });
+  }
+
+  /* ---------- Partnership form ---------- */
+  var API_URL = 'https://nexora-central-business.onrender.com/api';
+  var ENDPOINT = API_URL + '/partnerships';
+  var FALLBACK_EMAIL = 'partnerships@nexoracentralbusiness.com';
+
+  var form = document.getElementById('partnershipForm');
+  var statusBox = document.getElementById('formStatus');
+  var submitBtn = document.getElementById('submitBtn');
+  if (!form || !statusBox || !submitBtn) return;
+
+  function makeReference(prefix) {
+    var d = new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'NX-' + prefix + '-' + y + m + day + '-' + rand;
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusBox.innerHTML = '<div class="status-box info" role="status">Submitting your partnership proposal...</div>';
+
+    var fd = new FormData(form);
+
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        body: fd,
+        credentials: 'include'
+      });
+
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      var ref = makeReference('PRT');
+      statusBox.innerHTML =
+        '<div class="status-box success" role="status">' +
+          '<h3>Proposal submitted successfully</h3>' +
+          '<p>Thank you for submitting your partnership proposal to Nexora Central Business. Your proposal has been received. Please retain your proposal reference number for future communication.</p>' +
+          '<p class="ref-line">Proposal reference: <strong>' + ref + '</strong></p>' +
+        '</div>';
+      form.reset();
+    } catch (err) {
+      var subject = encodeURIComponent('Partnership proposal: ' + (fd.get('proposalTitle') || ''));
+      var lines = [
+        'Applicant: ' + (fd.get('fullName') || ''),
+        'Email: ' + (fd.get('email') || ''),
+        'Telephone: ' + (fd.get('telephone') || ''),
+        'Organisation: ' + (fd.get('organisation') || ''),
+        'Organisation type: ' + (fd.get('orgType') || ''),
+        'Position: ' + (fd.get('position') || ''),
+        'Website: ' + (fd.get('website') || ''),
+        'Country: ' + (fd.get('country') || ''),
+        'Category: ' + (fd.get('category') || ''),
+        'Proposal title: ' + (fd.get('proposalTitle') || ''),
+        '',
+        'Description:',
+        (fd.get('description') || ''),
+        '',
+        'Expected benefits:',
+        (fd.get('benefits') || ''),
+        '',
+        'Proposed contribution:',
+        (fd.get('contribution') || '')
+      ];
+      var mailto = 'mailto:' + FALLBACK_EMAIL + '?subject=' + subject + '&body=' + encodeURIComponent(lines.join('\n'));
+      mailto = mailto.replace(/&/g, '&amp;');
+      statusBox.innerHTML =
+        '<div class="status-box error" role="alert">' +
+          '<h3>Online submission is currently unavailable</h3>' +
+          '<p>We could not complete the online submission. Your details remain in the form. Please try again, or send your proposal using your email application.</p>' +
+          '<p><a class="btn btn-outline btn-sm" href="' + mailto + '">Send via Email</a></p>' +
+        '</div>';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+})();
+</script>
+</body>
+</html>
