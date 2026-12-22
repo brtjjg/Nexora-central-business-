@@ -1,0 +1,279 @@
+[
+ {
+  "title": "Software Developer",
+  "department": "Technology",
+  "reference": "NX-TECH-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Full-time",
+  "arrangement": "On-site",
+  "status": "Open",
+  "positions": 2,
+  "description": "The Software Developer will participate in designing, developing, maintaining and improving Nexora's software applications, internal systems and digital platforms.",
+  "responsibilities": [
+   "Develop and maintain web applications.",
+   "Build backend services and APIs.",
+   "Manage database integrations.",
+   "Identify and resolve technical issues.",
+   "Maintain software documentation.",
+   "Collaborate with other departments."
+  ],
+  "qualifications": [
+   "Relevant software development knowledge.",
+   "Understanding of programming languages.",
+   "Database management knowledge.",
+   "Problem-solving abilities."
+  ],
+  "experience": "Relevant software development experience, with evidence of projects or contributions to production software.",
+  "skills": [
+   "Web development",
+   "API design",
+   "Database management",
+   "Version control",
+   "Documentation",
+   "Collaboration"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-30",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-TECH-001."
+ },
+ {
+  "title": "Accountant",
+  "department": "Finance",
+  "reference": "NX-FIN-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Full-time",
+  "arrangement": "Hybrid",
+  "status": "Open",
+  "positions": 1,
+  "description": "The Accountant will support Nexora's financial operations, including bookkeeping, reconciliation, reporting and compliance with applicable financial standards.",
+  "responsibilities": [
+   "Maintain accurate financial records and ledgers.",
+   "Prepare reconciliations and financial reports.",
+   "Support budgeting and financial planning.",
+   "Ensure compliance with internal financial policies.",
+   "Assist with audits and financial reviews."
+  ],
+  "qualifications": [
+   "Degree or diploma in Accounting, Finance, or related field.",
+   "Familiarity with accounting software and standards.",
+   "Strong attention to detail and numerical accuracy.",
+   "Knowledge of tax and compliance requirements."
+  ],
+  "experience": "Prior experience in accounting, bookkeeping or financial administration.",
+  "skills": [
+   "Financial reporting",
+   "Bookkeeping",
+   "Reconciliation",
+   "Tax compliance",
+   "Spreadsheets",
+   "Accounting software"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-25",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-FIN-001."
+ },
+ {
+  "title": "HR Assistant",
+  "department": "Human Resources",
+  "reference": "NX-HR-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Part-time",
+  "arrangement": "On-site",
+  "status": "Open",
+  "positions": 1,
+  "description": "The HR Assistant will support recruitment coordination, employee records, onboarding and general HR administration.",
+  "responsibilities": [
+   "Coordinate recruitment schedules and communications.",
+   "Maintain accurate employee records.",
+   "Support onboarding and employee orientation.",
+   "Assist with HR reporting and documentation.",
+   "Respond to routine HR enquiries."
+  ],
+  "qualifications": [
+   "Diploma or degree in HR, Business Administration, or related field.",
+   "Understanding of HR administration practices.",
+   "Strong organisational and communication skills."
+  ],
+  "experience": "Prior experience in HR administration or coordination is an advantage.",
+  "skills": [
+   "HR administration",
+   "Recruitment coordination",
+   "Employee records",
+   "Communication",
+   "Documentation"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-20",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-HR-001."
+ },
+ {
+  "title": "Marketing Officer",
+  "department": "Business Development",
+  "reference": "NX-BD-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Contract",
+  "arrangement": "Remote",
+  "status": "Open",
+  "positions": 1,
+  "description": "The Marketing Officer will support Nexora's marketing, communication and outreach activities to build brand awareness and engage target audiences.",
+  "responsibilities": [
+   "Plan and execute marketing campaigns.",
+   "Manage social media and digital outreach.",
+   "Prepare marketing materials and communications.",
+   "Track campaign performance and report results.",
+   "Coordinate with design and business development teams."
+  ],
+  "qualifications": [
+   "Degree or diploma in Marketing, Communications, or related field.",
+   "Familiarity with digital marketing channels.",
+   "Strong writing and communication skills."
+  ],
+  "experience": "Prior experience in marketing, communications or campaign management.",
+  "skills": [
+   "Digital marketing",
+   "Content creation",
+   "Analytics",
+   "Social media",
+   "Communication"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-31",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-BD-001."
+ },
+ {
+  "title": "Graphic Designer",
+  "department": "Creative and Communications",
+  "reference": "NX-CR-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Full-time",
+  "arrangement": "Remote",
+  "status": "Open",
+  "positions": 1,
+  "description": "The Graphic Designer will create visual content for Nexora's products, marketing materials and digital communications.",
+  "responsibilities": [
+   "Design graphics for digital and print materials.",
+   "Maintain visual consistency across brand communications.",
+   "Collaborate with marketing and product teams.",
+   "Prepare files for digital and print production.",
+   "Support creative concept development."
+  ],
+  "qualifications": [
+   "Degree or diploma in Graphic Design, Visual Arts, or related field.",
+   "Proficiency with design tools.",
+   "Strong visual and typographic skills."
+  ],
+  "experience": "Prior experience designing for digital products, marketing or brand communications.",
+  "skills": [
+   "Graphic design",
+   "Typography",
+   "Brand visual identity",
+   "Layout",
+   "Image editing"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-28",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-CR-001."
+ },
+ {
+  "title": "Customer Support Officer",
+  "department": "Operations",
+  "reference": "NX-OPS-001",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Full-time",
+  "arrangement": "Hybrid",
+  "status": "Open",
+  "positions": 2,
+  "description": "The Customer Support Officer will respond to customer enquiries, resolve issues and ensure a positive customer experience across Nexora's services.",
+  "responsibilities": [
+   "Respond to customer enquiries and issues.",
+   "Document customer interactions and resolutions.",
+   "Escalate complex issues to relevant teams.",
+   "Provide feedback on recurring customer concerns.",
+   "Maintain service standards and response times."
+  ],
+  "qualifications": [
+   "Diploma or degree in Business, Communication, or related field.",
+   "Strong communication and problem-solving skills.",
+   "Familiarity with customer support tools."
+  ],
+  "experience": "Prior experience in customer support, service delivery or related role.",
+  "skills": [
+   "Customer service",
+   "Communication",
+   "Issue resolution",
+   "Documentation",
+   "Empathy"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-26",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-OPS-001."
+ },
+ {
+  "title": "Data Analyst",
+  "department": "Technology",
+  "reference": "NX-TECH-002",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Internship",
+  "arrangement": "On-site",
+  "status": "Open",
+  "positions": 2,
+  "description": "The Data Analyst (Internship) will support data analysis, reporting and insight generation across Nexora's platforms and business operations.",
+  "responsibilities": [
+   "Collect and clean data for analysis.",
+   "Prepare reports and dashboards.",
+   "Support data-driven decision making.",
+   "Document analysis processes and findings.",
+   "Collaborate with technology and business teams."
+  ],
+  "qualifications": [
+   "Degree or diploma in Data Science, Statistics, Computer Science, or related field.",
+   "Familiarity with data analysis tools.",
+   "Analytical thinking and attention to detail."
+  ],
+  "experience": "No prior experience required; academic projects or coursework in data analysis are an advantage.",
+  "skills": [
+   "Data analysis",
+   "Spreadsheets",
+   "Basic statistics",
+   "Reporting",
+   "Documentation"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-22",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-TECH-002."
+ },
+ {
+  "title": "Finance Assistant",
+  "department": "Finance",
+  "reference": "NX-FIN-002",
+  "location": "Nairobi, Kenya",
+  "employmentType": "Internship",
+  "arrangement": "On-site",
+  "status": "Open",
+  "positions": 2,
+  "description": "The Finance Assistant (Internship) will support financial administration, documentation and reporting tasks under the supervision of the Finance department.",
+  "responsibilities": [
+   "Support bookkeeping and data entry.",
+   "Assist with financial documentation and filing.",
+   "Prepare routine financial reports.",
+   "Support reconciliation tasks.",
+   "Respond to routine financial enquiries."
+  ],
+  "qualifications": [
+   "Degree or diploma in Accounting, Finance, or related field.",
+   "Attention to detail and numerical accuracy.",
+   "Familiarity with spreadsheets and financial tools."
+  ],
+  "experience": "No prior experience required; academic coursework in accounting or finance is an advantage.",
+  "skills": [
+   "Bookkeeping",
+   "Data entry",
+   "Financial documentation",
+   "Spreadsheets",
+   "Attention to detail"
+  ],
+  "salary": "Not published",
+  "deadline": "2027-01-24",
+  "instructions": "Submit using the application form on this page. Quote the job reference NX-FIN-002."
+ }
+]
