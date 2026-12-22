@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Tomorrow | Nexora Central Business</title>
+<meta name="description" content="Creating innovative digital solutions for a smarter, more connected and opportunity-driven future.">
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+            --bg: #F4F7FC;
+            --card: #FFFFFF;
+            --navy: #102A50;
+            --navy-deep: #0B1F3D;
+            --primary: #1769E0;
+            --primary-dark: #0F57C4;
+            --accent: #00B8D9;
+            --text: #172B4D;
+            --muted: #64748B;
+            --border: rgba(23, 43, 77, 0.08);
+            --shadow-sm: 0 6px 20px rgba(16, 42, 80, 0.06);
+            --shadow-md: 0 14px 40px rgba(16, 42, 80, 0.10);
+            --shadow-lg: 0 24px 60px rgba(16, 42, 80, 0.16);
+        }
+.container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+.site-footer {
+            background: var(--navy);
+            border-top: 3px solid var(--accent);
+            padding: 2.8rem 0 1.2rem;
+            scroll-margin-top: 90px;
+            color: #c7d5ea;
+        }
+.footer-grid {
+            display: grid;
+            grid-template-columns: 1.9fr 1fr 1fr 0.85fr 0.85fr 0.9fr;
+            gap: 1.6rem;
+            padding-bottom: 2rem;
+        }
+.footer-col h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+.footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+.footer-links a,
+        .footer-links button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: 0;
+            padding: 0;
+            text-align: left;
+            color: #b8c7de;
+            font-size: 0.76rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+.footer-links a:hover,
+        .footer-links button:hover { color: #fff; }
+.footer-services-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(4, auto);
+            grid-auto-flow: column;
+            gap: 0.45rem 1rem;
+        }
+.footer-services-list a,
+        .footer-services-list button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: 0;
+            padding: 0;
+            text-align: left;
+            color: #b8c7de;
+            font-size: 0.76rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+.footer-services-list a::after,
+        .footer-services-list button::after {
+            content: '›';
+            color: #37c8e6;
+            opacity: 0.9;
+            margin-left: 0.1rem;
+        }
+.footer-services-list a:hover,
+        .footer-services-list button:hover { color: #fff; }
+.socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+.social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: #dbe6f5;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: 0.2s ease;
+        }
+.social-link svg {
+            width: 18px;
+            height: 18px;
+        }
+.social-link:hover {
+            color: #fff;
+            border-color: var(--primary);
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+.social-link.social-google {
+            background: #ffffff;
+            border-color: #ffffff;
+        }
+.social-link.social-google:hover {
+            background: #EAF4FF;
+            border-color: var(--accent);
+        }
+.footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            color: #8fa3c4;
+            font-size: 0.74rem;
+        }
+.footer-tagline {
+            color: #6fdff2;
+            font-style: italic;
+            font-weight: 500;
+        }
+.footer-grid {  
+            grid-template-columns: 1fr 1fr;  
+        }
+.footer-services-col {  
+            grid-column: 1 / -1;  
+        }
+@media(max-width:1100px){.footer-grid{grid-template-columns:1.7fr 1fr 1fr}}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.footer-services-col{grid-column:1/-1}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr}.footer-services-col{grid-column:auto}.footer-bottom{flex-direction:column}}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,Arial,sans-serif;background:#F4F7FC;color:#172B4D;line-height:1.7}
+.top{position:sticky;top:0;z-index:20;background:#102A50;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.top a{color:#fff;text-decoration:none;font-size:14px;font-weight:600}.top .brand{margin-right:auto;font-weight:800;letter-spacing:1px}
+.hero{background:linear-gradient(135deg,#0B1F3D,#123B69);color:#fff;text-align:center;padding:56px 20px}.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:8px 0 12px}
+.eyebrow{color:#67E8F9;font-weight:800;letter-spacing:2px;font-size:12px}.hero p{color:#C5D4E8;max-width:640px;margin:auto}
+.hero img{display:block;width:100%;max-width:860px;height:auto;margin:28px auto 0;border-radius:18px}
+.page{max-width:860px;margin:auto;padding:28px 18px}
+.page section{background:#fff;border-radius:18px;padding:26px 22px;margin-bottom:20px;box-shadow:0 6px 20px rgba(16,42,80,.06);animation:up .6s ease both}
+.page h2{font-size:25px;line-height:1.3;margin-bottom:12px}.page h3{font-size:16px;margin:16px 0 4px;color:#0F57C4}
+.page p{margin-bottom:12px;color:#475569}.page ul{padding-left:20px;color:#475569;margin-bottom:12px}.page a{color:#1769E0;font-weight:600}
+.cta{background:#102A50;color:#fff;text-align:center;padding:48px 20px}.cta p{color:#C5D4E8;max-width:620px;margin:8px auto 16px}
+.btn{display:inline-block;margin:6px;padding:12px 22px;border-radius:99px;background:#1769E0;color:#fff;text-decoration:none;font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page section{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main navigation"><a class="brand" href="index.html">NEXORA</a><a href="index.html">Home</a><a href="about.html">About</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></nav>
+<header class="hero"><span class="eyebrow">NEXORA CENTRAL BUSINESS</span><h1>Building Tomorrow</h1><p>Creating innovative digital solutions for a smarter, more connected and opportunity-driven future.</p><img src="assets/images/promo-innovation.jpg" alt="Robotic hand holding a glowing connected globe"></header>
+<main class="page"><section id="s2"><h2>A Future Built Through Innovation</h2><p>Nexora Central Business believes that the future is shaped by the ideas, decisions and innovations we develop today. As technology continues to transform the way people learn, work, communicate and conduct business, we recognise the importance of developing solutions that respond to changing needs.</p><p>Our ambition is to contribute to this transformation by exploring new possibilities, developing digital solutions and creating an environment where innovation can support progress.</p><p>We see technology as more than a collection of tools. It is an opportunity to improve experiences, simplify processes, connect people and organisations, and create new possibilities for individuals and businesses.</p><p>Through continuous development, creativity and a forward-looking approach, Nexora aims to participate in building a future where technology works meaningfully for people.</p></section><section id="s3"><h2>Turning Ideas Into Possibilities</h2><p>Technology creates opportunities to approach challenges differently.</p><p>At Nexora Central Business, innovation represents the process of identifying opportunities, developing ideas and exploring practical ways to turn those ideas into useful solutions.</p><p>Our technological interests include:</p><ul><li><strong>Software development:</strong> Creating modern digital platforms, websites and applications that address different operational and user needs.</li><li><strong>Artificial intelligence:</strong> Exploring intelligent systems that can support automation, information processing and improved digital experiences.</li><li><strong>Business automation:</strong> Developing approaches that can simplify repetitive activities and improve organisational efficiency.</li><li><strong>Digital infrastructure:</strong> Exploring reliable systems for managing information, digital operations and online services.</li><li><strong>Creative technology:</strong> Combining creativity, technology and modern design to develop engaging digital experiences.</li></ul><p>Our objective is to encourage practical innovation rather than technology for its own sake.</p></section><section id="s4"><h2>Moving Forward in a Digital World</h2><p>Digital transformation is changing how organisations operate and how individuals access opportunities.</p><p>Nexora recognises that modern organisations need to adapt to changing technologies, customer expectations and digital environments.</p><p>Our approach focuses on exploring how digital solutions can:</p><ul><li>Improve access to information and services.</li><li>Simplify business processes.</li><li>Support communication and collaboration.</li><li>Improve the organisation of information.</li><li>Create better online experiences.</li><li>Encourage innovation and continuous development.</li></ul><p>We believe that successful digital transformation involves more than introducing new technology. It requires understanding people's needs and developing solutions that offer practical value.</p></section><section id="s5"><h2>From Concept to Development</h2><p>Every meaningful innovation begins with an idea. However, transforming an idea into a useful solution requires planning, research, development and continuous improvement.</p><p>Our approach is guided by the following principles:</p><h3>Understanding the challenge</h3><p>We begin by identifying the problem, opportunity or need that a proposed solution is intended to address.</p><h3>Research and exploration</h3><p>We explore relevant technologies, possible approaches and development opportunities before deciding how to proceed.</p><h3>Design and planning</h3><p>We consider functionality, accessibility, user experience, security and the overall structure of a proposed solution.</p><h3>Development and implementation</h3><p>Ideas are translated into practical digital solutions through appropriate development processes and technologies.</p><h3>Testing and improvement</h3><p>Solutions should be evaluated, improved and refined to support reliability, usability and performance.</p><h3>Continuous innovation</h3><p>Technology evolves, and so should the solutions developed around it. We value learning, improvement and responsible technological advancement.</p></section><section id="s6"><h2>Exploring Opportunities Across Industries</h2><p>Nexora Central Business recognises that innovation can create value across many areas of society and business.</p><p>Our areas of interest include:</p><h3>Business and enterprise</h3><p>Exploring digital tools and systems that can support organisational operations, productivity and business development.</p><h3>Education and knowledge</h3><p>Supporting the development of digital learning experiences and technology-enabled access to knowledge.</p><h3>Artificial intelligence and automation</h3><p>Exploring intelligent technologies that can improve digital processes and support informed decision-making.</p><h3>Digital security and infrastructure</h3><p>Recognising the importance of responsible information management, security and dependable digital systems.</p><h3>Creative and digital experiences</h3><p>Exploring how technology and creativity can come together to produce meaningful digital experiences.</p><p>These are areas of interest and development, not a claim that every possible solution or service is currently available.</p></section><section id="s7"><h2>Innovation With Responsibility</h2><p>We believe technological advancement should be accompanied by responsibility.</p><p>As digital systems become increasingly important, organisations must consider the impact of technology on people, information and society.</p><p>Our guiding considerations include:</p><ul><li>Respecting privacy and personal information.</li><li>Promoting responsible use of artificial intelligence.</li><li>Considering digital accessibility and inclusion.</li><li>Encouraging transparency and accountability.</li><li>Prioritising security in digital development.</li><li>Promoting ethical and responsible innovation.</li><li>Continuously improving the quality of developed solutions.</li></ul><p>Our ambition is to contribute to a digital environment where innovation and responsibility progress together.</p></section><section id="s8"><h2>Preparing for What Comes Next</h2><p>The future presents opportunities that require creativity, preparation and the willingness to explore new possibilities.</p><p>Nexora Central Business aims to continue exploring emerging technologies, developing digital capabilities and identifying opportunities to contribute to business and technological advancement.</p><p>Our long-term ambitions include:</p><ul><li>Expanding digital development capabilities.</li><li>Exploring advanced artificial intelligence applications.</li><li>Developing innovative technology solutions.</li><li>Building meaningful professional relationships.</li><li>Supporting digital transformation.</li><li>Encouraging continuous learning and improvement.</li><li>Exploring new opportunities in emerging technology sectors.</li></ul><p>We understand that progress is a continuous journey. Our direction is guided by the belief that today's ideas can contribute to tomorrow's possibilities.</p></section></main>
+<div class="cta"><h2>Let's Build What Comes Next</h2><p>Whether you represent an organisation, have a technology-related idea, are interested in collaboration or simply want to learn more, we welcome meaningful engagement.</p><a class="btn" href="contact.html">Contact Us</a><a class="btn" href="partnerships.html">Explore Partnerships</a><a class="btn" href="careers.html">Explore Careers</a></div>
+<footer class="site-footer" id="contact">
+    <div class="container">
+        <div class="footer-grid">
+
+            <div class="footer-col footer-services-col">
+                <h4>Our Services</h4>
+
+                <div class="footer-services-list">
+
+                    <a href="divisions/area-web-development.html">
+                        Web Development
+                    </a>
+
+                    <a href="divisions/area-ai-solutions.html">
+                        AI Solutions
+                    </a>
+
+                    <a href="divisions/area-business-automation.html">
+                        Business Automation
+                    </a>
+
+                    <a href="divisions/area-education-technology.html">
+                        Education Technology
+                    </a>
+
+                    <a href="divisions/area-digital-commerce.html">
+                        Digital Commerce
+                    </a>
+
+                    <a href="divisions/area-creative-production.html">
+                        Creative Production
+                    </a>
+
+                    <a href="divisions/area-software-development.html">
+                        Software Development
+                    </a>
+
+                    <a href="divisions/area-professional-services.html">
+                        Professional Services
+                    </a>
+
+
+                </div>
+            </div>
+
+            <div class="footer-col">
+                    <h4>Our Platforms</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://edupointai-frontend.vercel.app/" target="_blank" rel="noopener">EduPointAI</a></li>
+                        <li><a href="https://nexora-e-academy.vercel.app/" target="_blank" rel="noopener">Nexora Academy</a></li>
+                        <li><a href="https://nexora-contributor-portal.vercel.app/" target="_blank" rel="noopener">Contributor Portal</a></li>
+                        <li><a href="index.html#platforms">Nexora Studio</a></li>
+                        <li><a href="index.html#platforms">NEXORA Market</a></li>
+                        <li><a href="index.html#platforms">Nexora Services</a></li>
+                    </ul>
+                </div>
+
+            <div class="footer-col">
+                <h4>Who We Are</h4>
+                <ul class="footer-links">
+                        <li><a href="about-nexora.html">About Nexora</a></li>
+                        <li><a href="our-vision.html">Our Vision</a></li>
+                        <li><a href="our-mission.html">Our Mission</a></li>
+                        <li><a href="our-ambitions.html">Our Ambitions</a></li>
+                        <li><a href="corporate-values.html">Corporate Values</a></li>
+                        <li><a href="founder.html">Founder</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="partnerships.html">Partnerships</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                        <li><a href="guide.html">General Profile Creation Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Nexora</h4>
+                <div class="socials">
+                        <a class="social-link" href="https://www.youtube.com/@nexoracentralbusiness" target="_blank" rel="noopener" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+                        </a>
+                        <a class="social-link" href="https://linkedin.com/in/brian-o-355551439" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
+                        </a>
+                        <a class="social-link" href="https://www.tiktok.com/@nexoracentralbusiness" target="_blank" rel="noopener" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A5.9 5.9 0 0 0 15.5 2h-3.2v13.2a2.6 2.6 0 1 1-2.6-2.6c.28 0 .55.05.8.13V9.4a6 6 0 0 0-.8-.05 5.9 5.9 0 1 0 5.9 5.9V8.6a8.8 8.8 0 0 0 4.9 1.48V6.9a5.7 5.7 0 0 1-3.9-1.08z"/></svg>
+                        </a>
+                        <a class="social-link" href="https://facebook.com/groups/1815647206264226/" target="_blank" rel="noopener" aria-label="Facebook Group">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+                        </a>
+                        <a class="social-link social-google" href="https://g.page/r/CVt1D3Av0--SEBI/review" target="_blank" rel="noopener" aria-label="Google Reviews">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                        </a>
+                </div>
+            </div>
+        </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Nexora Central Business. All rights reserved.</span>
+                <span class="footer-tagline">Innovating Today. Empowering Tomorrow.</span>
+            </div>
+    </div>
+    </footer>
+</body>
+</html>
